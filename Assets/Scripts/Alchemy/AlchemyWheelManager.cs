@@ -10,8 +10,6 @@ public class AlchemyWheelPrototype : MonoBehaviour
     [SerializeField] private IngredientSO saltAsset;
 
     private AlchemyWheelUI ui;
-
-    // 当前罗盘状态
     private IngredientSO selected;
     private IngredientSO plantSlot;
     private IngredientSO waterSlot;
@@ -37,7 +35,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         ResetWheel();
     }
 
-    // -------- SELECT INGREDIENT --------
+    // -选择材料
 
     public void SelectHerb()
     {
@@ -68,7 +66,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-    // -------- PLACE INGREDIENT --------
+    // 放置材料
 
     public void PlacePlant()
     {
@@ -110,7 +108,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-    // -------- REACTION --------
+    //REACTION 
 
     public void SelectHeat()
     {
@@ -118,7 +116,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-    // -------- COMBINE --------
+    //  COMBINE 
 
     public void Combine()
     {
@@ -152,7 +150,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         }
     }
 
-    // -------- RESET --------
+    //重置
 
     public void ResetWheel()
     {
@@ -167,7 +165,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-    // -------- UPDATE DISPLAY --------
+    // UPDATE DISPLAY 
 
     void UpdateUI()
     {
