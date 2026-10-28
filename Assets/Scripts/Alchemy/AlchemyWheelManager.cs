@@ -116,6 +116,18 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
+     public void SelectDistill()
+    {
+        reaction = Reaction.Distill;
+        UpdateUI();
+    }
+    
+    public void SelectGrind()
+    {
+        reaction = Reaction.Grind;
+        UpdateUI();
+    }
+
     //  COMBINE 
 
     public void Combine()
