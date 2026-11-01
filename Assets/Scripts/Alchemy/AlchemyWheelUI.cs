@@ -9,6 +9,8 @@ public class AlchemyWheelUI : MonoBehaviour
     public TMP_Text plantText;
     public TMP_Text waterText;
     public TMP_Text mineralText;
+    public TMP_Text moonText;
+    public TMP_Text mercuryText;
     public TMP_Text selectedText;
     public TMP_Text reactionText;
     public TMP_Text resultText;
@@ -21,12 +23,16 @@ public class AlchemyWheelUI : MonoBehaviour
         string plant,
         string water,
         string mineral,
+        string moon,
+        string mercury,
         string selected,
         string reaction)
     {
         plantText.text = "Plant: " + plant;
         waterText.text = "Water: " + water;
         mineralText.text = "Mineral: " + mineral;
+        moonText.text = "moon: " + moon;
+        mercuryText.text="mercury"+mercury;
         selectedText.text = "Selected: " + selected;
         reactionText.text = "Reaction: " + reaction;
     }
