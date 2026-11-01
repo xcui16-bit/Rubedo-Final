@@ -15,13 +15,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
     private IngredientSO waterSlot;
     private IngredientSO mineralSlot;
 
-    enum Reaction
-    {
-        None,
-        Heat,
-        Grind,
-        Distill
-    }
+   
 
     private Reaction reaction;
 
