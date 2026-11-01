@@ -15,4 +15,4 @@ MonoBehaviour:
   ingredientA: {fileID: 11400000, guid: 83279a963bd36ce47a38887673268a20, type: 2}
   ingredientB: {fileID: 11400000, guid: 03071879d53a1d244b26e324d2f91cb2, type: 2}
   reaction: 1
-  result: {fileID: 0}
+  result: {fileID: 11400000, guid: 58ad4f7bde5b01c4fae76e2927561a1a, type: 2}
