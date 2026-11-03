@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Quicksilver
   icon: {fileID: 0}
-  correctPosition: 5
+  correctPosition: 2
   description: 

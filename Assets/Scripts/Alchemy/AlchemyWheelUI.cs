@@ -1,16 +1,18 @@
 
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class AlchemyWheelUI : MonoBehaviour
 {
-    [Header("UI Text")]
-    public TMP_Text plantText;
+    [Header("Four Element Slots")]
+    public TMP_Text fireText;
+    public TMP_Text airText;
     public TMP_Text waterText;
-    public TMP_Text mineralText;
-    public TMP_Text moonText;
-    public TMP_Text mercuryText;
+    public TMP_Text earthText;
+
+    [Header("Other UI Text")]
     public TMP_Text selectedText;
     public TMP_Text reactionText;
     public TMP_Text resultText;
@@ -18,26 +20,27 @@ public class AlchemyWheelUI : MonoBehaviour
     [Header("Wheel Image")]
     public Image wheelImage;
 
-    // 更新罗盘显示
+    // UPDATE WHEEL DISPLAY
+
     public void UpdateUI(
-        string plant,
+        string fire,
+        string air,
         string water,
-        string mineral,
-        string moon,
-        string mercury,
+        string earth,
         string selected,
         string reaction)
     {
-        plantText.text = "Plant: " + plant;
+        fireText.text = "Fire: " + fire;
+        airText.text = "Air: " + air;
         waterText.text = "Water: " + water;
-        mineralText.text = "Mineral: " + mineral;
-        moonText.text = "moon: " + moon;
-        mercuryText.text="mercury"+mercury;
+        earthText.text = "Earth: " + earth;
+
         selectedText.text = "Selected: " + selected;
         reactionText.text = "Reaction: " + reaction;
     }
 
-    // 显示反应结果
+    // SHOW REACTION RESULT
+
     public void ShowResult(string message)
     {
         resultText.text = message;

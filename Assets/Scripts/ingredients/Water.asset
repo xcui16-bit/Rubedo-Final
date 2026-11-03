@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Water
   icon: {fileID: 0}
-  correctPosition: 1
+  correctPosition: 2
   description: Multifunctional solvent

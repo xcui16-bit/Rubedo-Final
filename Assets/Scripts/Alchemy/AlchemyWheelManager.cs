@@ -8,16 +8,18 @@ public class AlchemyWheelPrototype : MonoBehaviour
     [SerializeField] private IngredientSO herbAsset;
     [SerializeField] private IngredientSO waterAsset;
     [SerializeField] private IngredientSO saltAsset;
+
     [Header("Recipes")]
     [SerializeField] private RecipeSO[] recipes;
+
     private AlchemyWheelUI ui;
     private IngredientSO selected;
-    private IngredientSO plantSlot;
+
+    // Four Elements
+    private IngredientSO fireSlot;
+    private IngredientSO airSlot;
     private IngredientSO waterSlot;
-    private IngredientSO mineralSlot;
-    private IngredientSO moonSlot;
-    private IngredientSO mercurySlot;
-   
+    private IngredientSO earthSlot;
 
     private Reaction reaction;
 
@@ -31,7 +33,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         ResetWheel();
     }
 
-    // -选择材料
+    // SELECT INGREDIENTS
 
     public void SelectHerb()
     {
@@ -48,12 +50,11 @@ public class AlchemyWheelPrototype : MonoBehaviour
         Select(saltAsset);
     }
 
-    //让按钮直接传入对应的 IngredientSO
+    // Allows buttons to pass any IngredientSO
     public void SelectIngredient(IngredientSO item)
     {
-    Select(item);
+        Select(item);
     }
-
 
     void Select(IngredientSO item)
     {
@@ -64,16 +65,20 @@ public class AlchemyWheelPrototype : MonoBehaviour
         }
 
         selected = item;
-
         ui.ShowResult("Choose a position.");
         UpdateUI();
     }
 
-    // 放置材料
+    // PLACE INGREDIENTS
 
-    public void PlacePlant()
+    public void PlaceFire()
     {
-        Place(ref plantSlot);
+        Place(ref fireSlot);
+    }
+
+    public void PlaceAir()
+    {
+        Place(ref airSlot);
     }
 
     public void PlaceWater()
@@ -81,20 +86,11 @@ public class AlchemyWheelPrototype : MonoBehaviour
         Place(ref waterSlot);
     }
 
-    public void PlaceMineral()
+    public void PlaceEarth()
     {
-        Place(ref mineralSlot);
-    }
-    public void PlaceMoon()
-    {
-    Place(ref moonSlot);
+        Place(ref earthSlot);
     }
 
-    public void PlaceMercury()
-    {
-    Place(ref mercurySlot);
-    }
-    
     void Place(ref IngredientSO slot)
     {
         if (selected == null)
@@ -103,21 +99,18 @@ public class AlchemyWheelPrototype : MonoBehaviour
             return;
         }
 
-        // 同一种材料不能同时占两个位置
-        if (plantSlot == selected)
-            plantSlot = null;
+        // Remove the same ingredient from other slots
+        if (fireSlot == selected)
+            fireSlot = null;
+
+        if (airSlot == selected)
+            airSlot = null;
 
         if (waterSlot == selected)
             waterSlot = null;
 
-        if (mineralSlot == selected)
-            mineralSlot = null;
-        
-        if (moonSlot == selected)
-         moonSlot = null;
-
-        if (mercurySlot == selected)
-        mercurySlot = null;
+        if (earthSlot == selected)
+            earthSlot = null;
 
         slot = selected;
         selected = null;
@@ -126,7 +119,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-    //REACTION 
+    // REACTIONS
 
     public void SelectHeat()
     {
@@ -134,122 +127,119 @@ public class AlchemyWheelPrototype : MonoBehaviour
         UpdateUI();
     }
 
-     public void SelectDistill()
+    public void SelectDistill()
     {
         reaction = Reaction.Distill;
         UpdateUI();
     }
-    
+
     public void SelectGrind()
     {
         reaction = Reaction.Grind;
         UpdateUI();
     }
 
-    //  COMBINE 
+    // COMBINE
 
-    
-public void Combine()
-{
-    if (reaction == Reaction.None)
+    public void Combine()
     {
-        ui.ShowResult("Select a reaction.");
-        return;
-    }
-
-    // 当前五个槽位中的材料
-    IngredientSO[] placed =
-    {
-        plantSlot,
-        waterSlot,
-        mineralSlot,
-        moonSlot,
-        mercurySlot
-    };
-
-    // 每个槽位对应的符号
-    AlchemyPosition[] positions =
-    {
-        AlchemyPosition.Plant,
-        AlchemyPosition.Water,
-        AlchemyPosition.Mineral,
-        AlchemyPosition.Moon,
-        AlchemyPosition.Mercury
-    };
-
-    IngredientSO first = null;
-    IngredientSO second = null;
-    int count = 0;
-
-    for (int i = 0; i < placed.Length; i++)
-    {
-        if (placed[i] == null)
-            continue;
-
-        // 检查材料是否放在正确的符号位置
-        if (placed[i].correctPosition != positions[i])
+        if (reaction == Reaction.None)
         {
-            ui.ShowResult("Failed Reaction. Wrong position.");
+            ui.ShowResult("Select a reaction.");
             return;
         }
 
-        if (count == 0)
-            first = placed[i];
-        else if (count == 1)
-            second = placed[i];
-
-        count++;
-    }
-
-    // Conbine 我们当前的配方都需要恰好两种材料
-    if (count != 2)
-    {
-        ui.ShowResult("Select exactly two ingredients.");
-        return;
-    }
-
-    // 遍历所有 RecipeSO
-    if (recipes == null || recipes.Length == 0)
-    {
-        Debug.LogError("No RecipeSO assets assigned!");
-        return;
-    }
-
-    foreach (RecipeSO recipe in recipes)
-    {
-        if (recipe == null)
-            continue;
-
-        if (recipe.Matches(first, second, reaction))
+        // Slot order: Fire, Air, Water, Earth
+        IngredientSO[] placed =
         {
-            if (recipe.result == null)
+            fireSlot,
+            airSlot,
+            waterSlot,
+            earthSlot
+        };
+
+        // Must match the slot order above
+        AlchemyPosition[] positions =
+        {
+            AlchemyPosition.Fire,
+            AlchemyPosition.Air,
+            AlchemyPosition.Water,
+            AlchemyPosition.Earth
+        };
+
+        IngredientSO first = null;
+        IngredientSO second = null;
+        int count = 0;
+
+        for (int i = 0; i < placed.Length; i++)
+        {
+            if (placed[i] == null)
+                continue;
+
+            // Check whether the position is correct
+            if (placed[i].correctPosition != positions[i])
             {
-                Debug.LogError("Recipe result is missing: " + recipe.name);
+                ui.ShowResult("Failed Reaction. Wrong position.");
                 return;
             }
 
-            ui.ShowResult(
-                "Success! " + recipe.result.ingredientName
-            );
+            if (count == 0)
+                first = placed[i];
+            else if (count == 1)
+                second = placed[i];
 
+            count++;
+        }
+
+        // Exactly two ingredients are required
+        if (count != 2)
+        {
+            ui.ShowResult("Select exactly two ingredients.");
             return;
         }
+
+        if (recipes == null || recipes.Length == 0)
+        {
+            Debug.LogError("No RecipeSO assets assigned!");
+            return;
+        }
+
+        // Find a matching RecipeSO
+        foreach (RecipeSO recipe in recipes)
+        {
+            if (recipe == null)
+                continue;
+
+            if (recipe.Matches(first, second, reaction))
+            {
+                if (recipe.result == null)
+                {
+                    Debug.LogError(
+                        "Recipe result is missing: " + recipe.name
+                    );
+                    return;
+                }
+
+                ui.ShowResult(
+                    "Success! " + recipe.result.ingredientName
+                );
+                return;
+            }
+        }
+
+        ui.ShowResult("Failed Reaction. Try again.");
     }
 
-    ui.ShowResult("Failed Reaction. Try again.");
-}
-
-
-    //重置
+    // RESET
 
     public void ResetWheel()
     {
         selected = null;
-        plantSlot = null;
+
+        fireSlot = null;
+        airSlot = null;
         waterSlot = null;
-        mineralSlot = null;
-        moonSlot = null;
-        mercurySlot = null;
+        earthSlot = null;
 
         reaction = Reaction.None;
 
@@ -257,21 +247,19 @@ public void Combine()
         UpdateUI();
     }
 
-    // UPDATE DISPLAY 
+    // UPDATE DISPLAY
 
-   
-void UpdateUI()
-{
-    ui.UpdateUI(
-        GetItemName(plantSlot),
-        GetItemName(waterSlot),
-        GetItemName(mineralSlot),
-        GetItemName(moonSlot),
-        GetItemName(mercurySlot),
-        GetItemName(selected),
-        reaction.ToString()
-    );
-}
+    void UpdateUI()
+    {
+        ui.UpdateUI(
+            GetItemName(fireSlot),
+            GetItemName(airSlot),
+            GetItemName(waterSlot),
+            GetItemName(earthSlot),
+            GetItemName(selected),
+            reaction.ToString()
+        );
+    }
 
     string GetItemName(IngredientSO item)
     {

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Salt
   icon: {fileID: 0}
-  correctPosition: 2
+  correctPosition: 3
   description: 

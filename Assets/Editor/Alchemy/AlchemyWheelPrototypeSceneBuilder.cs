@@ -169,57 +169,291 @@ public static class AlchemyWheelPrototypeSceneBuilder
 
     static void BuildUi(Canvas canvas, AlchemyWheelPrototype prototype)
     {
-        var root = canvas.transform;
-        var sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
-        var resources = new TMP_DefaultControls.Resources { standard = sprite };
+        
+var root = canvas.transform;
 
-        var wheel = CreateImage("WheelImage", root, new Color(0.28f, 0.18f, 0.10f, 1f), sprite);
-        wheel.raycastTarget = false;
-        SetRect(wheel.rectTransform, Vector2.zero, new Vector2(560f, 560f));
+var sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>(
+    "UI/Skin/UISprite.psd"
+);
 
-        CreatePositionButton("PlantButton", "Plant", root, resources, new Vector2(0f, 180f), new Vector2(180f, 72f));
-        CreatePositionButton("WaterButton", "Water", root, resources, new Vector2(-160f, -90f), new Vector2(180f, 72f));
-        CreatePositionButton("MineralButton", "Mineral", root, resources, new Vector2(160f, -90f), new Vector2(180f, 72f));
+var resources = new TMP_DefaultControls.Resources
+{
+    standard = sprite
+};
 
-        var ingredientPanel = CreatePanel("IngredientPanel", root, new Vector2(-500f, 40f), new Vector2(260f, 250f));
-        CreateLabeledButton("HerbButton", "Herb", ingredientPanel.transform, resources, new Vector2(0f, 80f));
-        CreateLabeledButton("WaterIngredientButton", "Water", ingredientPanel.transform, resources, new Vector2(0f, 0f));
-        CreateLabeledButton("SaltButton", "Salt", ingredientPanel.transform, resources, new Vector2(0f, -80f));
+// =============================
+// ALCHEMY WHEEL
+// =============================
 
-        CreateLabeledButton("HeatButton", "Heat 加热", root, resources, new Vector2(500f, 110f), new Vector2(220f, 56f));
-        CreateLabeledButton("CombineButton", "Combine", root, resources, new Vector2(500f, 40f), new Vector2(220f, 56f));
-        CreateLabeledButton("ResetButton", "Reset", root, resources, new Vector2(500f, -30f), new Vector2(220f, 56f));
+var wheel = CreateImage(
+    "WheelImage",
+    root,
+    new Color(0.28f, 0.18f, 0.10f, 1f),
+    sprite
+);
 
-        var statusPanel = CreatePanel("StatusPanel", root, new Vector2(0f, -420f), new Vector2(1400f, 180f));
-        var plantText = CreateStatusText("PlantText", statusPanel.transform, new Vector2(-450f, 50f));
-        var waterText = CreateStatusText("WaterText", statusPanel.transform, new Vector2(-150f, 50f));
-        var mineralText = CreateStatusText("MineralText", statusPanel.transform, new Vector2(150f, 50f));
-        var selectedText = CreateStatusText("SelectedText", statusPanel.transform, new Vector2(450f, 50f));
-        var reactionText = CreateStatusText("ReactionText", statusPanel.transform, new Vector2(-200f, 0f));
-        var resultText = CreateStatusText("ResultText", statusPanel.transform, new Vector2(0f, -50f), 28f, 1100f);
-        resultText.textWrappingMode = TextWrappingModes.NoWrap;
+wheel.raycastTarget = false;
 
-        var serialized = new SerializedObject(prototype);
-        serialized.FindProperty("plantText").objectReferenceValue = plantText;
-        serialized.FindProperty("waterText").objectReferenceValue = waterText;
-        serialized.FindProperty("mineralText").objectReferenceValue = mineralText;
-        serialized.FindProperty("selectedText").objectReferenceValue = selectedText;
-        serialized.FindProperty("reactionText").objectReferenceValue = reactionText;
-        serialized.FindProperty("resultText").objectReferenceValue = resultText;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
+SetRect(
+    wheel.rectTransform,
+    Vector2.zero,
+    new Vector2(560f, 560f)
+);
+
+
+// =============================
+// FOUR ELEMENT SLOTS
+// =============================
+
+// Fire - Top
+CreatePositionButton(
+    "FireButton",
+    "Fire",
+    root,
+    resources,
+    new Vector2(0f, 180f),
+    new Vector2(180f, 72f)
+);
+
+// Air - Left
+CreatePositionButton(
+    "AirButton",
+    "Air",
+    root,
+    resources,
+    new Vector2(-180f, 0f),
+    new Vector2(180f, 72f)
+);
+
+// Water - Bottom
+CreatePositionButton(
+    "WaterButton",
+    "Water",
+    root,
+    resources,
+    new Vector2(0f, -180f),
+    new Vector2(180f, 72f)
+);
+
+// Earth - Right
+CreatePositionButton(
+    "EarthButton",
+    "Earth",
+    root,
+    resources,
+    new Vector2(180f, 0f),
+    new Vector2(180f, 72f)
+);
+
+
+// =============================
+// INGREDIENT PANEL
+// =============================
+
+var ingredientPanel = CreatePanel(
+    "IngredientPanel",
+    root,
+    new Vector2(-500f, 40f),
+    new Vector2(260f, 250f)
+);
+
+CreateLabeledButton(
+    "HerbButton",
+    "Herb",
+    ingredientPanel.transform,
+    resources,
+    new Vector2(0f, 80f)
+);
+
+CreateLabeledButton(
+    "WaterIngredientButton",
+    "Water",
+    ingredientPanel.transform,
+    resources,
+    new Vector2(0f, 0f)
+);
+
+CreateLabeledButton(
+    "SaltButton",
+    "Salt",
+    ingredientPanel.transform,
+    resources,
+    new Vector2(0f, -80f)
+);
+
+
+// =============================
+// REACTION BUTTONS
+// =============================
+
+CreateLabeledButton(
+    "HeatButton",
+    "Heat",
+    root,
+    resources,
+    new Vector2(500f, 110f),
+    new Vector2(220f, 56f)
+);
+
+CreateLabeledButton(
+    "DistillButton",
+    "Distill",
+    root,
+    resources,
+    new Vector2(500f, 40f),
+    new Vector2(220f, 56f)
+);
+
+CreateLabeledButton(
+    "GrindButton",
+    "Grind",
+    root,
+    resources,
+    new Vector2(500f, -30f),
+    new Vector2(220f, 56f)
+);
+
+CreateLabeledButton(
+    "CombineButton",
+    "Combine",
+    root,
+    resources,
+    new Vector2(500f, -110f),
+    new Vector2(220f, 56f)
+);
+
+CreateLabeledButton(
+    "ResetButton",
+    "Reset",
+    root,
+    resources,
+    new Vector2(500f, -180f),
+    new Vector2(220f, 56f)
+);
+
+
+// =============================
+// STATUS PANEL
+// =============================
+
+var statusPanel = CreatePanel(
+    "StatusPanel",
+    root,
+    new Vector2(0f, -420f),
+    new Vector2(1400f, 180f)
+);
+
+var fireText = CreateStatusText(
+    "FireText",
+    statusPanel.transform,
+    new Vector2(-450f, 50f)
+);
+
+var airText = CreateStatusText(
+    "AirText",
+    statusPanel.transform,
+    new Vector2(-150f, 50f)
+);
+
+var waterText = CreateStatusText(
+    "WaterText",
+    statusPanel.transform,
+    new Vector2(150f, 50f)
+);
+
+var earthText = CreateStatusText(
+    "EarthText",
+    statusPanel.transform,
+    new Vector2(450f, 50f)
+);
+
+var selectedText = CreateStatusText(
+    "SelectedText",
+    statusPanel.transform,
+    new Vector2(-200f, 0f)
+);
+
+var reactionText = CreateStatusText(
+    "ReactionText",
+    statusPanel.transform,
+    new Vector2(200f, 0f)
+);
+
+var resultText = CreateStatusText(
+    "ResultText",
+    statusPanel.transform,
+    new Vector2(0f, -50f),
+    28f,
+    1100f
+);
+
+resultText.textWrappingMode = TextWrappingModes.NoWrap;
+
+
+
+// BIND ALCHEMY WHEEL UI
+
+var wheelUI = prototype.GetComponent<AlchemyWheelUI>();
+
+if (wheelUI == null)
+{
+    Debug.LogError(
+        "AlchemyWheelUI component not found!"
+    );
+    return;
+}
+
+var serialized = new SerializedObject(wheelUI);
+
+serialized.FindProperty("fireText").objectReferenceValue =
+    fireText;
+
+serialized.FindProperty("airText").objectReferenceValue =
+    airText;
+
+serialized.FindProperty("waterText").objectReferenceValue =
+    waterText;
+
+serialized.FindProperty("earthText").objectReferenceValue =
+    earthText;
+
+serialized.FindProperty("selectedText").objectReferenceValue =
+    selectedText;
+
+serialized.FindProperty("reactionText").objectReferenceValue =
+    reactionText;
+
+serialized.FindProperty("resultText").objectReferenceValue =
+    resultText;
+
+serialized.FindProperty("wheelImage").objectReferenceValue =
+    wheel;
+
+serialized.ApplyModifiedPropertiesWithoutUndo();
+
     }
 
     static void WireButtons(Canvas canvas, AlchemyWheelPrototype prototype)
     {
+     
+        // Ingredient Selection
         Bind(canvas, "HerbButton", prototype.SelectHerb);
         Bind(canvas, "WaterIngredientButton", prototype.SelectWater);
         Bind(canvas, "SaltButton", prototype.SelectSalt);
-        Bind(canvas, "PlantButton", prototype.PlacePlant);
+
+        // Four Element Slots
+        Bind(canvas, "FireButton", prototype.PlaceFire);
+        Bind(canvas, "AirButton", prototype.PlaceAir);
         Bind(canvas, "WaterButton", prototype.PlaceWater);
-        Bind(canvas, "MineralButton", prototype.PlaceMineral);
+        Bind(canvas, "EarthButton", prototype.PlaceEarth);
+
+        // Reactions
         Bind(canvas, "HeatButton", prototype.SelectHeat);
+
+        // Combine & Reset
         Bind(canvas, "CombineButton", prototype.Combine);
         Bind(canvas, "ResetButton", prototype.ResetWheel);
+
     }
 
     static void Bind(Canvas canvas, string name, UnityEngine.Events.UnityAction action)

@@ -14,10 +14,9 @@ public class IngredientSO : ScriptableObject
 
 public enum AlchemyPosition
 {
-    Plant,
+    Fire,
+    Air,
     Water,
-    Mineral,
-    Sun,
-    Moon,
-    Mercury
+    Earth,
+    
 }

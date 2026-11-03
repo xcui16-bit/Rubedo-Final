@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Lavender
   icon: {fileID: 0}
-  correctPosition: 0
+  correctPosition: 1
   description: 
