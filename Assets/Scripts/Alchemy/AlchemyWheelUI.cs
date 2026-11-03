@@ -41,6 +41,7 @@ public class AlchemyWheelUI : MonoBehaviour
     // SHOW REACTION RESULT
 
   
+
 public void ShowResult(string message)
 {
     resultText.text = message;
@@ -50,19 +51,35 @@ public void ShowResult(string message)
 
     if (success)
     {
-        // Success - Green Text
+        // Success: Green
         resultText.color = new Color(0.45f, 1f, 0.45f);
+
+        if (wheelImage != null)
+            wheelImage.color = new Color(0.22f, 0.42f, 0.2f);
     }
     else if (failed)
     {
-        // Failed - Red Text
+        // Failed: Red
         resultText.color = new Color(1f, 0.42f, 0.35f);
+
+        if (wheelImage != null)
+            wheelImage.color = new Color(0.48f, 0.16f, 0.12f);
     }
     else
     {
-        // Normal - Light Yellow Text
+        // Normal: Only change text color
         resultText.color = new Color(1f, 0.93f, 0.65f);
+
+        // Do NOT change wheelImage.color here!
     }
 }
+
+// Restore original wheel image color
+public void ResetWheelColor()
+{
+    if (wheelImage != null)
+        wheelImage.color = Color.white;
+}
+
 
 }

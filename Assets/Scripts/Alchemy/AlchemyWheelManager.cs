@@ -232,20 +232,26 @@ public class AlchemyWheelPrototype : MonoBehaviour
 
     // RESET
 
-    public void ResetWheel()
-    {
-        selected = null;
+   
+public void ResetWheel()
+{
+    selected = null;
 
-        fireSlot = null;
-        airSlot = null;
-        waterSlot = null;
-        earthSlot = null;
+    fireSlot = null;
+    airSlot = null;
+    waterSlot = null;
+    earthSlot = null;
 
-        reaction = Reaction.None;
+    reaction = Reaction.None;
 
-        ui.ShowResult("Select your ingredients.");
-        UpdateUI();
-    }
+    ui.ShowResult("Select your ingredients.");
+
+    // Restore the original wheel color
+    ui.ResetWheelColor();
+
+    UpdateUI();
+}
+
 
     // UPDATE DISPLAY
 
