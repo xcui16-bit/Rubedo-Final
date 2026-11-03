@@ -531,6 +531,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &386571450 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1654715643749097936, guid: 3bf191146db0b490194440e5692ad877, type: 3}
+  m_PrefabInstance: {fileID: 581497774908780631}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &386571452
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386571450}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.13116507, y: 0.02531801, z: 0.100722596}
+  m_Center: {x: 0.00013538748, y: 0.045018293, z: 0.069637455}
+--- !u!114 &386571453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386571450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a16422943d1a43bab74c8b6c641371f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TableInteract
+  promptUI: {fileID: 0}
+  tablePanel: {fileID: 630357634}
+  interactKey: 101
+  playerTag: Player
+  pauseGameWhenOpen: 1
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +701,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &630357634 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7053538003126689222, guid: 49bc93317e685c24593bc94dab300f7b, type: 3}
+  m_PrefabInstance: {fileID: 7124141980350906273}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &664973003
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -945,6 +993,10 @@ PrefabInstance:
     - target: {fileID: 4425428722940979720, guid: fc9b148a2950aaf4cba8422632222c5d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4425428723088313496, guid: fc9b148a2950aaf4cba8422632222c5d, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4425428723088313499, guid: fc9b148a2950aaf4cba8422632222c5d, type: 3}
       propertyPath: m_Name
@@ -1247,10 +1299,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: alchemylab
       objectReference: {fileID: 0}
+    - target: {fileID: 1654715643749097936, guid: 3bf191146db0b490194440e5692ad877, type: 3}
+      propertyPath: m_Name
+      value: alchamy_table_trigger
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1654715643749097936, guid: 3bf191146db0b490194440e5692ad877, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 386571452}
+    - targetCorrespondingSourceObject: {fileID: 1654715643749097936, guid: 3bf191146db0b490194440e5692ad877, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 386571453}
   m_SourcePrefab: {fileID: 100100000, guid: 3bf191146db0b490194440e5692ad877, type: 3}
 --- !u!1001 &3236582261615685198
 PrefabInstance:
@@ -1385,6 +1447,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 325073578}
+    - target: {fileID: 1060945417778103412, guid: 49bc93317e685c24593bc94dab300f7b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1880202283504704252, guid: 49bc93317e685c24593bc94dab300f7b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1898167720305582939, guid: 49bc93317e685c24593bc94dab300f7b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
