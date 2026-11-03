@@ -1,4 +1,118 @@
-﻿title: Act1
+﻿title: Scene01_Morning
+tags: day01
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+Ivo: Good morning, Master!
+Anselm: Morning. You're five minutes earlier than yesterday.
+Ivo: Because I was five minutes late yesterday.
+Anselm: So today cancels it out?
+Ivo: I believe so.
+Anselm: Very rigorous arithmetic. I hope your experiments are just as precise.
+Ivo: Of course!
+Anselm: Go check on Tomas first. He didn't sleep well last night.
+Ivo: Okay!
+===
+
+title: Scene02_Patient
+tags: day01
+---
+Ivo: Good morning, Mr. Tomas!
+Tomas: Morning. Cheerful again today, are we?
+Ivo: Master's letting me brew the medicine on my own today.
+Tomas: Oh. So today I finally get to be the test subject.
+Ivo: Not a test subject! A patient.
+Tomas: Doesn't sound much better.
+Ivo: ...
+Tomas: Hahaha, relax. I've drunk more bottles of that stuff than I can count.
+Ivo: How are you feeling today?
+Tomas: Not bad. Just a bit of a cough last night.
+Ivo: I'll bring your medicine over in a little while.
+Tomas: Alright. Just try not to poison me.
+Ivo: Mr. Tomas!
+===
+
+title: Scene03_Assignment
+tags: day01
+---
+TODAY'S WORK
+Assignment No. 36
+Prepare one bottle of Healing Tonic for Tomas.
+Materials you may need — Sage, Water, Salt.
+Refer to Lesson I for the correct alignment and reaction.
+— Anselm
+
+Ivo: A Healing Tonic? I know this one!
+Anselm: Yesterday you got the reaction conditions wrong.
+Ivo: I only missed one letter.
+Anselm: And the result was miles off.
+Ivo: ...Fine.
+Anselm: Go fetch the materials first. They're on the shelf beside you.
+===
+
+title: Brew_Fail
+tags: day01 brewing
+---
+<<declare $brew_fail_count = 0>>
+<<set $brew_fail_count to $brew_fail_count + 1>>
+<<if $brew_fail_count >= 2>>
+    Anselm: Read the notes again. There's no shame in it.
+<<else>>
+    Ivo: Hmm... that doesn't seem right.
+    Anselm: Check where you placed the materials first. No rush.
+<<endif>>
+===
+
+title: Brew_Success
+tags: day01 brewing
+---
+Success! You get Healing Tonic.
+Ivo: It worked!
+Anselm: Mm. Good color.
+Ivo: Could you not sound so calm every single time?
+Anselm: Should I leap up and applaud instead?
+Ivo: ...No, that's alright.
+===
+
+title: Scene04_DeliverTonic
+tags: day01
+---
+Ivo: Your medicine's ready!
+Tomas: Oh. This one looks decent.
+Ivo: Master said the color's good.
+Tomas: And what do you think?
+Ivo: That it's good, of course!
+Tomas: Haha. Good, then.
+===
+
+title: Scene04_Workshop
+tags: day01
+---
+Anselm: Good work today.
+Ivo: Thank you, Master.
+Anselm: Tomorrow we can probably try distillation.
+Ivo: Really?
+Anselm: Haven't you always wanted to learn it?
+Ivo: I thought you'd make me practice basic tonics another ten times.
+Anselm: I did consider it.
+Ivo: Master!
+===
+
+title: Investigate_StoneDiagram
+tags: day01 investigate
+---
+Anselm's research on the Philosopher's Stone. A subject he has pursued for decades. Ivo hopes to be part of it someday.
+Ivo: Master, will I get to research the Philosopher's Stone with you someday?
+Anselm: Of course.
+Ivo: Once I finish all these basic lessons?
+Anselm: Learn distillation first.
+Ivo: You always say that.
+Anselm: Because you always try to skip ahead.
+===
+
+title: Day01_End
+tags: day01
+---
+Anselm: You can turn in early tonight.
+Ivo: See you tomorrow, Master!
+Anselm: See you tomorrow, Ivo.
+<<end_day>>
 ===
