@@ -15,4 +15,5 @@ MonoBehaviour:
   ingredientName: Salt
   icon: {fileID: 0}
   correctPosition: 3
-  description: 
+  description: White crystals left on the shore when the sea withdraws.Hard, steady,
+    keeping food from rot for years.

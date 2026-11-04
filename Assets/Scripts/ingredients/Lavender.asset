@@ -15,4 +15,5 @@ MonoBehaviour:
   ingredientName: Lavender
   icon: {fileID: 0}
   correctPosition: 1
-  description: 
+  description: Small purple blooms whose scent is too light to hold. It goes wherever
+    the wind goes.

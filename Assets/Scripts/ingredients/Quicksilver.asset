@@ -15,4 +15,5 @@ MonoBehaviour:
   ingredientName: Quicksilver
   icon: {fileID: 0}
   correctPosition: 2
-  description: 
+  description: A metal that refuses to hold a shape. Spill it and it runs in every
+    direction.
