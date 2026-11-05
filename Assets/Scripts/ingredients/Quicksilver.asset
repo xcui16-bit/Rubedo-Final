@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Quicksilver
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Quicksilver
-  icon: {fileID: 0}
+  icon: {fileID: 1217093826, guid: 3b319ad0167a2f142b513b83d8cc5170, type: 3}
   correctPosition: 2
   description: A metal that refuses to hold a shape. Spill it and it runs in every
     direction.

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sage
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Sage
-  icon: {fileID: -414480297, guid: 9c4a502bf5e9a4b5085b2275512bdf62, type: 3}
+  icon: {fileID: 1475863581, guid: d675d90bdf15b674fa602cfe7be484f0, type: 3}
   correctPosition: 0
-  description: Dry grey-green leaves that catch at the first spark. Their smoke drives
-    sickness from a room.
+  description: ' Dry grey-green leaves that catch at the first spark; their smoke
+    drives sickness from a room.'

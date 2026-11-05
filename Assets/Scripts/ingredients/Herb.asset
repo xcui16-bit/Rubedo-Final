@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6cd423b89c8371439e12889d7446e18, type: 3}
   m_Name: Herb
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
-  ingredientName: Herb
+  ingredientName: Lavender
   icon: {fileID: 0}
   correctPosition: 0
   description: aromatic smell

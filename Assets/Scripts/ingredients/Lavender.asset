@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lavender
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Lavender
-  icon: {fileID: 0}
+  icon: {fileID: 1911966251, guid: 386ff7531744af04da3892850b9722ac, type: 3}
   correctPosition: 1
   description: Small purple blooms whose scent is too light to hold. It goes wherever
     the wind goes.
