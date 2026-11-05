@@ -100,10 +100,10 @@ TextureImporter:
       name: IMG_1341_0
       rect:
         serializedVersion: 2
-        x: 188
+        x: 184
         y: 269
-        width: 674
-        height: 636
+        width: 678
+        height: 884
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
