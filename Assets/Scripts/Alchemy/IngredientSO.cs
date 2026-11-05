@@ -10,6 +10,7 @@ public class IngredientSO : ScriptableObject
     public Sprite icon;
     public AlchemyPosition correctPosition;
     public string description;
+    internal string itemID;
 }
 
 public enum AlchemyPosition

@@ -18,6 +18,7 @@ public class AlchemyWheelUI : MonoBehaviour
 
     [Header("Wheel Image")]
     public Image wheelImage;
+    internal static object Instance;
 
     // UPDATE WHEEL DISPLAY
 
@@ -70,7 +71,6 @@ public void ShowResult(string message)
         // Normal: Only change text color
         resultText.color = new Color(1f, 0.93f, 0.65f);
 
-        // Do NOT change wheelImage.color here!
     }
 }
 

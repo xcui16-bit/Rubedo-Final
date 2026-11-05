@@ -6441,6 +6441,7 @@ GameObject:
   - component: {fileID: 3285592251979185782}
   - component: {fileID: 6114900432846204981}
   - component: {fileID: 7224259080133224126}
+  - component: {fileID: 7348291056473829101}
   m_Layer: 5
   m_Name: IngredientPanel
   m_TagString: Untagged
@@ -6528,6 +6529,31 @@ MonoBehaviour:
   prevButton: {fileID: 6596061764667011617}
   nextButton: {fileID: 7095641377764705349}
   pageLabel: {fileID: 0}
+--- !u!114 &7348291056473829101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8121562552273267472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74732f31a8ca4757885afb311c3f9ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IngredientBarUI
+  buttons:
+  - ingredient: {fileID: 11400000, guid: 83279a963bd36ce47a38887673268a20, type: 2}
+    button: {fileID: 4861825648073619389}
+  - ingredient: {fileID: 11400000, guid: 7233aa6064529994fa6877bd77134f77, type: 2}
+    button: {fileID: 7005689090401026928}
+  - ingredient: {fileID: 11400000, guid: d6bf069d9f800fc418543ad8381ba4e4, type: 2}
+    button: {fileID: 1104021060479872780}
+  - ingredient: {fileID: 11400000, guid: e7b464af19701144788d4ee74cf746be, type: 2}
+    button: {fileID: 7269569274543579490}
+  - ingredient: {fileID: 11400000, guid: 03071879d53a1d244b26e324d2f91cb2, type: 2}
+    button: {fileID: 1827794326888411555}
+  - ingredient: {fileID: 11400000, guid: 5780fae16f093bc4fb257fdbda23d7b7, type: 2}
+    button: {fileID: 8638962416712152456}
 --- !u!1 &8260301848765604355
 GameObject:
   m_ObjectHideFlags: 0
