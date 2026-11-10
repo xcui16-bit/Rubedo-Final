@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Water
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Water
-  icon: {fileID: 1899616913, guid: 73d967d1c33ea094db103acc65b1d6de, type: 3}
+  Icon: {fileID: 1899616913, guid: 73d967d1c33ea094db103acc65b1d6de, type: 3}
   correctPosition: 2
   description: Clear and flowing, the first source of every living thing.

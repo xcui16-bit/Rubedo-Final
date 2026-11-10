@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Silver
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Silver
-  icon: {fileID: -1556496535, guid: ef8ec58f802b84647b66d4104a286b3c, type: 3}
+  Icon: {fileID: -1556496535, guid: ef8ec58f802b84647b66d4104a286b3c, type: 3}
   correctPosition: 3
   description: ' A metal dug from deep veins, heavy and cold, as still as stone.'

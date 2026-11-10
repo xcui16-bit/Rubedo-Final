@@ -16,8 +16,8 @@ public class IngredientSlotUI : MonoBehaviour
 
         if (itemIcon != null)
         {
-            if (item.icon != null)
-                itemIcon.sprite = item.icon;
+            if (item.Icon != null)
+                itemIcon.sprite = item.Icon;
             itemIcon.enabled = true;
         }
 

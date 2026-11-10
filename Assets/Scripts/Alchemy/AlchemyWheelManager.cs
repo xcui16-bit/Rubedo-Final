@@ -1,9 +1,13 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(AlchemyWheelUI))]
 public class AlchemyWheelPrototype : MonoBehaviour
 {
+    public static AlchemyWheelPrototype Instance;
+
     [Header("Ingredients")]
     [SerializeField] private IngredientSO herbAsset;
     [SerializeField] private IngredientSO waterAsset;
@@ -11,6 +15,8 @@ public class AlchemyWheelPrototype : MonoBehaviour
 
     [Header("Recipes")]
     [SerializeField] private RecipeSO[] recipes;
+
+    public UnityEvent<IngredientSO> OnIngredientSelected;
 
     private AlchemyWheelUI ui;
     private IngredientSO selected;
@@ -25,6 +31,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
 
     void Awake()
     {
+        Instance = this;
         ui = GetComponent<AlchemyWheelUI>();
     }
 
@@ -54,6 +61,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
     public void SelectIngredient(IngredientSO item)
     {
         Select(item);
+        OnIngredientSelected.Invoke(item);
     }
 
     void Select(IngredientSO item)
@@ -149,7 +157,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
             return;
         }
 
-        // Slot order: Fire, Air, Water, Earth
+        // Slot 顺序一定要一样: Fire, Air, Water, Earth
         IngredientSO[] placed =
         {
             fireSlot,
@@ -191,7 +199,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
             count++;
         }
 
-        // Exactly two ingredients are required
+        // Exactly two ingredients are required，这里要修改这里写死了只有两个
         if (count != 2)
         {
             ui.ShowResult("Select exactly two ingredients.");
@@ -230,9 +238,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         ui.ShowResult("Failed Reaction. Try again.");
     }
 
-    // RESET
-
-   
+ // Reset
 public void ResetWheel()
 {
     selected = null;

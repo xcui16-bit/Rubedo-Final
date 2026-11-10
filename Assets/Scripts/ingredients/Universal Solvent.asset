@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Universal Solvent
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Universal Solvent
-  icon: {fileID: 1161249990, guid: 435799a247846094aaff53059a830548, type: 3}
+  Icon: {fileID: 1161249990, guid: 435799a247846094aaff53059a830548, type: 3}
   correctPosition: 2
   description: 

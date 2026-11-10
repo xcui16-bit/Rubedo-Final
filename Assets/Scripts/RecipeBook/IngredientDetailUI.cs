@@ -12,9 +12,10 @@ public class IngredientDetailUI : MonoBehaviour
     void Start()
     {
         if (detailPanel) detailPanel.SetActive(false);
+        AlchemyWheelPrototype.Instance.OnIngredientSelected.AddListener(Show);
     }
 
-    public void Show(IngredientSO item)
+    void Show(IngredientSO item)
     {
         if (item == null || detailPanel == null)
             return;
@@ -24,8 +25,8 @@ public class IngredientDetailUI : MonoBehaviour
         if (descriptionText) descriptionText.text = item.description;
         if (iconImage)
         {
-            iconImage.sprite = item.icon;
-            iconImage.enabled = item.icon != null;
+            iconImage.sprite = item.Icon;
+            iconImage.enabled = item.Icon != null;
         }
     }
 }

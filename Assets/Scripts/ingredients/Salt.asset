@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Salt
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Salt
-  icon: {fileID: 1414140115, guid: c5a8e446c45c9ed47bfa8fad5ac0cb33, type: 3}
+  Icon: {fileID: 1414140115, guid: c5a8e446c45c9ed47bfa8fad5ac0cb33, type: 3}
   correctPosition: 3
   description: White crystals left on the shore when the sea withdraws.Hard, steady,
     keeping food from rot for years.

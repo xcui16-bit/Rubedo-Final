@@ -5,6 +5,11 @@ using UnityEngine.UI;
 public class IngredientPager : MonoBehaviour
 {
     public GameObject[] pages;
+    [Header("Dynamic Page Generation")]
+    public GameObject pagePrefab;
+    public Transform pageParent;
+    private const int ITEMS_PER_PAGE = 6;
+
     public Button prevButton;
     public Button nextButton;
     public TMP_Text pageLabel;
@@ -17,6 +22,48 @@ public class IngredientPager : MonoBehaviour
         if (nextButton) nextButton.onClick.AddListener(Next);
         ShowPage(0);
     }
+
+
+
+public Transform GetPageForItemIndex(int itemIndex)
+{
+    if (pages == null || pages.Length == 0 || pages[0] == null)
+    {
+        Debug.LogError("First inventory page is missing!");
+        return null;
+    }
+
+    // Calculate which page this ingredient belongs to
+    int pageIndex = itemIndex / ITEMS_PER_PAGE;
+
+    // Create new pages only when necessary
+    while (pages.Length <= pageIndex)
+    {
+        if (pagePrefab == null || pageParent == null)
+        {
+            Debug.LogError("Page Prefab or Page Parent is missing!");
+            return null;
+        }
+
+        GameObject newPage = Instantiate(
+            pagePrefab,
+            pageParent,
+            false
+        );
+
+        newPage.SetActive(false);
+
+        // Add the new page to the existing pages array
+        System.Array.Resize(ref pages, pages.Length + 1);
+
+        pages[pages.Length - 1] = newPage;
+    }
+
+    // Refresh page label and navigation buttons
+    ShowPage(currentPage);
+
+    return pages[pageIndex].transform;
+}
 
     public void Next()
     {

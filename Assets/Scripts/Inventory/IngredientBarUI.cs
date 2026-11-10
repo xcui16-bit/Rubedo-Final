@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class IngredientBarUI : MonoBehaviour
@@ -11,49 +12,80 @@ public class IngredientBarUI : MonoBehaviour
         public GameObject button;
     }
 
+    [Header("Ingredient Prefab")]
+    public IngredientUI IngredientPrefab;
+
+    [Header("Inventory")]
     public IngredientButtonEntry[] buttons;
+
+    private IngredientPager ingredientPager;
+
+    private List<IngredientSO> ingredients;
 
     private void Awake()
     {
         Instance = this;
-        HideButtons();
-    }
 
-    void HideButtons()
-    {
-        if (buttons == null)
-            return;
+        ingredients = new List<IngredientSO>();
 
-        foreach (IngredientButtonEntry entry in buttons)
+        ingredientPager = GetComponent<IngredientPager>();
+
+        if (ingredientPager == null)
         {
-            if (entry.button != null)
-                entry.button.SetActive(false);
+            Debug.LogError("IngredientPager component is missing!");
         }
     }
+
+    // ==============================
+    // ADD INGREDIENT
 
     public bool AddItem(IngredientSO itemData)
     {
-        if (itemData == null || buttons == null)
+        // Check ingredient
+        if (itemData == null)
             return false;
 
-        foreach (IngredientButtonEntry entry in buttons)
+        if (IngredientPrefab == null || ingredientPager == null)
         {
-            if (entry.button == null || entry.ingredient == null)
-                continue;
-
-            bool sameItem = entry.ingredient == itemData
-                || entry.ingredient.ingredientName == itemData.ingredientName;
-
-            if (!sameItem)
-                continue;
-
-            entry.button.SetActive(true);
-            return true;
+            Debug.LogError("Ingredient UI references are missing!");
+            return false;
         }
 
-        Debug.Log("No button for " + itemData.ingredientName);
-        return false;
+        // Prevent duplicate ingredients
+        if (ingredients.Contains(itemData))
+            return false;
+
+        // Find the correct page
+        Transform page = ingredientPager.GetPageForItemIndex(
+            ingredients.Count
+        );
+
+        if (page == null)
+            return false;
+
+        // Create ingredient UI
+        IngredientUI newIngredient = Instantiate(
+            IngredientPrefab,
+            page,
+            false
+        );
+
+        // Initialize ingredient button
+        newIngredient.Initialize(itemData);
+
+        // Record collected ingredient
+        ingredients.Add(itemData);
+
+        Debug.Log(
+            "Added: " + itemData.ingredientName +
+            " | Total: " + ingredients.Count
+        );
+
+        return true;
     }
+
+    // USE SELECTED ITEM
+
 
     public void UseSelectedItem()
     {
