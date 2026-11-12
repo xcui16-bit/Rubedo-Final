@@ -7,13 +7,12 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: bed
+  m_Name: madera
   m_Shader: {fileID: 4800000, guid: a16c7eed729b84dd59452b255a8d0637, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
-  - _HALFTONE_ON
   - _METALLICSPECGLOSSMAP
   - _NORMALMAP
   - _USECUSTOMLIGHT_ON
@@ -29,11 +28,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: e2cea0bf9d63548c0a8638722e8739c0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 35cce3d6f891d4d5a884224420513287, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 295c44c822dd84f46a4394a0653680de, type: 3}
+        m_Texture: {fileID: 2800000, guid: 552252e51f0f64f628b95ffeee6c2b13, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -53,11 +52,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: e2cea0bf9d63548c0a8638722e8739c0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 35cce3d6f891d4d5a884224420513287, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 5ed15f6c59f334e10b2544721fc62e9b, type: 3}
+        m_Texture: {fileID: 2800000, guid: b6a1d2eefd82343c49fae4717fd76d42, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -105,7 +104,7 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Halftone: 1
+    - _Halftone: 0
     - _HalftoneSize: 7
     - _HalftoneWidth: 0.15
     - _Metallic: 0
@@ -132,11 +131,11 @@ Material:
     - _CustomLightDir: {r: 0.5, g: 1, b: 0.3, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor: {r: 0.19999996, g: 0.11999995, b: 0.17999998, a: 1}
-    - _ShadowColor: {r: 0.3299916, g: 0.3210662, b: 0.3679245, a: 1}
+    - _ShadowColor: {r: 0.7830189, g: 0.64375013, b: 0.6020381, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &5973475904252163824
+--- !u!114 &305806534226608063
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
