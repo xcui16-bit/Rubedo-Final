@@ -8,19 +8,21 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LabWall
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: a16c7eed729b84dd59452b255a8d0637, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _METALLICSPECGLOSSMAP
   - _NORMALMAP
-  m_InvalidKeywords: []
+  - _OCCLUSIONMAP
+  - _PARALLAXMAP
+  - _USECUSTOMLIGHT_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -28,11 +30,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 6cfbe2b80d558447f842deede423c3b4, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+        m_Texture: {fileID: 2800000, guid: f30818e84d9a94d26ba3849fbffb032a, type: 3}
+        m_Scale: {x: 2.06, y: 1.08}
+        m_Offset: {x: 3.4, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 8ad4d25d2cd36472e853d2668ae2cb12, type: 3}
+        m_Texture: {fileID: 2800000, guid: 444fcec3213694b5aa9bb16489672f00, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -52,19 +54,19 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 6cfbe2b80d558447f842deede423c3b4, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+        m_Texture: {fileID: 2800000, guid: b51442e8f0c1a42baa762c251f94b103, type: 3}
+        m_Scale: {x: 1.77, y: 1}
+        m_Offset: {x: 1.53, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 94fc513fb02e94e5f867e569ca3e68e7, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7900f22ae401f412dab440aa772eef92, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 345c6e9b81cb6490ab42a9aa9b2ca1d8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 68731a4260a814d3a9d35e870349274d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -94,12 +96,12 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
-    - _Cutoff: 0.5
+    - _Cutoff: 0.558
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _EdgeSoftness: 0.01
+    - _EdgeSoftness: 0.077
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
@@ -109,10 +111,10 @@ Material:
     - _HalftoneWidth: 0.15
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _OutlineWidth: 1
+    - _OutlineWidth: 4.94
     - _Parallax: 0.005
     - _QueueOffset: 0
-    - _ReceiveShadow: 0
+    - _ReceiveShadow: 0.098
     - _ReceiveShadows: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
@@ -120,7 +122,7 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _Threshold: 0.402
+    - _Threshold: 0.348
     - _UseCustomLight: 1
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
@@ -128,10 +130,10 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CustomLightDir: {r: 0.5, g: 1, b: 0.3, a: 0}
+    - _CustomLightDir: {r: -0.56, g: 0.2, b: 0.21, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 0.19999996, g: 0.11999995, b: 0.17999998, a: 1}
-    - _ShadowColor: {r: 0.54999995, g: 0.5, b: 0.75, a: 1}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowColor: {r: 0.5943396, g: 0.5710356, b: 0.5410733, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
