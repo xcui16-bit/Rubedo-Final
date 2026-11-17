@@ -1,0 +1,94 @@
+﻿
+title: A1_Anselm_Intro
+---
+<<declare $anselmIntroDone = false>>
+<<declare $tomasIntroDone = false>>
+
+Ivo: Morning, Master!
+
+Anselm: You're early today.
+
+Ivo: Well, I was late yesterday.
+
+Anselm: Ah, making up for lost time?
+
+Ivo: That's the idea!
+
+Anselm: Impeccable logic.
+Anselm: Let's hope your experiments are just as precise.
+
+Ivo: Of course!
+
+Anselm: Go check on Tomas first.
+Anselm: He didn't sleep well last night.
+
+Ivo: At once!
+
+<<set $anselmIntroDone = true>>
+===
+
+
+title: A1_Tomas_Entry
+---
+<<if $tomasIntroDone == false>>
+    <<jump A1_Tomas_Intro>>
+<<else>>
+    <<jump A1_Tomas_Idle>>
+<<endif>>
+===
+
+
+title: A1_Tomas_Intro
+---
+Ivo: Morning, Tomas!
+
+Tomas: Morning! What's got you so cheerful today?
+
+Ivo: Master says I can make your medicine myself today!
+
+Tomas: Oh, did he? Am I your test subject now?
+
+Ivo: Well, you're the patient. That's a little different!
+
+Tomas: Ah, good. So I get to complain about the medicine.
+
+Ivo: You already do!
+
+Tomas: And I intend to keep doing it.
+
+Ivo: Tomas!
+
+Tomas: Ha! I'm only jesting.
+Tomas: I've been drinking Anselm's tonics for years.
+Tomas: I'm sure I'll survive yours.
+
+Ivo: That's not very reassuring.
+
+Tomas: Well, you're the one making it!
+
+Ivo: ...Anyway. How are you feeling today?
+
+Tomas: Not bad. Had a bit of a cough last night, that's all.
+
+Ivo: I'll bring your medicine over as soon as it's ready.
+
+Tomas: Good. Try not to poison me, will you?
+
+Ivo: Tomas!
+
+<<set $tomasIntroDone = true>>
+===
+
+
+title: A1_Tomas_Idle
+---
+Tomas: How's the medicine coming along?
+
+Ivo: I'm working on it.
+
+Tomas: Good. No need to rush on my account.
+
+Ivo: I'll make sure it's done properly.
+
+Tomas: That's what I like to hear.
+===

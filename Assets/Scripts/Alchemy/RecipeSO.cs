@@ -11,6 +11,7 @@ public class RecipeSO : ScriptableObject
 
     public IngredientSO result;
 
+//这里就是Match用的函数
     public bool Matches(
         IngredientSO first,
         IngredientSO second,
