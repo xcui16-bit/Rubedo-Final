@@ -1647,10 +1647,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.LineAdvancerInput.KeyCodes
   lineAdvancer: {fileID: 669902736}
-  hurryUpLineKeyCode: 32
+  hurryUpLineKeyCode: 13
   nextLineKeyCode: 27
-  hurryUpOptionsKeyCode: 32
-  cancelDialogueKeyCode: 0
+  hurryUpOptionsKeyCode: 13
+  cancelDialogueKeyCode: 27
 --- !u!114 &772477692 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6862767668098365795, guid: 49bc93317e685c24593bc94dab300f7b, type: 3}
