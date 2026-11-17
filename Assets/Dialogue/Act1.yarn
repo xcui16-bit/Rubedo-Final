@@ -25,6 +25,7 @@ Anselm: He didn't sleep well last night.
 Ivo: At once!
 
 <<set $anselmIntroDone = true>>
+<<start_tutorial>>
 ===
 
 title: A1_Tomas_Entry

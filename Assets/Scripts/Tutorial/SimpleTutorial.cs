@@ -80,7 +80,7 @@ public class SimpleTutorial : MonoBehaviour
         s.Circle.transform.DOKill();
         s.Group.SetActive(false);
 
-        s.BookButton.onClick.Invoke();
+        if(s.BookButton != null) s.BookButton.onClick.Invoke();
 
         DOVirtual.DelayedCall(0.4f, () => Show(current + 1)).SetUpdate(true);
     }
