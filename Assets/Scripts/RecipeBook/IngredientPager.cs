@@ -24,7 +24,7 @@ public class IngredientPager : MonoBehaviour
     }
 
 
-
+//判断页数的函数，1-6，7-12，13-18
 public Transform GetPageForItemIndex(int itemIndex)
 {
     if (pages == null || pages.Length == 0 || pages[0] == null)
