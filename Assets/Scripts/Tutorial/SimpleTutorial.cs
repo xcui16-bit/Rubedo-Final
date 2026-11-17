@@ -26,6 +26,7 @@ public class SimpleTutorial : MonoBehaviour
     int current;
     bool pending;
     bool running;
+    bool done;
 
    void Awake()
     {
@@ -43,7 +44,7 @@ public class SimpleTutorial : MonoBehaviour
 
     private void StartTutorial()
     {
-        if(running || PlayerPrefs.GetInt("TutorialDone", 0) == 1) return;
+        if(running || done) return;
         running = true;
         SetLock(true);
         Show(0);
@@ -56,7 +57,8 @@ public class SimpleTutorial : MonoBehaviour
         if (current >= Steps.Length)
         {
             SetLock(false);
-            PlayerPrefs.SetInt("TutorialDone", 1);
+            running = false;
+            done = true;
             return;
         }
 
@@ -92,7 +94,4 @@ public class SimpleTutorial : MonoBehaviour
         Cursor.visible = on;
         Cursor.lockState = on ? CursorLockMode.None : CursorLockMode.Locked; 
     }
-
-    [ContextMenu("Reset Tutorial")]
-    void ResetTutorial() => PlayerPrefs.DeleteKey("TutorialDone");
 }

@@ -27,7 +27,6 @@ Ivo: At once!
 <<set $anselmIntroDone = true>>
 ===
 
-
 title: A1_Tomas_Entry
 ---
 <<if $tomasIntroDone == false>>
@@ -77,11 +76,6 @@ Tomas: Good. Try not to poison me, will you?
 Ivo: Tomas!
 
 <<set $tomasIntroDone = true>>
-
-Anselm: To get your note Ivo.
-
-Ivo: Got it.
-<<start_tutorial>>
 ===
 
 
