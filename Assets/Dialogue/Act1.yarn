@@ -77,6 +77,11 @@ Tomas: Good. Try not to poison me, will you?
 Ivo: Tomas!
 
 <<set $tomasIntroDone = true>>
+
+Anselm: To get your note Ivo.
+
+Ivo: Got it.
+<<start_tutorial>>
 ===
 
 
