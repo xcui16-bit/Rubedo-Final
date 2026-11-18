@@ -7,26 +7,25 @@ public class RecipeBookUI : MonoBehaviour
 {
     [Header("UI")]
     public GameObject bookPanel;
-    public GameObject[] pages;
-    public Button bookButton;
-    public Button prevButton;
-    public Button nextButton;
-    public Button closeButton;
-    public TextMeshProUGUI pageLabel;
+
+    public enum BookSection { Task, Note }
+
+    public GameObject[] taskPages;
+    public GameObject[] notePages;
+
+    GameObject[] ActivePages =>
+    section == BookSection.Task ? taskPages : notePages;
 
     [Header("Player")]
     public vThirdPersonInput playerInput;
 
-    int currentPage;
     bool isOpen;
+    BookSection section = BookSection.Task;
+    int taskPage;
+    int notePage;
 
     void Start()
     {
-        if (bookButton) bookButton.onClick.AddListener(Open);
-        if (prevButton) prevButton.onClick.AddListener(Prev);
-        if (nextButton) nextButton.onClick.AddListener(Next);
-        if (closeButton) closeButton.onClick.AddListener(Close);
-
         if (bookPanel) bookPanel.SetActive(false);
         ShowPage(0);
     }
@@ -44,7 +43,7 @@ public class RecipeBookUI : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         if (playerInput) playerInput.enabled = false;
-        ShowPage(currentPage);
+        ShowPage(section == BookSection.Task ? taskPage : notePage);
     }
 
     public void Close()
@@ -56,39 +55,56 @@ public class RecipeBookUI : MonoBehaviour
 
     public void Next()
     {
-        if (pages == null || currentPage >= pages.Length - 1)
+        GameObject[] active = ActivePages;
+        int page = section == BookSection.Task ? taskPage : notePage;
+        if (active == null || page >= active.Length - 1)
             return;
-        ShowPage(currentPage + 1);
+        ShowPage(page + 1);
     }
 
     public void Prev()
     {
-        if (currentPage <= 0)
+        GameObject[] active = ActivePages;
+        int page = section == BookSection.Task ? taskPage : notePage;
+        if (active == null || page <= 0)
             return;
-        ShowPage(currentPage - 1);
+        ShowPage(page - 1);
+    }
+
+    public void ShowTask() => ShowSection(BookSection.Task);
+    public void ShowNote() => ShowSection(BookSection.Note);
+    
+    public void ShowSection(BookSection next)
+    {
+    section = next;
+    SetGroupActive(taskPages, next == BookSection.Task);
+    SetGroupActive(notePages, next == BookSection.Note);
+    ShowPage(0);
+    }
+
+    void SetGroupActive(GameObject[] group, bool active)
+    {
+    if (group == null)
+        return;
+
+    for (int i = 0; i < group.Length; i++)
+    {
+        if (group[i])
+            group[i].SetActive(active);
+    }
     }
 
     void ShowPage(int index)
     {
-        if (pages != null && pages.Length > 0)
-            currentPage = Mathf.Clamp(index, 0, pages.Length - 1);
-        else
-            currentPage = 0;
+        GameObject[] active = ActivePages;
+        if (active == null || active.Length == 0)
+            return;
 
-        if (pages != null)
-        {
-            for (int i = 0; i < pages.Length; i++)
-            {
-                if (pages[i])
-                    pages[i].SetActive(i == currentPage);
-            }
-        }
+        int page = Mathf.Clamp(index, 0, active.Length - 1);
+        if (section == BookSection.Task) taskPage = page;
+        else notePage = page;
 
-        if (pageLabel)
-            pageLabel.text = (currentPage + 1) + " / 4";
-        if (prevButton)
-            prevButton.interactable = currentPage > 0;
-        if (nextButton)
-            nextButton.interactable = pages != null && currentPage < pages.Length - 1;
+        for (int i = 0; i < active.Length; i++)
+            if (active[i]) active[i].SetActive(i == page);
     }
 }
