@@ -46,7 +46,10 @@ public class SimpleTutorial : MonoBehaviour
     {
         if(running || done) return;
         running = true;
-        SetLock(true);
+        if (Overlay) Overlay.SetActive(true);
+        if (BlurVolume) BlurVolume.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         Show(0);
     }
 
@@ -56,9 +59,12 @@ public class SimpleTutorial : MonoBehaviour
 
         if (current >= Steps.Length)
         {
-            SetLock(false);
             running = false;
             done = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (Overlay) Overlay.SetActive(false);
+            if (BlurVolume) BlurVolume.SetActive(false);
             return;
         }
 
@@ -85,13 +91,13 @@ public class SimpleTutorial : MonoBehaviour
         DOVirtual.DelayedCall(0.4f, () => Show(current + 1)).SetUpdate(true);
     }
 
-    void SetLock(bool on)
-    {
-        Overlay.SetActive(on);
-        BlurVolume.SetActive(on);
-        foreach (var m in LockScripts) m.enabled = !on;
+    // void SetLock(bool on)
+    // {
+    //     Overlay.SetActive(on);
+    //     BlurVolume.SetActive(on);
+    //     foreach (var m in LockScripts) m.enabled = !on;
 
-        Cursor.visible = on;
-        Cursor.lockState = on ? CursorLockMode.None : CursorLockMode.Locked; 
-    }
+    //     Cursor.visible = on;
+    //     Cursor.lockState = on ? CursorLockMode.None : CursorLockMode.Locked; 
+    // }
 }
