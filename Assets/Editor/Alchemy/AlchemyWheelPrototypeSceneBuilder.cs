@@ -79,7 +79,7 @@ public static class AlchemyWheelPrototypeSceneBuilder
 
         if (!File.Exists(SampleScenePath))
         {
-            Debug.LogError("SampleScene is missing; cannot create Alchemy Wheel prototype scene.");
+            //Debug.LogError("SampleScene is missing; cannot create Alchemy Wheel prototype scene.");
             return;
         }
 
