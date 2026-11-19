@@ -150,93 +150,95 @@ public class AlchemyWheelPrototype : MonoBehaviour
     // COMBINE
 
     public void Combine()
+{
+    // Check reaction
+    if (reaction == Reaction.None)
     {
-        if (reaction == Reaction.None)
+        ui.ShowResult("Select a reaction.");
+        return;
+    }
+
+    // Four elemental slots
+    IngredientSO[] placed =
+    {
+        fireSlot,
+        airSlot,
+        waterSlot,
+        earthSlot
+    };
+
+    // Corresponding elemental positions
+    AlchemyPosition[] positions =
+    {
+        AlchemyPosition.Fire,
+        AlchemyPosition.Air,
+        AlchemyPosition.Water,
+        AlchemyPosition.Earth
+    };
+
+    int count = 0;
+
+    // Check ingredients and their positions
+    for (int i = 0; i < placed.Length; i++)
+    {
+        if (placed[i] == null)
+            continue;
+
+        // Validate elemental position
+        if (placed[i].correctPosition != positions[i])
         {
-            ui.ShowResult("Select a reaction.");
+            ui.ShowResult(
+                "Failed Reaction. Wrong position."
+            );
             return;
         }
 
-        // Slot 顺序一定要一样: Fire, Air, Water, Earth
-        IngredientSO[] placed =
+        count++;
+    }
+
+    // Support 2 or 3 ingredients
+    if (count != 2 && count != 3)
+    {
+        ui.ShowResult(
+            "Select two or three ingredients."
+        );
+        return;
+    }
+
+    // Check RecipeSO assets
+    if (recipes == null || recipes.Length == 0)
+    {
+        Debug.LogError("No RecipeSO assets assigned!");
+        return;
+    }
+
+    // Find matching recipe
+    foreach (RecipeSO recipe in recipes)
+    {
+        if (recipe == null)
+            continue;
+
+        if (recipe.Matches(placed, reaction))
         {
-            fireSlot,
-            airSlot,
-            waterSlot,
-            earthSlot
-        };
-
-        // Must match the slot order above
-        AlchemyPosition[] positions =
-        {
-            AlchemyPosition.Fire,
-            AlchemyPosition.Air,
-            AlchemyPosition.Water,
-            AlchemyPosition.Earth
-        };
-
-        IngredientSO first = null;
-        IngredientSO second = null;
-        int count = 0;
-
-        for (int i = 0; i < placed.Length; i++)
-        {
-            if (placed[i] == null)
-                continue;
-
-            // Check whether the position is correct
-            if (placed[i].correctPosition != positions[i])
+            if (recipe.result == null)
             {
-                ui.ShowResult("Failed Reaction. Wrong position.");
-                return;
-            }
-
-            if (count == 0)
-                first = placed[i];
-            else if (count == 1)
-                second = placed[i];
-
-            count++;
-        }
-
-        // Exactly two ingredients are required，这里要修改这里写死了只有两个
-        if (count != 2)
-        {
-            ui.ShowResult("Select exactly two ingredients.");
-            return;
-        }
-
-        if (recipes == null || recipes.Length == 0)
-        {
-            Debug.LogError("No RecipeSO assets assigned!");
-            return;
-        }
-
-        // Find a matching RecipeSO
-        foreach (RecipeSO recipe in recipes)
-        {
-            if (recipe == null)
-                continue;
-
-            if (recipe.Matches(first, second, reaction))
-            {
-                if (recipe.result == null)
-                {
-                    Debug.LogError(
-                        "Recipe result is missing: " + recipe.name
-                    );
-                    return;
-                }
-
-                ui.ShowResult(
-                    "Success! " + recipe.result.ingredientName
+                Debug.LogError(
+                    "Recipe result is missing: " + recipe.name
                 );
                 return;
             }
-        }
 
-        ui.ShowResult("Failed Reaction. Try again.");
+            ui.ShowResult(
+                "Success! " + recipe.result.ingredientName
+            );
+
+            return;
+        }
     }
+
+    // No recipe matched
+    ui.ShowResult("Failed Reaction. Try again.");
+}
 
  // Reset
 public void ResetWheel()
