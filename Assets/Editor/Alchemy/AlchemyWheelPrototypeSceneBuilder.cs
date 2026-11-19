@@ -40,7 +40,7 @@ public static class AlchemyWheelPrototypeSceneBuilder
 
         if (File.Exists(ScenePath))
         {
-            EnsureStartupScene();
+            // EnsureStartupScene();
             return;
         }
 
@@ -103,38 +103,38 @@ public static class AlchemyWheelPrototypeSceneBuilder
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        EnsureStartupScene();
+        // EnsureStartupScene();
         Debug.Log("Alchemy Wheel Prototype scene created at " + ScenePath);
     }
 
-    static void EnsureStartupScene()
-    {
-        var scenes = new List<EditorBuildSettingsScene>();
-        var listed = false;
-        foreach (var existing in EditorBuildSettings.scenes)
-        {
-            if (existing.path == ScenePath)
-            {
-                listed = true;
-                continue;
-            }
+    // static void EnsureStartupScene()
+    // {
+    //     var scenes = new List<EditorBuildSettingsScene>();
+    //     var listed = false;
+    //     foreach (var existing in EditorBuildSettings.scenes)
+    //     {
+    //         if (existing.path == ScenePath)
+    //         {
+    //             listed = true;
+    //             continue;
+    //         }
 
-            scenes.Add(existing);
-        }
+    //         scenes.Add(existing);
+    //     }
 
-        scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
-        bool alreadyFirst = listed
-            && EditorBuildSettings.scenes.Length > 0
-            && EditorBuildSettings.scenes[0].enabled
-            && EditorBuildSettings.scenes[0].path == ScenePath;
+    //     scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
+    //     bool alreadyFirst = listed
+    //         && EditorBuildSettings.scenes.Length > 0
+    //         && EditorBuildSettings.scenes[0].enabled
+    //         && EditorBuildSettings.scenes[0].path == ScenePath;
 
-        if (!alreadyFirst)
-            EditorBuildSettings.scenes = scenes.ToArray();
+    //     if (!alreadyFirst)
+    //         EditorBuildSettings.scenes = scenes.ToArray();
 
-        var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
-        if (sceneAsset != null && EditorSceneManager.playModeStartScene != sceneAsset)
-            EditorSceneManager.playModeStartScene = sceneAsset;
-    }
+    //     var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
+    //     if (sceneAsset != null && EditorSceneManager.playModeStartScene != sceneAsset)
+    //         EditorSceneManager.playModeStartScene = sceneAsset;
+    // }
 
     static Canvas CreateCanvas()
     {
