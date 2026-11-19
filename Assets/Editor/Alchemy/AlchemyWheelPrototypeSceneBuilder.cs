@@ -88,7 +88,7 @@ public static class AlchemyWheelPrototypeSceneBuilder
 
         if (!AssetDatabase.CopyAsset(SampleScenePath, ScenePath))
         {
-            Debug.LogError("Failed to copy SampleScene into AlchemyWheelPrototype.");
+            //Debug.LogError("Failed to copy SampleScene into AlchemyWheelPrototype.");
             return;
         }
 
