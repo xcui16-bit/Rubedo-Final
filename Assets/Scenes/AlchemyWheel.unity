@@ -1855,6 +1855,50 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &572323735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6829182990996924138, guid: 68451e56f758f204685a7e5344d6f442, type: 3}
+  m_PrefabInstance: {fileID: 1672323316}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &572323739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572323735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ae7a9a5cf9c4864aa590abb428bb41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupItem
+  itemData: {fileID: 11400000, guid: 5780fae16f093bc4fb257fdbda23d7b7, type: 2}
+  promptUI: {fileID: 1925962115}
+  pickupDialogue:
+  - 'YAY
+
+'
+--- !u!65 &572323740
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572323735}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.018266521, y: 0.01518787, z: 0.02947032}
+  m_Center: {x: 8.021084e-10, y: 0.0076058125, z: 0.0056020548}
 --- !u!1 &597247443
 GameObject:
   m_ObjectHideFlags: 0
@@ -5112,7 +5156,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6829182990996924138, guid: 68451e56f758f204685a7e5344d6f442, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 572323740}
+    - targetCorrespondingSourceObject: {fileID: 6829182990996924138, guid: 68451e56f758f204685a7e5344d6f442, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 572323739}
   m_SourcePrefab: {fileID: 100100000, guid: 68451e56f758f204685a7e5344d6f442, type: 3}
 --- !u!1 &1760515592
 GameObject:
