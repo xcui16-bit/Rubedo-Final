@@ -120,7 +120,7 @@ Material:
     - _HalftoneWidth: 0.15
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _OutlineWidth: 1
+    - _OutlineWidth: 0.52
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadow: 0
