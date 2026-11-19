@@ -93,3 +93,24 @@ Ivo: I'll make sure it's done properly.
 
 Tomas: That's what I like to hear.
 ===
+
+title: Door_LabToGarden
+---
+Ivo: Should I go to the garden?
+
+-> Yes
+    <<teleport_to GardenSpawn>>
+-> No
+    Ivo: Maybe later.
+===
+
+
+title: Door_GardenToLab
+---
+Ivo: Should I go back to the laboratory?
+
+-> Yes
+    <<teleport_to LabSpawn>>
+-> No
+    Ivo: Not yet.
+===
