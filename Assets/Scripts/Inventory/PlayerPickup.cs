@@ -12,21 +12,7 @@ public class PlayerPickup : MonoBehaviour
 
             if (currentItem != null)
             {
-                Debug.Log("Picking up item: " + currentItem.name);
                 currentItem.PickUp();
-            }
-            else
-            {
-                Debug.Log("Trying to use selected toolbar item");
-
-                if (IngredientBarUI.Instance != null)
-                {
-                    IngredientBarUI.Instance.UseSelectedItem();
-                }
-                else
-                {
-                    Debug.LogWarning("IngredientBarUI.Instance is null");
-                }
             }
         }
     }

@@ -8,28 +8,14 @@ public class PickupItem : MonoBehaviour
     public string[] pickupDialogue;
 
     public void PickUp()
+{
+    if (pickupDialogue != null && pickupDialogue.Length > 0)
     {
-        Debug.Log("PickUp called on: " + gameObject.name);
-
-        if (IngredientBarUI.Instance != null)
-        {
-            bool added = IngredientBarUI.Instance.AddItem(itemData);
-
-            if (added)
-            {
-                if (pickupDialogue != null && pickupDialogue.Length > 0)
-                {
-//                    TutorialDialogueManager.instance.StartDialogue(pickupDialogue);
-                }
-
-                Destroy(gameObject);
-            }
-        }
-        else
-        {
-            Debug.LogWarning("IngredientBarUI.Instance is null");
-        }
+        // TutorialDialogueManager.instance.StartDialogue(pickupDialogue);
     }
+
+    Destroy(gameObject);
+}
 
     public void ShowPrompt(bool show)
     {
