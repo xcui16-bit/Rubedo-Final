@@ -13,6 +13,7 @@ public class IngredientDetailUI : MonoBehaviour
     {
         if (detailPanel) detailPanel.SetActive(false);
         AlchemyWheelPrototype.Instance.OnIngredientSelected.AddListener(Show);
+        gameObject.SetActive(false);
     }
 
     void Show(IngredientSO item)
