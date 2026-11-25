@@ -4,9 +4,6 @@ public class PickupItem : MonoBehaviour
     public IngredientSO itemData;
     public GameObject promptUI;
 
-    [TextArea(2, 4)]
-    public string[] pickupDialogue;
-
     public void PickUp()
     {
         Debug.Log("PickUp called on: " + gameObject.name);
@@ -17,11 +14,7 @@ public class PickupItem : MonoBehaviour
 
             if (added)
             {
-                if (pickupDialogue != null && pickupDialogue.Length > 0)
-                {
-//                    TutorialDialogueManager.instance.StartDialogue(pickupDialogue);
-                }
-
+                ShowPrompt(false);
                 Destroy(gameObject);
             }
         }
