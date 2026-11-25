@@ -1,0 +1,1538 @@
+fileFormatVersion: 2
+guid: 9598e0aa0c873472992a9d63a60db6cc
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: IvoWalk
+      takeName: Take 001
+      internalID: 1827226128182048838
+      firstFrame: 1
+      lastFrame: 25
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Root
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Chest_Jnt
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Neck_Jnt
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Skull_Jnt
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_Clavicle_Jnx
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_UpperArm_Jnt
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_LowerArm_Jnt
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_Hand_Jnt
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_Clavicle_Jnx
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_UpperArm_Jnt
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_LowerArm_Jnt
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_Hand_Jnt
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_UpperLeg_Jnt1
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_LowerLeg_Jnt
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: L_Foot_Jx
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_UpperLeg_Jnt
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_LowerLeg_Jnt
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: R_Foot_Jx
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Ivo(Clone)
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CharGeo_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 5.4173675, y: 5.4173675, z: 5.4173675}
+    - name: ear
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: face
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hands
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hands1
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1, y: 1, z: 1}
+    - name: pCylinder1
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: polySurface2
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: polySurface3
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: polySurface7
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pSphere1
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pTorus1
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pTorus2
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Top_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cog_Ctrl
+      parentName: 
+      position: {x: -0, y: 1.01, z: 0.11531673}
+      rotation: {x: 0.0098953, y: -0, z: -0, w: 0.99995106}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Root
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Chest_Ctrl
+      parentName: 
+      position: {x: -0.20818596, y: -1.1368684e-15, z: 0.008256288}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Chest_Jnt
+      parentName: 
+      position: {x: -0.000000019073486, y: 1.183095e-15, z: 0}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak_Grp
+      parentName: 
+      position: {x: -7.888609e-33, y: -0.20818597, z: -0.008256288}
+      rotation: {x: 0, y: -0, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CloakCtrl_Grp
+      parentName: 
+      position: {x: -0.32787016, y: -1.2989609e-15, z: -0.12562285}
+      rotation: {x: 0, y: -0, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak_Ctrl
+      parentName: 
+      position: {x: -0.012209032, y: 1.9985773e-16, z: -0.035839546}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak_Grp
+      parentName: 
+      position: {x: 1.4210854e-16, y: 0, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01_RootConnection_Grp
+      parentName: 
+      position: {x: -0.25569344, y: -0.14063105, z: -0.09270157}
+      rotation: {x: 0.05532979, y: 0.06934353, z: 0.6212386, w: 0.77858377}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02_RootConnection_Grp
+      parentName: 
+      position: {x: 6.217249e-16, y: -0.3818273, z: 3.8635761e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03_RootConnection_Grp
+      parentName: 
+      position: {x: 9.592326e-16, y: -0.35003078, z: 8.437695e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04_RootConnection_Grp
+      parentName: 
+      position: {x: 1.4743761e-15, y: -0.25923273, z: 2.753353e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Mid_Cloak_Grp
+      parentName: 
+      position: {x: 1.01, y: -2.2426505e-16, z: -0.11531673}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak01_RootConnection_Grp
+      parentName: 
+      position: {x: 0.00000030517577, y: 1.2515962, z: -0.0004470253}
+      rotation: {x: -0.006526426, y: 0, z: -0, w: 0.9999787}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak02_RootConnection_Grp
+      parentName: 
+      position: {x: 1.0835777e-15, y: -0.37974808, z: -0.066037014}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02_Root_Ctrl
+      parentName: 
+      position: {x: 1.2434498e-16, y: 0.00059810356, z: -0.031167384}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak03_RootConnection_Grp
+      parentName: 
+      position: {x: 9.414691e-16, y: -0.32121155, z: -0.06505515}
+      rotation: {x: 0.014564293, y: -0, z: -0, w: 0.99989396}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03_Root_Ctrl
+      parentName: 
+      position: {x: 7.105427e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cloak04_RootConnection_Grp
+      parentName: 
+      position: {x: 9.947598e-16, y: -0.2620419, z: -0.04590699}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0302869e-15, y: -1.2789769e-15, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04_Root_Ctrl
+      parentName: 
+      position: {x: 1.2434498e-16, y: -2.842171e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak04Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0.014651363}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak03Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak02Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Cloak01Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak_Grp
+      parentName: 
+      position: {x: 1.4210854e-16, y: 0, z: 1.7763568e-17}
+      rotation: {x: 1, y: -0, z: 0, w: 6.123234e-17}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Cloak01_RootConnection_Grp
+      parentName: 
+      position: {x: -0.25569344, y: -0.14063105, z: -0.09270157}
+      rotation: {x: 0.05532979, y: 0.06934353, z: 0.6212386, w: 0.77858377}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak01_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak01_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak01Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak02_RootConnection_Grp
+      parentName: 
+      position: {x: 6.217249e-16, y: -0.3818273, z: 3.8635761e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak02_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak02_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak02Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak03_RootConnection_Grp
+      parentName: 
+      position: {x: 9.592326e-16, y: -0.35003078, z: 8.437695e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak03_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak03_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak03Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak04_RootConnection_Grp
+      parentName: 
+      position: {x: 1.4743761e-15, y: -0.25923273, z: 2.753353e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak04_RootOrient_Grp
+      parentName: 
+      position: {x: -1.0480505e-15, y: -8.5265126e-16, z: -0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak04_Root_Ctrl
+      parentName: 
+      position: {x: 5.3290704e-17, y: -1.4210854e-16, z: 0.014651363}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Cloak04Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.0031112672, y: -0.08099739, z: 0.9967094, w: -0.0003587599}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Arm_Grp
+      parentName: 
+      position: {x: 8.8817837e-17, y: -1.2181859, z: -0.12357303}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_ShouderCtrl_Grp
+      parentName: 
+      position: {x: -0.042004745, y: 1.3522755, z: 0.16126983}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Shouder_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Clavicle_Jnx
+      parentName: 
+      position: {x: 7.3924866e-10, y: 0.000000042653586, z: -0.0000000069805273}
+      rotation: {x: -0.09249131, y: -0.34514013, z: 0.24176005, w: 0.9021507}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_UpperArmCtrl_Grp
+      parentName: 
+      position: {x: -0.09443751, y: 0.0025891217, z: 0.0067926673}
+      rotation: {x: -0.09195495, y: 0.3452834, z: -0.6594591, w: 0.6613904}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_UpperArm_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.057046562, y: 0.17756209, z: 0.30051145, w: 0.9353664}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_UpperArm_Jnt
+      parentName: 
+      position: {x: -0.00000005940063, y: 0.000000029752293, z: -0.000000003375272}
+      rotation: {x: 3.909919e-17, y: -6.5613084e-20, z: 0.7078943, w: 0.7063184}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerArmCtrl_Grp
+      parentName: 
+      position: {x: -0.18052527, y: 0.000000009273849, z: 0.000000003375272}
+      rotation: {x: 0, y: 0, z: -0.7077085, w: 0.7065046}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerArm_Ctrl
+      parentName: 
+      position: {x: -0.0010417101, y: -0.0005026531, z: -0.00041017975}
+      rotation: {x: 0, y: -0.120454796, z: -0, w: 0.9927188}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerArm_Jnt
+      parentName: 
+      position: {x: 0.000000009286104, y: -0.0000000071898905, z: -0.000000003375272}
+      rotation: {x: 4.3541707e-33, y: 4.3615902e-33, z: 0.7077085, w: 0.7065046}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_HandCtrl_Grp
+      parentName: 
+      position: {x: -0.23670173, y: -0.000000005853506, z: 0.000000003375272}
+      rotation: {x: 0, y: -0, z: -0.70530874, w: 0.7089003}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Hand_Ctrl
+      parentName: 
+      position: {x: -0.00033320367, y: -0.000509303, z: -0.0010906169}
+      rotation: {x: 8.638466e-17, y: 0.7547096, z: -8.638466e-17, w: 0.656059}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Grp
+      parentName: 
+      position: {x: -0.031256255, y: -0.0772467, z: -0.0048173713}
+      rotation: {x: 0, y: 0, z: 0.4800705, w: 0.8772299}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_MidConnection_Grp
+      parentName: 
+      position: {x: 1.4210854e-16, y: -0.026973069, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Mid_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_TipConnection_Grp
+      parentName: 
+      position: {x: -4.2632563e-16, y: -0.021414505, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_TipOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Tip_Ctrl
+      parentName: 
+      position: {x: -2.842171e-16, y: -0.021414505, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger01_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Grp
+      parentName: 
+      position: {x: -0.010441207, y: -0.07263559, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.4800705, w: 0.8772299}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_MidConnection_Grp
+      parentName: 
+      position: {x: 3.9591715e-16, y: -0.036341332, z: 1.4779843e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Mid_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_TipConnection_Grp
+      parentName: 
+      position: {x: -4.2632563e-16, y: -0.021414505, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_TipOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Tip_Ctrl
+      parentName: 
+      position: {x: -0.0010918847, y: -0.0039836015, z: -0.00012298863}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger02_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Grp
+      parentName: 
+      position: {x: 0.008742447, y: -0.08397617, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.4800705, w: 0.8772299}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Root_Ctrl
+      parentName: 
+      position: {x: 0.0024057645, y: 0.009370787, z: 0.00028968303}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_MidConnection_Grp
+      parentName: 
+      position: {x: 0.001474615, y: -0.020720847, z: 0.00048867747}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Mid_Ctrl
+      parentName: 
+      position: {x: -0.0026667386, y: -0.014898438, z: -0.00046320845}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_TipConnection_Grp
+      parentName: 
+      position: {x: -4.2632563e-16, y: -0.021414505, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_TipOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Tip_Ctrl
+      parentName: 
+      position: {x: -0.00023559251, y: 0.0013780466, z: 0.0000439471}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger03_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Grp
+      parentName: 
+      position: {x: 0.029532088, y: -0.071899585, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.4800705, w: 0.8772299}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_MidConnection_Grp
+      parentName: 
+      position: {x: 3.9591715e-16, y: -0.036341332, z: 1.4779843e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Mid_Ctrl
+      parentName: 
+      position: {x: 0.0014490947, y: 0.00978082, z: 0.0003047855}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_TipConnection_Grp
+      parentName: 
+      position: {x: -2.842171e-16, y: -0.021414505, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_TipOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Tip_Ctrl
+      parentName: 
+      position: {x: 0.0011475529, y: -0.00068741146, z: -0.000024276194}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger04_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_Grp
+      parentName: 
+      position: {x: -0.055507276, y: -0.030313624, z: -0.010767851}
+      rotation: {x: -0.019235386, y: 0.067198865, z: 0.27452034, w: 0.9590375}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_Root_Ctrl
+      parentName: 
+      position: {x: -0.0025602593, y: 0.009332127, z: 0.0012246498}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_MidConnection_Grp
+      parentName: 
+      position: {x: 2.842171e-16, y: -0.036341332, z: 3.5527136e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_Mid_Ctrl
+      parentName: 
+      position: {x: 0.0012659942, y: 0.007460719, z: -0.00005950909}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger05_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Hand_Jnt
+      parentName: 
+      position: {x: -0.0000000058509975, y: 5.087917e-10, z: -0.000000003375272}
+      rotation: {x: -2.1844676e-33, y: -2.1734003e-33, z: 0.70530874, w: 0.7089003}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Finger_Jx
+      parentName: 
+      position: {x: -0.07569008, y: 5.684342e-16, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Neck_Ctrl
+      parentName: 
+      position: {x: 2.8199664e-16, y: 0.19859044, z: 0.0017181583}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Neck_Jnt
+      parentName: 
+      position: {x: -3.5527136e-17, y: 0.000000019073486, z: -0.0000000017881393}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Head_Ctrl
+      parentName: 
+      position: {x: -2.737741e-16, y: 0.061641984, z: 0.006577341}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Skull_Jnt
+      parentName: 
+      position: {x: 2.1432198e-16, y: -0.000000014305114, z: -5.9604643e-10}
+      rotation: {x: -0.48545265, y: 0.5141359, z: -0.48545265, w: 0.5141359}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jaw_Jnt
+      parentName: 
+      position: {x: 0.015519816, y: -0.06938903, z: 1.3238747e-17}
+      rotation: {x: 0.48545265, y: -0.5141359, z: 0.48545265, w: 0.5141359}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Scalp_Jx
+      parentName: 
+      position: {x: -0.17654116, y: 0.0059487936, z: -4.0190688e-17}
+      rotation: {x: 0.48545265, y: -0.5141359, z: 0.48545265, w: 0.5141359}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Arm_Grp
+      parentName: 
+      position: {x: 8.8817837e-17, y: -1.2181859, z: -0.12357303}
+      rotation: {x: 6.123234e-17, y: 1, z: -6.123234e-17, w: -6.123234e-17}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_ShouderCtrl_Grp
+      parentName: 
+      position: {x: -0.042004745, y: 1.3522755, z: 0.16126983}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Shouder_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Clavicle_Jnx
+      parentName: 
+      position: {x: 7.3924866e-10, y: 0.000000042653586, z: -0.0000000069805273}
+      rotation: {x: -0.09249131, y: -0.34514013, z: 0.24176005, w: 0.9021507}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_UpperArmCtrl_Grp
+      parentName: 
+      position: {x: -0.09443751, y: 0.0025891217, z: 0.0067926673}
+      rotation: {x: -0.09195495, y: 0.3452834, z: -0.6594591, w: 0.6613904}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_UpperArm_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.00093457644, y: 0.0029089455, z: 0.3058767, w: 0.95206624}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_UpperArm_Jnt
+      parentName: 
+      position: {x: -0.00000005940063, y: 0.000000029752293, z: -0.000000003375272}
+      rotation: {x: 0, y: 0, z: 0.7078943, w: 0.7063184}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerArmCtrl_Grp
+      parentName: 
+      position: {x: -0.18052527, y: 0.000000009273849, z: 0.000000003375272}
+      rotation: {x: 0, y: 0, z: -0.7077085, w: 0.7065046}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerArm_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerArm_Jnt
+      parentName: 
+      position: {x: 0.000000009286104, y: -0.0000000071898905, z: -0.000000003375272}
+      rotation: {x: 2.8731546e-16, y: -2.839861e-17, z: 0.7077085, w: 0.7065046}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_HandCtrl_Grp
+      parentName: 
+      position: {x: -0.23670173, y: -0.000000005853506, z: 0.000000003375272}
+      rotation: {x: 0, y: -0, z: -0.70530874, w: 0.7089003}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Hand_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 8.638466e-17, y: 0.7547096, z: -8.638466e-17, w: 0.656059}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Grp
+      parentName: 
+      position: {x: -0.031256255, y: -0.0772467, z: -0.0048173713}
+      rotation: {x: 0, y: 0, z: 0.8772299, w: -0.4800705}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger01_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_RootOrient_Grp
+      parentName: 
+      position: {x: -1.4210854e-16, y: 8.881784e-18, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_MidConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0.026973069, z: 3.5527136e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: -1.7763568e-17, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Mid_Ctrl
+      parentName: 
+      position: {x: -0, y: -1.7763568e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_TipConnection_Grp
+      parentName: 
+      position: {x: 4.2632563e-16, y: 0.021414505, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_TipOrient_Grp
+      parentName: 
+      position: {x: -2.842171e-16, y: 3.7747583e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Tip_Ctrl
+      parentName: 
+      position: {x: 2.842171e-16, y: 0.021414505, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger01_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Grp
+      parentName: 
+      position: {x: -0.010441207, y: -0.07263559, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.8772299, w: -0.4800705}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger02_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: 1.687539e-16, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Root_Ctrl
+      parentName: 
+      position: {x: -0, y: 2.6645352e-17, z: 3.5527136e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_MidConnection_Grp
+      parentName: 
+      position: {x: -5.684342e-16, y: 0.036341332, z: -3.5527136e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 1.1546319e-16, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Mid_Ctrl
+      parentName: 
+      position: {x: 1.4210854e-16, y: -4.4408918e-17, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_TipConnection_Grp
+      parentName: 
+      position: {x: 5.684342e-16, y: 0.021414505, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_TipOrient_Grp
+      parentName: 
+      position: {x: -1.4210854e-16, y: -3.7747583e-17, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Tip_Ctrl
+      parentName: 
+      position: {x: 0.0010918847, y: 0.0039836015, z: 0.00012298863}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger02_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Grp
+      parentName: 
+      position: {x: 0.008742447, y: -0.08397617, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.8772299, w: -0.4800705}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger03_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_RootOrient_Grp
+      parentName: 
+      position: {x: -0, y: -3.5527136e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Root_Ctrl
+      parentName: 
+      position: {x: -0.0024057645, y: -0.009370787, z: -0.00028968303}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_MidConnection_Grp
+      parentName: 
+      position: {x: -0.001474615, y: 0.020720847, z: -0.00048867747}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_MidOrient_Grp
+      parentName: 
+      position: {x: -1.4321877e-16, y: -1.7763568e-17, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Mid_Ctrl
+      parentName: 
+      position: {x: 0.0026667386, y: 0.014898438, z: 0.00046320845}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_TipConnection_Grp
+      parentName: 
+      position: {x: 2.8393953e-16, y: 0.021414505, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_TipOrient_Grp
+      parentName: 
+      position: {x: 2.7755575e-19, y: -1.7763568e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Tip_Ctrl
+      parentName: 
+      position: {x: 0.00023559251, y: -0.0013780466, z: -0.0000439471}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger03_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Grp
+      parentName: 
+      position: {x: 0.029532088, y: -0.071899585, z: -0.010767851}
+      rotation: {x: 0, y: 0, z: 0.8772299, w: -0.4800705}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger04_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_RootOrient_Grp
+      parentName: 
+      position: {x: 1.4210854e-16, y: 1.4210854e-16, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Root_Ctrl
+      parentName: 
+      position: {x: -1.4210854e-16, y: 0, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_MidConnection_Grp
+      parentName: 
+      position: {x: -4.2632563e-16, y: 0.036341332, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 1.02140514e-16, z: -1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Mid_Ctrl
+      parentName: 
+      position: {x: -0.0014490947, y: -0.00978082, z: -0.0003047855}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_TipConnection_Grp
+      parentName: 
+      position: {x: 1.423861e-16, y: 0.021414505, z: -1.7694179e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_TipOrient_Grp
+      parentName: 
+      position: {x: -1.4266365e-16, y: 1.5543122e-17, z: -1.3877787e-19}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Tip_Ctrl
+      parentName: 
+      position: {x: -0.0011475529, y: 0.00068741146, z: 0.000024276194}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Tip_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger04_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_Grp
+      parentName: 
+      position: {x: -0.055507354, y: -0.030313605, z: -0.010767841}
+      rotation: {x: 0.067198865, y: 0.019235386, z: 0.9590375, w: -0.27452034}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger05_RootConnection_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.014333685, y: 0.006612843, z: -0.4834651, w: 0.8752213}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_RootOrient_Grp
+      parentName: 
+      position: {x: 4.2632563e-16, y: 1.4210854e-16, z: 1.7763568e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_Root_Ctrl
+      parentName: 
+      position: {x: 0.0025602593, y: -0.009332127, z: -0.0012246498}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_MidConnection_Grp
+      parentName: 
+      position: {x: -1.4210854e-16, y: 0.036341332, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_MidOrient_Grp
+      parentName: 
+      position: {x: -0, y: 0, z: -2.6645352e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_Mid_Ctrl
+      parentName: 
+      position: {x: -0.0012659942, y: -0.007460719, z: 0.00005950909}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_Mid_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Finger05_Root_Jnt
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Hand_Jnt
+      parentName: 
+      position: {x: -0.0000000058509975, y: 5.087917e-10, z: -0.000000003375272}
+      rotation: {x: 0, y: 0, z: 0.70530874, w: 0.7089003}
+      scale: {x: 1, y: 1, z: 1}
+    - name: transform1
+      parentName: 
+      position: {x: -0.1487195, y: -1.1834159, z: -0.110877484}
+      rotation: {x: 0.2613364, y: 0.9652478, z: -4.3102142e-17, w: -7.5106617e-17}
+      scale: {x: 1, y: 1, z: -1}
+    - name: R_Finger_Jx
+      parentName: 
+      position: {x: 0.5339896, y: 1.0586131, z: 0.110877484}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Pevis_Jnt
+      parentName: 
+      position: {x: 0.099999994, y: -2.2204459e-17, z: 0.0037322047}
+      rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerBack01_Jnt
+      parentName: 
+      position: {x: -0.064329505, y: -0.091717035, z: -0.05304405}
+      rotation: {x: 0.69028026, y: -0.0037804535, z: 0.7071034, w: -0.15330926}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerBack02_Jnt
+      parentName: 
+      position: {x: 0.013901757, y: 0.2877764, z: -0.05885031}
+      rotation: {x: -0.10944884, y: 0.00025078695, z: 0.0025669592, w: 0.9939891}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_BackFoot_Jx
+      parentName: 
+      position: {x: -0.057004802, y: 0.5497357, z: -0.000000017979069}
+      rotation: {x: -0.7070834, y: 0.7070834, z: -0.005754594, w: -0.005754594}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_UpperLeg_Jnt1
+      parentName: 
+      position: {x: 0.064325996, y: -0.09376799, z: 0.013878057}
+      rotation: {x: -1.4168239e-10, y: 0.98546165, z: -0.16989823, w: -0.0000000074492337}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_LowerLeg_Jnt
+      parentName: 
+      position: {x: 3.819167e-16, y: -0.31380352, z: -0.00000013998523}
+      rotation: {x: -0.15146951, y: 6.5695573e-18, z: 2.6538565e-17, w: 0.9884619}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Foot_Jx
+      parentName: 
+      position: {x: 7.549516e-16, y: -0.5186417, z: 0.00000006676748}
+      rotation: {x: -6.9726117e-32, y: 9.028033e-16, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerBack01_Jnt
+      parentName: 
+      position: {x: 0.0643295, y: -0.09171699, z: -0.05304404}
+      rotation: {x: 0.15330927, y: 0.7071034, z: 0.0037804653, w: 0.69028026}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerBack02_Jnt
+      parentName: 
+      position: {x: -0.013901764, y: -0.28777647, z: 0.058850322}
+      rotation: {x: -0.10944884, y: 0.00025078468, z: 0.0025669353, w: 0.9939891}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_BackFoot_Jx1
+      parentName: 
+      position: {x: 0.057004325, y: -0.5497356, z: 0.000000025580796}
+      rotation: {x: -0.7070834, y: 0.7070834, z: -0.005754594, w: -0.005754594}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_UpperLeg_Jnt
+      parentName: 
+      position: {x: -0.064325996, y: -0.09376799, z: 0.013878057}
+      rotation: {x: 2.182466e-17, y: 0.16989823, z: 0.98546165, w: 7.3433426e-16}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_LowerLeg_Jnt
+      parentName: 
+      position: {x: -3.907985e-16, y: 0.31380352, z: 0.00000013998523}
+      rotation: {x: -0.15146951, y: -6.312034e-17, z: -1.9579476e-17, w: 0.9884619}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Foot_Jx
+      parentName: 
+      position: {x: -7.7271523e-16, y: 0.5186417, z: -0.00000006676748}
+      rotation: {x: -6.9726117e-32, y: -6.697426e-16, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_BackLeg_Ctrl
+      parentName: 
+      position: {x: -0.064329505, y: 0.012152514, z: -0.18579449}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_BackLeg_Ikh
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Foot_Ctrl
+      parentName: 
+      position: {x: -0.064325996, y: -0.00035018398, z: 0.237399}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: L_Leg_Ikh
+      parentName: 
+      position: {x: 2.136221e-10, y: -6.4028427e-12, z: -0.0000000058898966}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_BackLeg_Ctrl
+      parentName: 
+      position: {x: 0.0643295, y: 0.0121524995, z: -0.18579398}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_BackLeg_Ikh
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Foot_Ctrl
+      parentName: 
+      position: {x: 0.064325996, y: -0.00035018398, z: 0.237399}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: R_Leg_Ikh
+      parentName: 
+      position: {x: -2.136221e-10, y: -6.4028427e-12, z: -0.0000000058898966}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 0695d46370d4d4b1ab834ccb67d11486, type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
