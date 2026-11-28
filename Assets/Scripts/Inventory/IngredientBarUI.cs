@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,62 +19,78 @@ public class IngredientBarUI : MonoBehaviour
     [Header("Inventory")]
     public IngredientButtonEntry[] buttons;
 
-    private IngredientPager ingredientPager;
+    [Header("Inventory Views")]
+    public IngredientPager[] displayPagers;
 
     private List<IngredientSO> ingredients;
 
     private void Awake()
     {
-        Instance = this;
-
-        ingredients = new List<IngredientSO>();
-
-        ingredientPager = GetComponent<IngredientPager>();
-
-        if (ingredientPager == null)
+        if (Instance != null && Instance != this)
         {
-            Debug.LogError("IngredientPager component is missing!");
+            Debug.LogError(
+                "Multiple IngredientBarUI instances found!"
+            );
+            enabled = false;
+            return;
         }
-    }
 
-    // ==============================
-    // ADD INGREDIENT
+        Instance = this;
+        ingredients = new List<IngredientSO>();
+    }
 
     public bool AddItem(IngredientSO itemData)
     {
-        // Check ingredient
         if (itemData == null)
             return false;
 
-        if (IngredientPrefab == null || ingredientPager == null)
-        {
-            Debug.LogError("Ingredient UI references are missing!");
-            return false;
-        }
-
-        // Prevent duplicate ingredients
         if (ingredients.Contains(itemData))
             return false;
 
-        // Find the correct page
-        Transform page = ingredientPager.GetPageForItemIndex(
-            ingredients.Count
-        );
-
-        if (page == null)
+        if (IngredientPrefab == null ||
+            displayPagers == null ||
+            displayPagers.Length == 0)
+        {
+            Debug.LogError(
+                "Inventory Prefab or Pagers are missing!"
+            );
             return false;
+        }
 
-        // Create ingredient UI
-        IngredientUI newIngredient = Instantiate(
-            IngredientPrefab,
-            page,
-            false
-        );
+        // Find the destination page in every inventory
+        List<Transform> targetPages = new List<Transform>();
 
-        // Initialize ingredient button
-        newIngredient.Initialize(itemData);
+        foreach (IngredientPager pager in displayPagers)
+        {
+            if (pager == null)
+            {
+                Debug.LogError("Inventory Pager is missing!");
+                return false;
+            }
 
-        // Record collected ingredient
+            Transform page = pager.GetPageForItemIndex(
+                ingredients.Count
+            );
+
+            if (page == null)
+                return false;
+
+            targetPages.Add(page);
+        }
+
+        // Add the same ingredient to every inventory UI
+        foreach (Transform page in targetPages)
+        {
+            IngredientUI newIngredient = Instantiate(
+                IngredientPrefab,
+                page,
+                false
+            );
+
+            newIngredient.Initialize(itemData);
+        }
+
+        // Save the ingredient only once
         ingredients.Add(itemData);
 
         Debug.Log(
@@ -83,9 +100,6 @@ public class IngredientBarUI : MonoBehaviour
 
         return true;
     }
-
-    // USE SELECTED ITEM
-
 
     public void UseSelectedItem()
     {
