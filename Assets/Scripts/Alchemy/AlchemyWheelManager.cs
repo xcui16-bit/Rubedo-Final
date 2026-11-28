@@ -282,4 +282,21 @@ public void ResetWheel()
 
         return item.ingredientName;
     }
+    public void SetActiveUI(AlchemyWheelUI newUI)
+{
+    if (newUI == null)
+    {
+        Debug.LogError("Alchemy Wheel UI is missing!");
+        return;
+    }
+
+    // Change the currently controlled UI
+    ui = newUI;
+
+    // Clear materials and update the new interface
+    ResetWheel();
+
+    Debug.Log("Active Alchemy UI: " + newUI.gameObject.name);
+}
+
 }

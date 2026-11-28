@@ -5,6 +5,9 @@ public class TableInteract : MonoBehaviour
     [Header("UI")]
     public GameObject promptUI;  
     public GameObject tablePanel; 
+    [Header("Alchemy Wheel")]
+    public AlchemyWheelPrototype wheelSystem;
+    public AlchemyWheelUI wheelUI;
 
     [Header("Setting")]
     public KeyCode interactKey = KeyCode.E;
@@ -36,10 +39,32 @@ public class TableInteract : MonoBehaviour
 
     public void OpenPanel()
     {
-        isOpen = true;
-        tablePanel.SetActive(true);
-        if (promptUI) promptUI.SetActive(false);
-        if (pauseGameWhenOpen) Time.timeScale = 0f;
+    
+    if (tablePanel == null ||
+        wheelSystem == null ||
+        wheelUI == null)
+    {
+        Debug.LogError(
+            gameObject.name +
+            ": Table UI or Alchemy references are missing!"
+        );
+        return;
+    }
+
+    isOpen = true;
+
+    // Open this table's UI
+    tablePanel.SetActive(true);
+
+    // Tell the shared alchemy system
+    // which UI to control
+    wheelSystem.SetActiveUI(wheelUI);
+
+    if (promptUI)
+        promptUI.SetActive(false);
+
+    if (pauseGameWhenOpen)
+        Time.timeScale = 0f;
     }
 
     public void ClosePanel()
