@@ -35,6 +35,9 @@ public class AlchemyStoryBridge : MonoBehaviour
                 entry.yarnFlag, true
             );
 
+            if (entry.yarnFlag == "$healingTonicCrafted")
+                StoryGlow.Unhighlight("AlchemyTable");
+
             Debug.Log(
                 "Crafted: " + result.ingredientName +
                 " | Flag: " + entry.yarnFlag

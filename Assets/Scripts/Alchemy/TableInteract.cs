@@ -14,6 +14,8 @@ public class TableInteract : MonoBehaviour
     public string playerTag = "Player";
     public bool pauseGameWhenOpen = false; 
 
+    public static TableInteract Current { get; private set; }
+
     private bool playerInRange = false;
     private bool isOpen = false;
 
@@ -51,6 +53,7 @@ public class TableInteract : MonoBehaviour
         return;
     }
 
+    Current = this;
     isOpen = true;
 
     // Open this table's UI
@@ -69,6 +72,9 @@ public class TableInteract : MonoBehaviour
 
     public void ClosePanel()
     {
+        if (Current == this)
+            Current = null;
+
         isOpen = false;
         tablePanel.SetActive(false);
         if (promptUI && playerInRange) promptUI.SetActive(true);

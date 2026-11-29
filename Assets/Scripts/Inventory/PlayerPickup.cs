@@ -25,6 +25,7 @@ public class PlayerPickup : MonoBehaviour
         {
             currentItem = item;
             item.ShowPrompt(true);
+            item.SetNearby(true);
         }
     }
 
@@ -32,7 +33,12 @@ public class PlayerPickup : MonoBehaviour
     {
         PickupItem item = other.GetComponent<PickupItem>();
 
-        if (item != null && currentItem == item)
+        if (item == null)
+            return;
+
+        item.SetNearby(false);
+
+        if (currentItem == item)
         {
             item.ShowPrompt(false);
             currentItem = null;

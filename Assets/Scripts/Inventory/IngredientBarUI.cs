@@ -101,6 +101,13 @@ public class IngredientBarUI : MonoBehaviour
         return true;
     }
 
+    public bool Has(IngredientSO item)
+    {
+        return item != null
+            && ingredients != null
+            && ingredients.Contains(item);
+    }
+
     public void UseSelectedItem()
     {
         Debug.Log("UseSelectedItem called");

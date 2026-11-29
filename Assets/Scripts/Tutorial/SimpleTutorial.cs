@@ -22,6 +22,8 @@ public class SimpleTutorial : MonoBehaviour
 
     [Header("Yarn")]
     public DialogueRunner dialogueRunner;
+    public string afterTutorialNode = "A1_AfterTutorial";
+    public RecipeBookUI recipeBook;
 
     int current;
     bool pending;
@@ -65,6 +67,7 @@ public class SimpleTutorial : MonoBehaviour
             Cursor.visible = true;
             if (Overlay) Overlay.SetActive(false);
             if (BlurVolume) BlurVolume.SetActive(false);
+            StartAfterTutorial();
             return;
         }
 
@@ -89,6 +92,20 @@ public class SimpleTutorial : MonoBehaviour
         if(s.BookButton != null) s.BookButton.onClick.Invoke();
 
         DOVirtual.DelayedCall(0.4f, () => Show(current + 1)).SetUpdate(true);
+    }
+
+    void StartAfterTutorial()
+    {
+        if (recipeBook != null)
+            recipeBook.Close();
+
+        if (dialogueRunner == null || dialogueRunner.IsDialogueRunning)
+            return;
+
+        if (string.IsNullOrEmpty(afterTutorialNode))
+            return;
+
+        dialogueRunner.StartDialogue(afterTutorialNode);
     }
 
     // void SetLock(bool on)

@@ -42,5 +42,8 @@ public class CraftSuccessPopup : MonoBehaviour
     {
         if (popupPanel != null)
             popupPanel.SetActive(false);
+
+        if (TableInteract.Current != null)
+            TableInteract.Current.ClosePanel();
     }
 }

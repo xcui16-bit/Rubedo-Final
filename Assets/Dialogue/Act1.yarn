@@ -6,6 +6,8 @@ title: A1_Anselm_Intro
 <<declare $anselmFinalTalkDone = false>>
 <<declare $healingTonicCrafted = false>>
 <<declare $healingTonicDelivered = false>>
+<<declare $ingredientsReady = false>>
+<<declare $returnHintDone = false>>
 
 
 Ivo: Morning, Master!
@@ -142,6 +144,7 @@ Ivo: Should I go to the garden?
 
 -> Yes
     <<teleport_to GardenSpawn>>
+    <<unhighlight LabDoor>>
 -> No
     Ivo: Maybe later.
 ===
@@ -149,10 +152,49 @@ Ivo: Should I go to the garden?
 
 title: Door_GardenToLab
 ---
+<<if $ingredientsReady and $returnHintDone == false>>
+    <<jump A1_ReturnWithIngredients>>
+<<endif>>
 Ivo: Should I go back to the laboratory?
 
 -> Yes
     <<teleport_to LabSpawn>>
+-> No
+    Ivo: Not yet.
+===
+
+
+title: A1_AfterTutorial
+---
+Ivo: Healing Tonic? Oh, I know this one!
+Anselm: Do you? You got the reaction conditions wrong yesterday.
+Ivo: I only missed one letter!
+Anselm: One letter can make quite a difference.
+Ivo: ...Right. Fair enough.
+Anselm: Start by gathering the ingredients. They're in the garden or on the shelf beside you.
+<<highlight LabDoor>>
+<<highlight Sage>>
+<<highlight Water>>
+===
+
+
+title: A1_IngredientsReady
+---
+Ivo: Got the materials. Time to head back.
+<<highlight GardenDoor>>
+<<set $ingredientsReady = true>>
+===
+
+
+title: A1_ReturnWithIngredients
+---
+Ivo: Should I go back to the laboratory?
+-> Yes
+    <<teleport_to LabSpawn>>
+    Anselm: Got everything? Try it on the table.
+    <<highlight AlchemyTable>>
+    <<unhighlight GardenDoor>>
+    <<set $returnHintDone = true>>
 -> No
     Ivo: Not yet.
 ===
