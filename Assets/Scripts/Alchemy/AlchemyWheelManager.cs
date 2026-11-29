@@ -17,6 +17,8 @@ public class AlchemyWheelPrototype : MonoBehaviour
     [SerializeField] private RecipeSO[] recipes;
 
     public UnityEvent<IngredientSO> OnIngredientSelected;
+    [Header("Crafting Events")]
+    public UnityEvent<IngredientSO> OnCraftSucceeded;
 
     private AlchemyWheelUI ui;
     private IngredientSO selected;
@@ -228,9 +230,9 @@ public class AlchemyWheelPrototype : MonoBehaviour
                 return;
             }
 
-            ui.ShowResult(
-                "Success! " + recipe.result.ingredientName
-            );
+          ui.ShowResult(
+         "Prepared: " + recipe.result.ingredientName);
+            OnCraftSucceeded?.Invoke(recipe.result);
 
             return;
         }

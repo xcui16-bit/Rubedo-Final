@@ -3,6 +3,10 @@ title: A1_Anselm_Intro
 ---
 <<declare $anselmIntroDone = false>>
 <<declare $tomasIntroDone = false>>
+<<declare $anselmFinalTalkDone = false>>
+<<declare $healingTonicCrafted = false>>
+<<declare $healingTonicDelivered = false>>
+
 
 Ivo: Morning, Master!
 
@@ -28,12 +32,29 @@ Ivo: At once!
 
 ===
 
+
 title: A1_Tomas_Entry
 ---
-<<if $tomasIntroDone == false>>
+<<if $healingTonicDelivered>>
+    <<jump A1_Tomas_AfterDelivery>>
+<<elseif $healingTonicCrafted>>
+    <<jump A1_Tomas_Delivery>>
+<<elseif $tomasIntroDone == false>>
     <<jump A1_Tomas_Intro>>
 <<else>>
     <<jump A1_Tomas_Idle>>
+<<endif>>
+===
+
+
+title: A1_Anselm_Entry
+---
+<<if $anselmIntroDone == false>>
+    <<jump A1_Anselm_Intro>>
+<<elseif $healingTonicDelivered and $anselmFinalTalkDone == false>>
+    <<jump A1_Anselm_EndOfDay>>
+<<else>>
+    <<jump A1_Anselm_Idle>>
 <<endif>>
 ===
 
@@ -94,6 +115,27 @@ Ivo: I'll make sure it's done properly.
 Tomas: That's what I like to hear.
 ===
 
+
+title: A1_Anselm_Idle
+---
+<<if $healingTonicDelivered>>
+    Anselm: That's enough work for today, Ivo.
+    Ivo: I'll finish putting everything away.
+    Anselm: Good. Don't stay up too late.
+
+<<elseif $healingTonicCrafted>>
+    Anselm: Have you brought the tonic to Tomas?
+    Ivo: Not yet. I was just about to.
+    Anselm: Then don't keep him waiting.
+
+<<else>>
+    Anselm: How is the preparation going?
+    Ivo: I'm working on it.
+    Anselm: Take your time. And check your notes.
+<<endif>>
+===
+
+
 title: Door_LabToGarden
 ---
 Ivo: Should I go to the garden?
@@ -113,4 +155,51 @@ Ivo: Should I go back to the laboratory?
     <<teleport_to LabSpawn>>
 -> No
     Ivo: Not yet.
+===
+
+
+title: A1_Tomas_Delivery
+---
+Ivo: Your medicine's ready!
+
+Tomas: Oh! Looks decent this time.
+
+Ivo: Master said the color was good.
+
+Tomas: And what do you think?
+
+Ivo: I think it's great!
+
+Tomas: Ha! That's what I like to hear.
+
+<<set $healingTonicDelivered = true>>
+===
+
+title: A1_Tomas_AfterDelivery
+---
+Tomas: Thanks for the medicine, Ivo.
+
+Ivo: You're welcome. Get some rest.
+
+===
+
+title: A1_Anselm_EndOfDay
+---
+Anselm: Good work today, Ivo.
+
+Ivo: Thank you, Master.
+
+Anselm: I think you're ready to try distillation tomorrow.
+
+Ivo: Really?
+
+Anselm: Haven't you been asking about it for weeks?
+
+Ivo: I thought you'd make me practice the basic tonics another ten times.
+
+Anselm: I did consider it.
+
+Ivo: Master!
+
+<<set $anselmFinalTalkDone = true>>
 ===
