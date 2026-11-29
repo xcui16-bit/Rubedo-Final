@@ -167,10 +167,15 @@ Ivo: Should I go back to the laboratory?
 title: A1_AfterTutorial
 ---
 Ivo: Healing Tonic? Oh, I know this one!
+
 Anselm: Do you? You got the reaction conditions wrong yesterday.
+
 Ivo: I only missed one letter!
+
 Anselm: One letter can make quite a difference.
+
 Ivo: ...Right. Fair enough.
+
 Anselm: Start by gathering the ingredients. They're in the garden or on the shelf beside you.
 <<highlight LabDoor>>
 <<highlight Sage>>
@@ -192,6 +197,7 @@ Ivo: Should I go back to the laboratory?
 -> Yes
     <<teleport_to LabSpawn>>
     Anselm: Got everything? Try it on the table.
+    <<arm_table_tutorial>>
     <<highlight AlchemyTable>>
     <<unhighlight GardenDoor>>
     <<set $returnHintDone = true>>
@@ -244,4 +250,31 @@ Anselm: I did consider it.
 Ivo: Master!
 
 <<set $anselmFinalTalkDone = true>>
+===
+
+title: A1_HealingTonicSuccess
+---
+Ivo: It worked!
+
+Anselm: Mm. Good color.
+
+Ivo: Could you at least sound a little excited for once?
+
+Anselm: Would you prefer a standing ovation?
+
+Ivo: ...Well, maybe not that much.
+
+Objective completed.
+===
+
+title: A1_CraftFailed
+---
+Ivo: Hm. That's... not quite right.
+
+Anselm: Check where you've placed the ingredients. Take your time.
+===
+
+title: A1_CraftFailedAgain
+---
+Anselm: Have another look at your notes. Nothing wrong with needing a reminder.
 ===

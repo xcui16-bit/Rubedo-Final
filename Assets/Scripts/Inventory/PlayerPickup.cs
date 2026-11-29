@@ -25,18 +25,25 @@ public class PlayerPickup : MonoBehaviour
         {
             currentItem = item;
             item.ShowPrompt(true);
-            item.SetNearby(true);
+
+            ProximityHighlight highlight =
+                other.GetComponent<ProximityHighlight>();
+            if (highlight != null)
+                highlight.Show();
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
+        ProximityHighlight highlight =
+            other.GetComponent<ProximityHighlight>();
+        if (highlight != null)
+            highlight.Restore();
+
         PickupItem item = other.GetComponent<PickupItem>();
 
         if (item == null)
             return;
-
-        item.SetNearby(false);
 
         if (currentItem == item)
         {

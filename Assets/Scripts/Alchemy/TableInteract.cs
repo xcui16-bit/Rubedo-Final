@@ -9,6 +9,9 @@ public class TableInteract : MonoBehaviour
     public AlchemyWheelPrototype wheelSystem;
     public AlchemyWheelUI wheelUI;
 
+    [Header("Tutorial")]
+    public WheelTutorial wheelTutorial;
+
     [Header("Setting")]
     public KeyCode interactKey = KeyCode.E;
     public string playerTag = "Player";
@@ -56,12 +59,12 @@ public class TableInteract : MonoBehaviour
     Current = this;
     isOpen = true;
 
-    // Open this table's UI
     tablePanel.SetActive(true);
 
-    // Tell the shared alchemy system
-    // which UI to control
     wheelSystem.SetActiveUI(wheelUI);
+
+    if (wheelTutorial != null)
+    wheelTutorial.OnWheelOpened();
 
     if (promptUI)
         promptUI.SetActive(false);

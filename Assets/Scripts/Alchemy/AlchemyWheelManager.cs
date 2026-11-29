@@ -192,6 +192,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
             ui.ShowResult(
                 "Failed Reaction. Wrong position."
             );
+            NotifyCraftFailed();
             return;
         }
 
@@ -240,6 +241,14 @@ public class AlchemyWheelPrototype : MonoBehaviour
 
     // No recipe matched
     ui.ShowResult("Failed Reaction. Try again.");
+    NotifyCraftFailed();
+}
+
+void NotifyCraftFailed()
+{
+    AlchemyStoryBridge bridge = FindAnyObjectByType<AlchemyStoryBridge>();
+    if (bridge != null)
+        bridge.NotifyCraftFailed();
 }
 
  // Reset

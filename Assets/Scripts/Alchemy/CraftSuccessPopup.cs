@@ -45,5 +45,9 @@ public class CraftSuccessPopup : MonoBehaviour
 
         if (TableInteract.Current != null)
             TableInteract.Current.ClosePanel();
+
+        AlchemyStoryBridge bridge = FindAnyObjectByType<AlchemyStoryBridge>();
+        if (bridge != null)
+            bridge.PlayPendingSuccessDialogue();
     }
 }
