@@ -35,9 +35,12 @@ Ivo: At once!
 ===
 
 
+
 title: A1_Tomas_Entry
 ---
-<<if $healingTonicDelivered>>
+<<if $act2Started>>
+    <<jump A2_Tomas_Entry>>
+<<elseif $healingTonicDelivered>>
     <<jump A1_Tomas_AfterDelivery>>
 <<elseif $healingTonicCrafted>>
     <<jump A1_Tomas_Delivery>>
@@ -47,6 +50,7 @@ title: A1_Tomas_Entry
     <<jump A1_Tomas_Idle>>
 <<endif>>
 ===
+
 
 
 title: A1_Anselm_Entry

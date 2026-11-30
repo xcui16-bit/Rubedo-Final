@@ -1,0 +1,277 @@
+﻿
+title: A2_Variables
+---
+<<declare $act2Started = false>>
+<<declare $a2TomasIntroDone = false>>
+<<declare $a2TomasNoteRead = false>>
+<<declare $a2TomasAfterNoteDone = false>>
+<<declare $a2AssignmentRead = false>>
+<<declare $vitalEssenceCrafted = false>>
+<<declare $a2VitalReflectionDone = false>>
+<<declare $a2LetterRead = false>>
+<<declare $basementKeyAcquired = false>>
+<<declare $a2Assignment37Unlocked = false>>
+===
+
+
+title: A2_EmptyDesk
+---
+Ivo: Morning, Master!
+
+Ivo: ...Master?
+
+Ivo: Where is he?
+
+===
+
+
+title: A2_InspectDesk
+---
+Ivo: Master's desk is unusually tidy.
+
+Ivo: His traveling case is gone.
+
+Ivo: ...Did he go somewhere?
+
+===
+
+
+title: A2_Tomas_Entry
+---
+<<if $a2TomasIntroDone == false>>
+    <<jump A2_Tomas_First>>
+<<elseif $a2TomasNoteRead == false>>
+    <<jump A2_Tomas_WaitNote>>
+<<elseif $a2TomasAfterNoteDone == false>>
+    <<jump A2_Tomas_AfterNote>>
+<<else>>
+    <<jump A2_Tomas_Idle>>
+<<endif>>
+===
+
+
+title: A2_Tomas_First
+---
+Ivo: Tomas, have you seen Master?
+
+Tomas: No. Didn't come by with my medicine this morning, either.
+
+Ivo: But he said we'd start something new today.
+
+Tomas: Did he now?
+
+Ivo: Do you know where he went?
+
+Tomas: Afraid not. But he left a note by my bed.
+
+<<set $a2TomasIntroDone = true>>
+===
+
+
+title: A2_Tomas_WaitNote
+---
+Tomas: The note's just there, by my bed.
+
+Ivo: Right. I'll have a look.
+
+===
+
+
+title: A2_Tomas_Note
+---
+Note: A NOTE FOR TOMAS
+
+Note: Tomas,
+
+Note: I'm going away for a while.
+
+Note: I've sorted out your medicine, and the physician will continue his regular visits.
+
+Note: Your treatment is taken care of. Please don't worry about that.
+
+Note: I'm sorry I didn't tell you in person.
+
+Note: — Anselm
+
+<<set $a2TomasNoteRead = true>>
+
+<<jump A2_Tomas_AfterNote>>
+===
+
+
+
+title: A2_Tomas_AfterNote
+---
+Tomas: ...That bastard. Couldn't even say goodbye to my face.
+
+Ivo: Maybe he's only gone for a few days.
+
+Ivo: Well, I'd better get started on today's work.
+
+Tomas: You've still got work to do?
+
+Ivo: Master must have left something for me.
+
+<<set $a2TomasAfterNoteDone = true>>
+//<<set $a2Assignment37Unlocked = true>>
+===
+
+
+
+title: A2_Tomas_Idle
+---
+<<if $a2LetterRead>>
+    Tomas: So he left you a letter, too?
+
+    Ivo: Yes.
+
+    Tomas: ...Well. I hope he knows what he's doing.
+
+<<elseif $a2AssignmentRead>>
+    Tomas: Any luck with that new assignment?
+
+    Ivo: I'm still working on it.
+
+<<else>>
+    Tomas: Did you find anything Master left behind?
+
+    Ivo: Not yet. I'll keep looking.
+<<endif>>
+===
+
+
+
+title: A2_Assignment37
+---
+<<if $a2AssignmentRead == false>>
+
+    Note: ASSIGNMENT NO. 37
+
+    Note: ON ESSENCES
+
+    Note: Lavender and clean water are all I need for this preparation.
+
+    Note: Unlike a simple tonic, an essence must retain the herb's delicate fragrance.
+
+    Note: Too much heat, and that fragrance will escape into the air.
+
+    Note: Consider how one might collect what rises with the vapor, rather than let it go to waste.
+
+    Note: — Anselm
+
+    Ivo: ...Number thirty-seven.
+
+    Ivo: So this is what he was going to teach me.
+
+    Ivo: ...Guess I'll have to figure it out myself.
+
+    <<set $a2AssignmentRead = true>>
+    <<set $a2Assignment37Unlocked = true>>
+
+<<else>>
+
+    Ivo: Lavender and water...
+
+    Ivo: I should try a different reaction this time.
+
+<<endif>>
+===
+
+
+
+title: A2_EveningInfusion_Result
+---
+Ivo: Huh. Well, that worked.
+
+Ivo: ...But this isn't the essence Master asked for.
+
+Ivo: Maybe I need to try something else.
+===
+
+
+title: A2_VitalEssence_Success
+---
+<<if $a2VitalReflectionDone == false>>
+    Ivo: ...There it is.
+
+    Ivo: I actually figured it out.
+
+    Ivo: Master, I—
+
+    Ivo: ...
+
+    Ivo: Right. He's not here.
+
+    Ivo: ...Well, he can check it when he gets back.
+
+    <<set $a2VitalReflectionDone = true>>
+<<endif>>
+===
+
+
+title: A2_IvoLetter
+---
+<<if $vitalEssenceCrafted == false>>
+    Ivo: I should finish today's assignment first.
+
+<<elseif $a2LetterRead>>
+    Ivo: ...He really doesn't know when he'll be back.
+
+<<else>>
+    Note: A LETTER FOR IVO
+
+    Note: Ivo,
+
+    Note: I need to go away for a while.
+
+    Note: I don't know when I'll be back.
+
+    Note: I've settled the workshop's accounts and made arrangements for the everyday expenses, as well as Tomas's treatment.
+
+    Note: You're welcome to keep using the books, ingredients, and equipment here.
+
+    Note: I've left the basement key beneath this envelope. There's some unfinished research down there.
+
+    Note: There are other things I wish I could explain to you. I just don't know how to put them into words yet.
+
+    Note: I'm sorry I couldn't tell you in person.
+
+    Note: — Anselm
+
+    <<set $a2LetterRead = true>>
+<<endif>>
+===
+
+
+title: A2_BasementKey
+---
+<<if $basementKeyAcquired>>
+    Ivo: I already have the basement key.
+
+<<elseif $a2LetterRead == false>>
+    Ivo: There's nothing here for me to take.
+
+<<else>>
+    Ivo: ...The basement.
+
+    Ivo: That's where Master keeps all his own research.
+
+    Ivo: ...What?
+
+    Ivo: What does he mean, he doesn't know when he'll be back?
+
+    Ivo: He said he was going to teach me distillation today.
+
+    Ivo: Look, I did it. I figured it out.
+
+    Ivo: ...Did I do something wrong?
+
+    Ivo: No. That can't be it.
+
+    Ivo: I did everything right yesterday.
+
+    Ivo: Master must want me to do more practice.
+
+    <<set $basementKeyAcquired = true>>
+<<endif>>
+===

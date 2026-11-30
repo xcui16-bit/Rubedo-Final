@@ -2,9 +2,16 @@ using Invector.vCharacterController;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Yarn.Unity;
+
 
 public class RecipeBookUI : MonoBehaviour
 {
+    [Header("Story Page Unlock")]
+    public DialogueRunner dialogueRunner;
+
+    public BookSection assignment37Section = BookSection.Task;
+    public int assignment37PageIndex = 1;
     [Header("UI")]
     public GameObject bookPanel;
 
@@ -23,6 +30,42 @@ public class RecipeBookUI : MonoBehaviour
     BookSection section = BookSection.Task;
     int taskPage;
     int notePage;
+
+
+int GetMaxUnlockedPageIndex()
+{
+    GameObject[] pages = ActivePages;
+
+    if (pages == null || pages.Length == 0)
+        return 0;
+
+    int lastIndex = pages.Length - 1;
+
+    // Other section keeps its original navigation.
+    if (section != assignment37Section)
+        return lastIndex;
+
+    bool unlocked = false;
+
+    if (dialogueRunner != null &&
+        dialogueRunner.VariableStorage != null)
+    {
+        dialogueRunner.VariableStorage.TryGetValue<bool>(
+            "$a2Assignment37Unlocked",
+            out unlocked
+        );
+    }
+
+    int assignmentIndex = Mathf.Clamp(
+        assignment37PageIndex, 0, lastIndex
+    );
+
+    if (unlocked)
+        return assignmentIndex;
+
+    return Mathf.Max(0, assignmentIndex - 1);
+}
+
 
     void Start()
     {
@@ -100,7 +143,12 @@ public class RecipeBookUI : MonoBehaviour
         if (active == null || active.Length == 0)
             return;
 
-        int page = Mathf.Clamp(index, 0, active.Length - 1);
+        //int page = Mathf.Clamp(index, 0, active.Length - 1);
+        int page = Mathf.Clamp(
+        index,
+    0,
+        GetMaxUnlockedPageIndex()
+        );
         if (section == BookSection.Task) taskPage = page;
         else notePage = page;
 
