@@ -26,6 +26,8 @@ public class NPCDialogueInteract : MonoBehaviour
 
     void Awake()
     {
+        ResolvePlayer();
+
         nodeName = nodeName.Trim();
         requiredYarnFlag = requiredYarnFlag.Trim();
 
@@ -43,8 +45,21 @@ public class NPCDialogueInteract : MonoBehaviour
         }
     }
 
+    void ResolvePlayer()
+    {
+        if (player != null && player.gameObject.activeInHierarchy)
+            return;
+
+        GameObject found = GameObject.FindGameObjectWithTag("Player");
+        if (found != null && found.activeInHierarchy)
+            player = found.transform;
+    }
+
     void Update()
     {
+        if (player == null || !player.gameObject.activeInHierarchy)
+            ResolvePlayer();
+
         if (player == null || dialogueRunner == null)
             return;
 

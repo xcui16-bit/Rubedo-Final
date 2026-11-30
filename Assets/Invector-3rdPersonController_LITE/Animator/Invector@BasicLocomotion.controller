@@ -15351,34 +15351,34 @@ BlendTree:
   m_Name: Free Locomotion
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 1827226128182048838, guid: f16e211430495472daeec9c0576104f0, type: 3}
+    m_Motion: {fileID: 1827226128182048838, guid: b551039325c7b4ee28d448d93de9ef40, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 0.5
     m_CycleOffset: 0
     m_DirectBlendParameter: InputHorizontal
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 1827226128182048838, guid: 9598e0aa0c873472992a9d63a60db6cc, type: 3}
+    m_Motion: {fileID: 1827226128182048838, guid: c733e85547ea7490d9a2ac8567615b26, type: 3}
     m_Threshold: 0.5
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 1.5
     m_CycleOffset: 0
     m_DirectBlendParameter: 
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 1827226128182048838, guid: 9598e0aa0c873472992a9d63a60db6cc, type: 3}
+    m_Motion: {fileID: 1827226128182048838, guid: c733e85547ea7490d9a2ac8567615b26, type: 3}
     m_Threshold: 1
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 1.5
     m_CycleOffset: 0
     m_DirectBlendParameter: 
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 1827226128182048838, guid: 9598e0aa0c873472992a9d63a60db6cc, type: 3}
+    m_Motion: {fileID: 1827226128182048838, guid: c733e85547ea7490d9a2ac8567615b26, type: 3}
     m_Threshold: 1.5
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 1.5
     m_CycleOffset: 0
     m_DirectBlendParameter: InputHorizontal
     m_Mirror: 0

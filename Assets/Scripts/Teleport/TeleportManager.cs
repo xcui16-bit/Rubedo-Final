@@ -22,6 +22,43 @@ public class TeleportManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+        ResolvePlayer();
+    }
+
+    void ResolvePlayer()
+    {
+        if (player != null && player.gameObject.activeInHierarchy)
+            return;
+
+        player = FindActivePlayer();
+    }
+
+    static Transform FindActivePlayer()
+    {
+        GameObject[] tagged = GameObject.FindGameObjectsWithTag("Player");
+        Transform chosen = null;
+        int activeCount = 0;
+
+        foreach (GameObject go in tagged)
+        {
+            if (go == null || !go.activeInHierarchy)
+                continue;
+
+            activeCount++;
+            if (chosen == null)
+                chosen = go.transform;
+        }
+
+        if (activeCount > 1)
+        {
+            Debug.LogWarning(
+                "Multiple active Player objects. Teleport will use " +
+                chosen.name +
+                ". Disable the old character so only vBasicController_Ivo stays active."
+            );
+        }
+
+        return chosen;
     }
 
     [YarnCommand("teleport_to")]
@@ -38,6 +75,8 @@ public class TeleportManager : MonoBehaviour
 
     private void MovePlayer(string destinationID)
     {
+        ResolvePlayer();
+
         if (player == null)
         {
             Debug.LogError("Teleport player is missing!");
