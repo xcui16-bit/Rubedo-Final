@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: LunarCatalyst
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: LunarCatalyst
-  Icon: {fileID: 623658877, guid: 3b319ad0167a2f142b513b83d8cc5170, type: 3}
+  Icon: {fileID: -816648204, guid: bd8b3cbea63ab4a1f84aaaa71f171a1f, type: 3}
   correctPosition: 0
   description: 

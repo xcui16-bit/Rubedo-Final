@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Evening Infusion
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Evening Infusion
-  icon: {fileID: 0}
+  Icon: {fileID: 1936374060, guid: dbc1227ad34ad432fab0c74d1350e69c, type: 3}
   correctPosition: 1
   description: 

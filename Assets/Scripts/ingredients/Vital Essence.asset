@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Vital Essence
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Vital Essence
-  icon: {fileID: 0}
+  Icon: {fileID: 1372063216, guid: e19c3783df7b74a7c93f885434de5589, type: 3}
   correctPosition: 1
   description: 

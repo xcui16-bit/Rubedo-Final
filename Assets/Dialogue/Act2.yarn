@@ -204,6 +204,9 @@ title: A2_VitalEssence_Success
 
     Ivo: ...Well, he can check it when he gets back.
 
+    Ivo: Maybe I should check his desk. He might have left something for me.
+
+
     <<set $a2VitalReflectionDone = true>>
 <<endif>>
 ===
@@ -211,7 +214,7 @@ title: A2_VitalEssence_Success
 
 title: A2_IvoLetter
 ---
-<<if $vitalEssenceCrafted == false>>
+<<if $a2VitalReflectionDone == false>>
     Ivo: I should finish today's assignment first.
 
 <<elseif $a2LetterRead>>
