@@ -15,7 +15,7 @@ public class TableInteract : MonoBehaviour
     [Header("Setting")]
     public KeyCode interactKey = KeyCode.E;
     public string playerTag = "Player";
-    public bool pauseGameWhenOpen = false; 
+    // public bool pauseGameWhenOpen = false; 
 
     public static TableInteract Current { get; private set; }
 
@@ -69,8 +69,8 @@ public class TableInteract : MonoBehaviour
     if (promptUI)
         promptUI.SetActive(false);
 
-    if (pauseGameWhenOpen)
-        Time.timeScale = 0f;
+    // if (pauseGameWhenOpen)
+    //     Time.timeScale = 0f;
     }
 
     public void ClosePanel()
@@ -81,7 +81,7 @@ public class TableInteract : MonoBehaviour
         isOpen = false;
         tablePanel.SetActive(false);
         if (promptUI && playerInRange) promptUI.SetActive(true);
-        if (pauseGameWhenOpen) Time.timeScale = 1f;
+        // if (pauseGameWhenOpen) Time.timeScale = 1f;
     }
 
     void OnTriggerEnter(Collider other)

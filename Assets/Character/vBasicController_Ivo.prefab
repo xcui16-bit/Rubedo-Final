@@ -4033,9 +4033,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Invector.vCharacterController.vThirdPersonInput
   horizontalInput: Horizontal
   verticallInput: Vertical
-  jumpInput: 32
-  strafeInput: 9
-  sprintInput: 304
+  jumpInput: 0
+  strafeInput: 0
+  sprintInput: 0
   rotateCameraXInput: Mouse X
   rotateCameraYInput: Mouse Y
   cc: {fileID: 0}
