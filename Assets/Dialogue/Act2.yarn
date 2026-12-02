@@ -11,6 +11,7 @@ title: A2_Variables
 <<declare $a2LetterRead = false>>
 <<declare $basementKeyAcquired = false>>
 <<declare $a2Assignment37Unlocked = false>>
+<<declare $basementEnteredOnce = false>>
 ===
 
 
@@ -242,6 +243,7 @@ title: A2_IvoLetter
     Note: — Anselm
 
     <<set $a2LetterRead = true>>
+    <<set $basementKeyAcquired = true>>
 <<endif>>
 ===
 
@@ -277,4 +279,45 @@ title: A2_BasementKey
 
     <<set $basementKeyAcquired = true>>
 <<endif>>
+===
+
+
+
+title: A2_BasementDoor
+---
+<<if $basementKeyAcquired == false>>
+
+    Ivo: It's locked.
+
+    Ivo: Master always kept the basement closed.
+
+<<elseif $basementEnteredOnce == false>>
+
+    Ivo: ...The basement.
+
+    Ivo: That's where Master keeps all his own research.
+
+    Ivo: All right. Might as well take a look.
+
+    <<set $basementEnteredOnce = true>>
+    <<teleport_to BasementSpawn>>
+
+<<else>>
+
+    Ivo: Enter the basement?
+
+    -> Yes, enter.
+        <<teleport_to BasementSpawn>>
+    -> Not now.
+        Ivo: Maybe later.
+
+<<endif>>
+===
+
+title: A3_BasementExit
+---
+-> Return to the garden.
+    <<teleport_to GardenBasementSpawn>>
+-> Stay in the basement.
+    Ivo: I'll stay a little longer.
 ===
