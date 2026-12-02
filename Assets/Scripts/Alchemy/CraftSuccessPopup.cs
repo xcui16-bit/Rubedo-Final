@@ -30,7 +30,7 @@ public class CraftSuccessPopup : MonoBehaviour
 
         if (obtainedText != null)
             obtainedText.text =
-                "You have obtained the " +
+                "Synthesis Successful!" +
                 result.ingredientName + ".";
 
         if (potionImage != null)
