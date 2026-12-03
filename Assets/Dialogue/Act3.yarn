@@ -9,6 +9,8 @@ title: A3_Variables
 <<declare $universalSolventCrafted = false>>
 <<declare $lunarCatalystCrafted = false>>
 <<declare $a3Trial08Read = false>>
+<<declare $a3PrivateNotebookRead = false>>
+<<declare $a3EndDayRequested = false>>
 
 ===
 
@@ -188,5 +190,57 @@ Ivo: I think I have enough to try something.
 
     <<set $a3Trial08Read = true>>
 
+<<endif>>
+===
+
+
+title: A3_PrivateNotebook
+---
+Note: The notebook has no title.
+
+Note: Several pages have been torn out.
+
+Note: PAGE ONE
+
+Note: Forty-three years.
+
+Note: I've spent forty-three years studying the Philosopher's Stone.
+
+Note: PAGE TWO
+
+Note: The experiments continue. Every day, I come here, record my results, revise the recipes, and prepare the next day's work.
+
+Note: I know what I'm doing.
+
+Note: PAGE THREE
+
+Note: But lately, I can no longer remember why I was so desperate to finish it in the first place.
+
+Ivo: ...What?
+
+Note: PAGE FOUR
+
+Note: I used to believe that, given enough time, every question would eventually have an answer.
+
+Note: Now I wonder how many of those questions only seemed important because I kept asking them.
+
+Note: PAGE FIVE
+
+Note: If I do manage to create the Philosopher's Stone one day... what will I do afterward?
+
+Note: ...
+
+Note: I don't know.
+
+<<if $a3PrivateNotebookRead == false>>
+    Ivo: ...
+
+    Ivo: Master... how can you not know?
+
+    Ivo: You always knew what you were doing.
+
+    Ivo: ...At least, I thought you did.
+
+    <<set $a3PrivateNotebookRead = true>>
 <<endif>>
 ===
