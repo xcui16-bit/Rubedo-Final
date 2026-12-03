@@ -46,58 +46,33 @@ public class CraftSuccessPopup : MonoBehaviour
 
 public void Continue()
 {
-    // Remember which potion was crafted
-    IngredientSO result = currentResult;
-    currentResult = null;
+    Debug.Log("[POPUP] Continue clicked!");
 
-    // Close the popup
+    currentResult = null;
+    Hide();
+}
+
+
+    
+
+public void Hide()
+{
     if (popupPanel != null)
         popupPanel.SetActive(false);
 
-    // Only Vital Essence triggers this dialogue
-    if (result != vitalEssenceAsset || result == null)
-        return;
+    // Temporarily disable this to test dialogue playback.
+    // if (TableInteract.Current != null)
+    //     TableInteract.Current.ClosePanel();
 
-    if (dialogueRunner == null)
+    AlchemyStoryBridge bridge =
+        FindAnyObjectByType<AlchemyStoryBridge>();
+
+    if (bridge != null)
     {
-        Debug.LogError("[CRAFT] DialogueRunner missing!");
-        return;
+        Debug.Log("[POPUP] Playing pending dialogue");
+        bridge.PlayPendingSuccessDialogue();
     }
-
-    // Don't replay the same story dialogue
-    bool alreadyPlayed = false;
-
-    dialogueRunner.VariableStorage.TryGetValue<bool>(
-        "$a2VitalReflectionDone",
-        out alreadyPlayed
-    );
-
-    if (alreadyPlayed)
-        return;
-
-    if (dialogueRunner.IsDialogueRunning)
-    {
-        Debug.LogWarning("[CRAFT] Dialogue still running!");
-        return;
-    }
-
-    Debug.Log("[CRAFT] Starting Vital Essence dialogue");
-
-    dialogueRunner.StartDialogue(
-        "A2_VitalEssence_Success"
-    );
 }
 
-    public void Hide()
-    {
-        if (popupPanel != null)
-            popupPanel.SetActive(false);
 
-        if (TableInteract.Current != null)
-            TableInteract.Current.ClosePanel();
-
-        AlchemyStoryBridge bridge = FindAnyObjectByType<AlchemyStoryBridge>();
-        if (bridge != null)
-            bridge.PlayPendingSuccessDialogue();
-    }
 }

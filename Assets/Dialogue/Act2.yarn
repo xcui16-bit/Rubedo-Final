@@ -303,6 +303,7 @@ title: A2_BasementDoor
 
     <<set $basementEnteredOnce = true>>
     <<teleport_to BasementSpawn>>
+    <<jump A3_BasementIntro>>
 
 <<else>>
 

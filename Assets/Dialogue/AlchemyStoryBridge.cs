@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -10,22 +11,37 @@ public class AlchemyStoryBridge : MonoBehaviour
     {
         public IngredientSO item;
         public string yarnFlag;
+
+        [Header("Success Dialogue")]
+        public string successNode;
+        public string dialogueDoneFlag;
+
+        [Header("Inventory")]
+        public bool addToInventory;
     }
 
     [Header("Yarn")]
     public DialogueRunner dialogueRunner;
 
+    [Header("Inventory")]
+    public IngredientBarUI inventory;
+
     [Header("Crafted Items")]
     public CraftedItemFlag[] craftedItems;
 
+    [Header("Act I Dialogue")]
     public string successNode = "A1_HealingTonicSuccess";
     public string failNode = "A1_CraftFailed";
     public string repeatFailNode = "A1_CraftFailedAgain";
 
-    int failCount;
-    bool successPlayed;
-    bool pendingSuccess;
+    private int failCount;
+    private bool successPlayed;
 
+    private IngredientSO pendingResult;
+    private string pendingSuccessNode;
+
+    private readonly HashSet<IngredientSO> playedSuccessItems =
+        new HashSet<IngredientSO>();
 
     public void RecordCraft(IngredientSO result)
     {
@@ -37,47 +53,139 @@ public class AlchemyStoryBridge : MonoBehaviour
             if (entry.item != result)
                 continue;
 
-            if (string.IsNullOrEmpty(entry.yarnFlag))
-                return;
+            bool wasCrafted = false;
 
-            dialogueRunner.VariableStorage.SetValue(
-                entry.yarnFlag, true
-            );
+            // Record the crafted item in Yarn.
+            if (!string.IsNullOrEmpty(entry.yarnFlag))
+            {
+                dialogueRunner.VariableStorage.TryGetValue<bool>(
+                    entry.yarnFlag,
+                    out wasCrafted
+                );
 
+                dialogueRunner.VariableStorage.SetValue(
+                    entry.yarnFlag,
+                    true
+                );
+            }
+
+            // Preserve the original Act I glow behavior.
             if (entry.yarnFlag == "$healingTonicCrafted")
             {
                 StoryGlow.Unhighlight("AlchemyTable");
-                pendingSuccess = true;
+            }
+
+            // Add selected crafted products to Inventory.
+            if (entry.addToInventory && !wasCrafted)
+            {
+                if (inventory != null)
+                {
+                    inventory.AddItem(result);
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        "[CRAFT] IngredientBarUI not assigned!"
+                    );
+                }
+            }
+
+            // Find this item's success dialogue.
+            string node = entry.successNode;
+
+            // Keep compatibility with the old Healing Tonic setup.
+            if (string.IsNullOrEmpty(node) &&
+                entry.yarnFlag == "$healingTonicCrafted")
+            {
+                node = successNode;
+            }
+
+            bool dialogueDone = false;
+
+            if (!string.IsNullOrEmpty(entry.dialogueDoneFlag))
+            {
+                dialogueRunner.VariableStorage.TryGetValue<bool>(
+                    entry.dialogueDoneFlag,
+                    out dialogueDone
+                );
+            }
+
+            if (!dialogueDone &&
+                !playedSuccessItems.Contains(result) &&
+                !string.IsNullOrEmpty(node))
+            {
+                pendingResult = result;
+                pendingSuccessNode = node;
             }
 
             Debug.Log(
-                "Crafted: " + result.ingredientName +
-                " | Flag: " + entry.yarnFlag
+                "[CRAFT] " + result.ingredientName +
+                " | Flag: " + entry.yarnFlag +
+                " | Dialogue: " + node
             );
 
             return;
         }
+
+        Debug.LogWarning(
+            "[CRAFT] No Crafted Items entry for: " +
+            result.ingredientName
+        );
     }
 
     public void NotifyCraftFailed()
-{
-    if (successPlayed || dialogueRunner == null || dialogueRunner.IsDialogueRunning)
-        return;
+    {
+        if (successPlayed ||
+            dialogueRunner == null ||
+            dialogueRunner.IsDialogueRunning)
+        {
+            return;
+        }
 
-    failCount++;
-    string node = failCount == 1 ? failNode : repeatFailNode;
-    if (!string.IsNullOrEmpty(node))
+        failCount++;
+
+        string node = failCount == 1
+            ? failNode
+            : repeatFailNode;
+
+        if (!string.IsNullOrEmpty(node))
+        {
+            dialogueRunner.StartDialogue(node);
+        }
+    }
+
+    public void PlayPendingSuccessDialogue()
+    {
+        if (pendingResult == null ||
+            string.IsNullOrEmpty(pendingSuccessNode) ||
+            dialogueRunner == null)
+        {
+            return;
+        }
+
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Debug.LogWarning(
+                "[CRAFT] Cannot start dialogue while another is running."
+            );
+            return;
+        }
+
+        IngredientSO result = pendingResult;
+        string node = pendingSuccessNode;
+
+        pendingResult = null;
+        pendingSuccessNode = null;
+
+        Debug.Log("[CRAFT] Starting dialogue: " + node);
+
         dialogueRunner.StartDialogue(node);
-}
-public void PlayPendingSuccessDialogue()
-{
-    if (!pendingSuccess || successPlayed || dialogueRunner == null)
-        return;
 
-    pendingSuccess = false;
-    successPlayed = true;
-    
-    if (!dialogueRunner.IsDialogueRunning && !string.IsNullOrEmpty(successNode))
-        dialogueRunner.StartDialogue(successNode);
-}
+        playedSuccessItems.Add(result);
+
+        if (node == successNode)
+        {
+            successPlayed = true;
+        }
+    }
 }

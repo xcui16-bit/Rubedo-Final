@@ -1,0 +1,136 @@
+﻿
+title: A3_Variables
+---
+<<declare $act3Started = false>>
+<<declare $a3ResearchArchiveRead = false>>
+<<declare $a3MaterialsExamined = false>>
+<<declare $a3UniversalDialogueDone = false>>
+<<declare $universalSolventCrafted = false>>
+
+===
+
+title: A3_BasementIntro
+---
+<<if $act3Started == false>>
+
+    Ivo: ...So this is it.
+
+    Ivo: Master's private laboratory.
+
+    Ivo: I wonder what he's been working on down here.
+
+    <<set $act3Started = true>>
+
+<<endif>>
+===
+
+
+title: A3_ResearchArchive
+---
+Note: ANSELM'S RESEARCH
+
+Note: On the Nature of Matter
+
+Note: I sought a substance capable of altering the properties of other materials.
+
+Note: My attempt with a liquid metal and white crystals failed.
+
+Note: Heat destroyed the mixture, though a faint vapor escaped before the reaction was lost.
+
+Note: If a stable solvent can be obtained, I believe its nature would belong to Water.
+
+Note: Not because of what it contains, but because of what it does: it receives, dissolves, and carries other substances.
+
+Note: Such a solvent might prove useful in further experiments.
+
+Note: Result: FAILED
+
+<<if $a3ResearchArchiveRead == false>>
+    Ivo: ...A liquid metal and white crystals.
+
+    Ivo: So Master couldn't make them work together.
+
+    Ivo: But perhaps the reaction itself was the problem.
+
+    <<set $a3ResearchArchiveRead = true>>
+<<endif>>
+===
+
+
+title: A3_MaterialsCabinet
+---
+Note: MATERIAL RECORDS
+
+Note: QUICKSILVER
+
+Note: A silvery liquid metal associated with Mercury.
+
+Note: SALT
+
+Note: A white crystalline mineral used in preservation and stabilization.
+
+Note: SILVER
+
+Note: A pale solid metal associated with the Moon.
+
+<<if $a3MaterialsExamined == false>>
+    Ivo: Quicksilver is liquid. Silver is solid.
+
+    Ivo: And salt would fit the description of white crystals.
+
+    Ivo: Maybe those were the materials Master used.
+
+    <<set $a3MaterialsExamined = true>>
+<<endif>>
+===
+
+
+
+
+title: A3_UniversalSolvent_Success
+---
+Ivo: ...Wait.
+
+Ivo: It's stable.
+
+Ivo: I actually did it!
+
+Ivo: Master, you have to see—
+
+Ivo: ...
+
+Ivo: Right.
+
+Ivo: But what does it actually do?
+
+Ivo: There's nothing else about it in these notes.
+
+Ivo: Maybe I should take another look around.
+
+<<set $a3UniversalDialogueDone = true>>
+===
+
+
+title: A3_LunarCatalyst_Success
+---
+<<if $a3LunarDialogueDone == false>>
+
+    Ivo: ...Wait.
+
+    Ivo: It's still holding.
+
+    Ivo: It actually worked.
+
+    Ivo: Master never got this far.
+
+    Ivo: ...
+
+    Ivo: I wish he could see this.
+
+    Ivo: I should write this down.
+
+    <<set $a3LunarDialogueDone = true>>
+
+<<endif>>
+===
+
