@@ -114,6 +114,7 @@ Tomas: You've still got work to do?
 Ivo: Master must have left something for me.
 
 <<set $a2TomasAfterNoteDone = true>>
+<<highlight AssignmentBox>>
 //<<set $a2Assignment37Unlocked = true>>
 ===
 
@@ -167,6 +168,7 @@ title: A2_Assignment37
     Ivo: ...Guess I'll have to figure it out myself.
 
     <<set $a2AssignmentRead = true>>
+    <<unhighlight AssignmentBox>>
     <<set $a2Assignment37Unlocked = true>>
 
 <<else>>

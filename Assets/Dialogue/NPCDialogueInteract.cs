@@ -18,11 +18,12 @@ public class NPCDialogueInteract : MonoBehaviour
     [Header("Interaction")]
     public float interactDistance = 2.5f;
     public GameObject interactPrompt;
-
+    
     [Header("Story Requirement")]
     public string requiredYarnFlag = "";
 
     private bool validFlag = true;
+    bool highlighted;
 
     void Awake()
     {
@@ -31,7 +32,6 @@ public class NPCDialogueInteract : MonoBehaviour
         nodeName = nodeName.Trim();
         requiredYarnFlag = requiredYarnFlag.Trim();
 
-        // Yarn variable names must start with $
         if (!string.IsNullOrEmpty(requiredYarnFlag) &&
             !requiredYarnFlag.StartsWith("$"))
         {
@@ -57,19 +57,12 @@ public class NPCDialogueInteract : MonoBehaviour
 
     void Update()
     {
-        if (player == null || !player.gameObject.activeInHierarchy)
-            ResolvePlayer();
 
-        if (player == null || dialogueRunner == null)
-            return;
-
-        // Check player distance
         float distance = Vector3.Distance(
             player.position,
             transform.position
         );
 
-        // Check Yarn story requirement
         bool unlocked = string.IsNullOrEmpty(requiredYarnFlag);
 
         if (!unlocked && validFlag)
@@ -85,7 +78,6 @@ public class NPCDialogueInteract : MonoBehaviour
             }
         }
 
-        // Interaction requirements
         bool canTalk =
             validFlag &&
             unlocked &&
@@ -93,14 +85,9 @@ public class NPCDialogueInteract : MonoBehaviour
             !dialogueRunner.IsDialogueRunning &&
             !ClockSlideshow.IsOpen;
 
-        // Show interaction prompt
-        if (interactPrompt != null)
-            interactPrompt.SetActive(canTalk);
-
         if (!canTalk)
             return;
 
-        // Detect E key
         bool pressedE = false;
 
 #if ENABLE_INPUT_SYSTEM
@@ -126,4 +113,6 @@ public class NPCDialogueInteract : MonoBehaviour
             dialogueRunner.StartDialogue(nodeName);
         }
     }
+
+
 }
