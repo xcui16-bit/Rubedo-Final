@@ -8,6 +8,7 @@ title: A3_Variables
 <<declare $a3LunarDialogueDone = false>>
 <<declare $universalSolventCrafted = false>>
 <<declare $lunarCatalystCrafted = false>>
+<<declare $a3Trial08Read = false>>
 
 ===
 
@@ -29,6 +30,9 @@ title: A3_BasementIntro
 
 title: A3_ResearchArchive
 ---
+<<if $a3UniversalDialogueDone == true>>
+    <<jump A3_Trial08>>
+<<endif>>
 Note: ANSELM'S RESEARCH
 
 Note: On the Nature of Matter
@@ -107,32 +111,82 @@ Ivo: But what does it actually do?
 
 Ivo: There's nothing else about it in these notes.
 
-Ivo: Maybe I should take another look around.
+Ivo: Maybe Master left something else in the research archive.
 
 <<set $a3UniversalDialogueDone = true>>
 ===
 
 
+
 title: A3_LunarCatalyst_Success
 ---
-<<if $a3LunarDialogueDone == false>>
+Ivo: ...Wait.
 
-    Ivo: ...Wait.
+Ivo: It's still holding!
 
-    Ivo: It's still holding.
+Ivo: The change hasn't faded.
 
-    Ivo: It actually worked.
+Ivo: It actually worked!!
 
-    Ivo: Master never got this far.
+Ivo: Master never got this far.
 
-    Ivo: ...
+Ivo: ...
 
-    Ivo: I wish he could see this.
+Ivo: I wish he could see this.
 
-    Ivo: I should write this down.
+Ivo: I should write down exactly what I did.
 
-    <<set $a3LunarDialogueDone = true>>
+<<set $a3LunarDialogueDone = true>>
+===
+
+
+
+title: A3_Trial08
+---
+Note: ANSELM'S RESEARCH — TRIAL 08
+
+Note: On the Transformation of Silver
+
+Note: Silver has proven remarkably resistant to change.
+
+Note: Repeated heating has only damaged its surface. Increasing the temperature does not seem to help.
+
+Note: Perhaps the metal requires something of a fiery nature to encourage transformation, rather than fire itself.
+
+Note: But combining them presents another problem.
+
+Note: The materials would need to be broken down and brought together without further heating.
+
+Note: Some kind of liquid medium may be necessary to hold them in suspension.
+
+Note: I have yet to obtain anything suitable.
+
+Note: Result: INCOMPLETE
+
+Ivo: Something of a fiery nature...
+
+Ivo: Sage. That's a Fire material, isn't it?
+
+Ivo: And he wanted to bring the materials together without heating them.
+
+Ivo: ...
+
+Ivo: Maybe the solvent I just made could help.
+
+Ivo: I think I have enough to try something.
+
+
+<<if $a3Trial08Read == false>>
+
+    Ivo: Something of a fiery nature...
+
+    Ivo: And a liquid medium to hold everything together.
+
+    Ivo: Wait. Could the solvent I just made work?
+
+    Ivo: Maybe I should try.
+
+    <<set $a3Trial08Read = true>>
 
 <<endif>>
 ===
-
