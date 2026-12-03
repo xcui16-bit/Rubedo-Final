@@ -1,7 +1,9 @@
 
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AlchemyWheelUI))]
 public class AlchemyWheelPrototype : MonoBehaviour
@@ -35,11 +37,120 @@ public class AlchemyWheelPrototype : MonoBehaviour
     {
         Instance = this;
         ui = GetComponent<AlchemyWheelUI>();
+        BindResetButtons();
+        DisableBackgroundRaycasts();
     }
 
     void Start()
     {
         ResetWheel();
+    }
+
+    void BindResetButtons()
+    {
+        foreach (var button in GetComponentsInChildren<Button>(true))
+        {
+            if (button.gameObject.name != "ResetButton")
+                continue;
+
+            Canvas canvas = button.GetComponentInParent<Canvas>();
+            button.onClick.AddListener(() => ResetCanvas(canvas));
+        }
+    }
+
+    void DisableBackgroundRaycasts()
+    {
+        foreach (var image in GetComponentsInChildren<Image>(true))
+        {
+            if (image.gameObject.name == "BGImage")
+                image.raycastTarget = false;
+        }
+    }
+
+    void ResetCanvas(Canvas canvas)
+    {
+        AlchemyWheelUI match = FindUi(canvas);
+        if (match != null)
+        {
+            ui = match;
+            FillMissingRefs(ui);
+        }
+
+        ClearWheel();
+    }
+
+    void EnsureUi()
+    {
+        Canvas currentCanvas = ui != null ? ui.GetComponentInParent<Canvas>() : null;
+        if (currentCanvas != null && currentCanvas.gameObject.activeInHierarchy)
+        {
+            FillMissingRefs(ui);
+            return;
+        }
+
+        foreach (var candidate in GetComponentsInChildren<AlchemyWheelUI>(true))
+        {
+            Canvas canvas = candidate.GetComponentInParent<Canvas>();
+            if (canvas == null || !canvas.gameObject.activeInHierarchy)
+                continue;
+
+            ui = candidate;
+            FillMissingRefs(ui);
+            return;
+        }
+    }
+
+    static AlchemyWheelUI FindUi(Canvas canvas)
+    {
+        if (canvas == null)
+            return null;
+
+        return canvas.GetComponentInChildren<AlchemyWheelUI>(true);
+    }
+
+    static void FillMissingRefs(AlchemyWheelUI target)
+    {
+        Canvas canvas = target.GetComponentInParent<Canvas>();
+        if (canvas == null)
+            return;
+
+        Transform root = canvas.transform;
+        if (target.fireText == null)
+            target.fireText = FindNamedText(root, "FireText");
+        if (target.airText == null)
+            target.airText = FindNamedText(root, "AirText");
+        if (target.waterText == null)
+            target.waterText = FindNamedText(root, "WaterText");
+        if (target.earthText == null)
+            target.earthText = FindNamedText(root, "EarthText");
+        if (target.selectedText == null)
+            target.selectedText = FindNamedText(root, "SelectedText");
+        if (target.reactionText == null)
+            target.reactionText = FindNamedText(root, "ReactionText");
+        if (target.resultText == null)
+            target.resultText = FindNamedText(root, "ResultText");
+        if (target.wheelImage == null)
+        {
+            foreach (var image in root.GetComponentsInChildren<Image>(true))
+            {
+                if (image.gameObject.name == "WheelImage")
+                {
+                    target.wheelImage = image;
+                    break;
+                }
+            }
+        }
+    }
+
+    static TMP_Text FindNamedText(Transform root, string objectName)
+    {
+        foreach (var label in root.GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (label.gameObject.name == objectName)
+                return label;
+        }
+
+        return null;
     }
 
     // SELECT INGREDIENTS
@@ -254,6 +365,12 @@ void NotifyCraftFailed()
  // Reset
 public void ResetWheel()
 {
+    EnsureUi();
+    ClearWheel();
+}
+
+void ClearWheel()
+{
     selected = null;
 
     fireSlot = null;
@@ -263,11 +380,11 @@ public void ResetWheel()
 
     reaction = Reaction.None;
 
+    if (ui == null)
+        return;
+
     ui.ShowResult("Select your ingredients.");
-
-    // Restore the original wheel color
     ui.ResetWheelColor();
-
     UpdateUI();
 }
 
@@ -301,11 +418,16 @@ public void ResetWheel()
         return;
     }
 
-    // Change the currently controlled UI
-    ui = newUI;
+    if (newUI.GetComponentInParent<Canvas>() == null)
+    {
+        EnsureUi();
+        ClearWheel();
+        return;
+    }
 
-    // Clear materials and update the new interface
-    ResetWheel();
+    ui = newUI;
+    FillMissingRefs(ui);
+    ClearWheel();
 
     Debug.Log("Active Alchemy UI: " + newUI.gameObject.name);
 }

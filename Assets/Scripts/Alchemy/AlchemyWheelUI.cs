@@ -30,13 +30,19 @@ public class AlchemyWheelUI : MonoBehaviour
         string selected,
         string reaction)
     {
-        fireText.text = "Fire: " + fire;
-        airText.text = "Air: " + air;
-        waterText.text = "Water: " + water;
-        earthText.text = "Earth: " + earth;
+        SetText(fireText, "Fire: " + fire);
+        SetText(airText, "Air: " + air);
+        SetText(waterText, "Water: " + water);
+        SetText(earthText, "Earth: " + earth);
 
-        selectedText.text = "Selected: " + selected;
-        reactionText.text = "Reaction: " + reaction;
+        SetText(selectedText, "Selected: " + selected);
+        SetText(reactionText, "Reaction: " + reaction);
+    }
+
+    static void SetText(TMP_Text label, string value)
+    {
+        if (label != null)
+            label.text = value;
     }
 
     // SHOW REACTION RESULT
@@ -45,33 +51,27 @@ public class AlchemyWheelUI : MonoBehaviour
 
 public void ShowResult(string message)
 {
-    resultText.text = message;
-
     bool success = message.StartsWith("Success");
     bool failed = message.StartsWith("Failed");
 
+    if (resultText != null)
+    {
+        resultText.text = message;
+        if (success)
+            resultText.color = new Color(0.45f, 1f, 0.45f);
+        else if (failed)
+            resultText.color = new Color(1f, 0.42f, 0.35f);
+        else
+            resultText.color = new Color(1f, 0.93f, 0.65f);
+    }
+
+    if (wheelImage == null)
+        return;
+
     if (success)
-    {
-        // Success: Green
-        resultText.color = new Color(0.45f, 1f, 0.45f);
-
-        if (wheelImage != null)
-            wheelImage.color = new Color(0.22f, 0.42f, 0.2f);
-    }
+        wheelImage.color = new Color(0.22f, 0.42f, 0.2f);
     else if (failed)
-    {
-        // Failed: Red
-        resultText.color = new Color(1f, 0.42f, 0.35f);
-
-        if (wheelImage != null)
-            wheelImage.color = new Color(0.48f, 0.16f, 0.12f);
-    }
-    else
-    {
-        // Normal: Only change text color
-        resultText.color = new Color(1f, 0.93f, 0.65f);
-
-    }
+        wheelImage.color = new Color(0.48f, 0.16f, 0.12f);
 }
 
 // Restore original wheel image color
