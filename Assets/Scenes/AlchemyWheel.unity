@@ -8110,8 +8110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.13630998, y: 0.018805988, z: 0.08566756}
-  m_Center: {x: 0.00036320757, y: 0.043786574, z: 0.059138298}
+  m_Size: {x: 0.11319576, y: 0.018805988, z: 0.07472567}
+  m_Center: {x: 0.011920289, y: 0.043786574, z: 0.06460936}
 --- !u!4 &975777542 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5940555ca749842ccbee679c7cd3b123, type: 3}
@@ -19177,15 +19177,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClockSlideshow
   dialogueRunner: {fileID: 668774160}
   act1Node: A1_OpeningThought
-  act1Image: {fileID: 21300000, guid: f75e2b1809ad796469251378de80ccb1, type: 3}
+  act1Image: {fileID: -1591303003, guid: 168fa6fddd92b4732a2aeeaf137e557f, type: 3}
   panel: {fileID: 1800001011}
   slideImage: {fileID: 1800001023}
   blackImage: {fileID: 1800001053}
   playerInput: {fileID: 1800001040}
   cues:
   - id: Act2Open
-    first: {fileID: 1899616913, guid: 73d967d1c33ea094db103acc65b1d6de, type: 3}
-    second: {fileID: 623658877, guid: 3b319ad0167a2f142b513b83d8cc5170, type: 3}
+    first: {fileID: -1591303003, guid: 168fa6fddd92b4732a2aeeaf137e557f, type: 3}
+    second: {fileID: 1830283723, guid: 0618f5dba675a4de58c56a846b9e5ff6, type: 3}
     yarnNode: A2_EmptyDesk
 --- !u!1 &1800001011
 GameObject:
