@@ -41,7 +41,6 @@ int GetMaxUnlockedPageIndex()
 
     int lastIndex = pages.Length - 1;
 
-    // Other section keeps its original navigation.
     if (section != assignment37Section)
         return lastIndex;
 
@@ -75,8 +74,22 @@ int GetMaxUnlockedPageIndex()
 
     void Update()
     {
-        if (isOpen && Input.GetKeyDown(KeyCode.Escape))
+        if (!Input.GetKeyDown(KeyCode.Tab))
+            return;
+
+        if (isOpen)
             Close();
+        else if (CanOpen())
+            Open();
+    }
+
+    bool CanOpen()
+    {
+        if (DialogueInputLock.IsLocked)
+            return false;
+        if (TableInteract.Current != null)
+            return false;
+        return true;
     }
 
     public void Open()
@@ -143,7 +156,6 @@ int GetMaxUnlockedPageIndex()
         if (active == null || active.Length == 0)
             return;
 
-        //int page = Mathf.Clamp(index, 0, active.Length - 1);
         int page = Mathf.Clamp(
         index,
     0,

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Invector.vCharacterController;
 using Yarn.Unity;
 using System;
 
@@ -24,11 +25,14 @@ public class SimpleTutorial : MonoBehaviour
     public DialogueRunner dialogueRunner;
     public string afterTutorialNode = "A1_AfterTutorial";
     public RecipeBookUI recipeBook;
+    public float lastStepHold = 1.2f;
+    public vThirdPersonInput playerInput;
 
     int current;
     bool pending;
     bool running;
     bool done;
+    bool advancing;
 
    void Awake()
     {
@@ -53,6 +57,18 @@ public class SimpleTutorial : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Show(0);
+    }
+
+    void LateUpdate()
+    {
+        if (!running)
+            return;
+
+        if (playerInput == null)
+            playerInput = FindFirstObjectByType<vThirdPersonInput>();
+
+        if (playerInput != null)
+            playerInput.suppressInput = true;
     }
 
     void Show(int index)
@@ -85,13 +101,27 @@ public class SimpleTutorial : MonoBehaviour
 
     public void OnStepClicked()
     {
+        if (advancing)
+            return;
+
         Step s = Steps[current];
         s.Circle.transform.DOKill();
-        s.Group.SetActive(false);
 
-        if(s.BookButton != null) s.BookButton.onClick.Invoke();
+        if (s.BookButton != null)
+            s.BookButton.onClick.Invoke();
 
-        DOVirtual.DelayedCall(0.4f, () => Show(current + 1)).SetUpdate(true);
+        bool last = current == Steps.Length - 1;
+        if (!last)
+            s.Group.SetActive(false);
+
+        advancing = true;
+        DOVirtual.DelayedCall(last ? lastStepHold : 0.4f, () =>
+        {
+            if (last)
+                s.Group.SetActive(false);
+            advancing = false;
+            Show(current + 1);
+        }).SetUpdate(true);
     }
 
     void StartAfterTutorial()
