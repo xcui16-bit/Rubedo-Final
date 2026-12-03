@@ -5,7 +5,9 @@ title: A3_Variables
 <<declare $a3ResearchArchiveRead = false>>
 <<declare $a3MaterialsExamined = false>>
 <<declare $a3UniversalDialogueDone = false>>
+<<declare $a3LunarDialogueDone = false>>
 <<declare $universalSolventCrafted = false>>
+<<declare $lunarCatalystCrafted = false>>
 
 ===
 

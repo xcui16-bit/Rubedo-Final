@@ -19460,7 +19460,7 @@ MonoBehaviour:
   craftedItems:
   - item: {fileID: 11400000, guid: 58ad4f7bde5b01c4fae76e2927561a1a, type: 2}
     yarnFlag: $healingTonicCrafted
-    successNode: "A1_HealingTonicSuccess\t"
+    successNode: A1_HealingTonicSuccess
     dialogueDoneFlag: 
     addToInventory: 0
   - item: {fileID: 11400000, guid: 5d09c8ff4c8b5fb458e62745b200281f, type: 2}
@@ -19470,12 +19470,12 @@ MonoBehaviour:
     addToInventory: 0
   - item: {fileID: 11400000, guid: 29a1e6b228adabf4bbe10ad053ad13d9, type: 2}
     yarnFlag: $universalSolventCrafted
-    successNode: 'A3_UniversalSolvent_Success '
+    successNode: A3_UniversalSolvent_Success
     dialogueDoneFlag: $a3UniversalDialogueDone
     addToInventory: 1
   - item: {fileID: 11400000, guid: 3fe35a704170e044a845c10d1ecfbb7a, type: 2}
     yarnFlag: $lunarCatalystCrafted
-    successNode: 'A3_LunarCatalyst_Success '
+    successNode: A3_LunarCatalyst_Success
     dialogueDoneFlag: $a3LunarDialogueDone
     addToInventory: 1
   successNode: A1_HealingTonicSuccess

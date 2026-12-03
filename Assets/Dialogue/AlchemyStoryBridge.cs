@@ -90,14 +90,14 @@ public class AlchemyStoryBridge : MonoBehaviour
                 }
             }
 
-            // Find this item's success dialogue.
-            string node = entry.successNode;
+            // Trim so a trailing space or tab in the Inspector cannot miss the Yarn node.
+            string node = entry.successNode?.Trim();
 
             // Keep compatibility with the old Healing Tonic setup.
             if (string.IsNullOrEmpty(node) &&
                 entry.yarnFlag == "$healingTonicCrafted")
             {
-                node = successNode;
+                node = successNode?.Trim();
             }
 
             bool dialogueDone = false;
