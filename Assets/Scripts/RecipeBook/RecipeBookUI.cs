@@ -27,6 +27,7 @@ public class RecipeBookUI : MonoBehaviour
     public vThirdPersonInput playerInput;
 
     bool isOpen;
+    bool suppressTab;
     BookSection section = BookSection.Task;
     int taskPage;
     int notePage;
@@ -74,6 +75,9 @@ int GetMaxUnlockedPageIndex()
 
     void Update()
     {
+        if (suppressTab)
+            return;
+
         if (!Input.GetKeyDown(KeyCode.Tab))
             return;
 
@@ -100,6 +104,47 @@ int GetMaxUnlockedPageIndex()
         Cursor.visible = true;
         if (playerInput) playerInput.enabled = false;
         ShowPage(section == BookSection.Task ? taskPage : notePage);
+    }
+
+    public bool OpenNotePage(GameObject page)
+    {
+        int index = FindPage(notePages, page);
+        if (index < 0)
+        {
+            Debug.LogError("RecipeBookUI: the lunar note page is not in notePages.", page);
+            return false;
+        }
+
+        section = BookSection.Note;
+        SetGroupActive(taskPages, false);
+        SetGroupActive(notePages, true);
+
+        isOpen = true;
+        if (bookPanel) bookPanel.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        if (playerInput) playerInput.enabled = false;
+        ShowPage(index);
+        return true;
+    }
+
+    public void SetTabSuppressed(bool suppressed)
+    {
+        suppressTab = suppressed;
+    }
+
+    static int FindPage(GameObject[] pages, GameObject page)
+    {
+        if (pages == null || page == null)
+            return -1;
+
+        for (int i = 0; i < pages.Length; i++)
+        {
+            if (pages[i] == page)
+                return i;
+        }
+
+        return -1;
     }
 
     public void Close()
