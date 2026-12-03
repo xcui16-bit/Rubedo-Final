@@ -90,7 +90,8 @@ public class NPCDialogueInteract : MonoBehaviour
             validFlag &&
             unlocked &&
             distance <= interactDistance &&
-            !dialogueRunner.IsDialogueRunning;
+            !dialogueRunner.IsDialogueRunning &&
+            !ClockSlideshow.IsOpen;
 
         // Show interaction prompt
         if (interactPrompt != null)

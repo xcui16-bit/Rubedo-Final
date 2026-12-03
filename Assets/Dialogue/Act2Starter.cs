@@ -6,6 +6,7 @@ public class Act2Starter : MonoBehaviour
 {
     public DialogueRunner dialogueRunner;
     public GameObject anselm;
+    public ClockSlideshow clockSlideshow;
 
     public void BeginAct2()
     {
@@ -18,6 +19,12 @@ public class Act2Starter : MonoBehaviour
             return;
         }
 
+        if (ClockSlideshow.IsOpen)
+        {
+            Debug.LogWarning("Clock transition is still open.");
+            return;
+        }
+
         dialogueRunner.VariableStorage.SetValue(
             "$act2Started", true
         );
@@ -25,6 +32,12 @@ public class Act2Starter : MonoBehaviour
         if (anselm != null)
             anselm.SetActive(false);
 
-        dialogueRunner.StartDialogue("A2_EmptyDesk");
+        if (clockSlideshow == null)
+        {
+            Debug.LogError("Act2Starter: ClockSlideshow is not assigned.", this);
+            return;
+        }
+
+        clockSlideshow.PlayBeforeDialogue("Act2Open");
     }
 }

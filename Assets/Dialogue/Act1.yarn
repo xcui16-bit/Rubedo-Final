@@ -36,6 +36,14 @@ Ivo: At once!
 
 
 
+title: A1_OpeningThought
+---
+Ivo: What's today's task?
+Ivo: I should go talk to Master first.
+===
+
+
+
 title: A1_Tomas_Entry
 ---
 <<if $act2Started>>
