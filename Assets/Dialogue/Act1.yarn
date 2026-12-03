@@ -262,6 +262,7 @@ Anselm: I did consider it.
 Ivo: Master!
 
 <<set $anselmFinalTalkDone = true>>
+<<begin_act2>>
 ===
 
 title: A1_HealingTonicSuccess

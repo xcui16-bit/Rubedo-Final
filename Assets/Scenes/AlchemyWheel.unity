@@ -5712,6 +5712,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 669902737}
+    - targetCorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 812345670001}
   m_SourcePrefab: {fileID: 100100000, guid: 52571f68872914e24837210513edea1d, type: 3}
 --- !u!114 &668774160 stripped
 MonoBehaviour:
@@ -5908,12 +5911,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 697956573}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.002609281, z: 0, w: 0.9999966}
-  m_LocalPosition: {x: -925.991, y: -531.237, z: -76.559906}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: 0.002609281, z: -0, w: 0.9999966}
+  m_LocalPosition: {x: 33.93, y: 7.32, z: -76.53}
+  m_LocalScale: {x: 0.28125003, y: 0.28125, z: 0.28125003}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1745982497}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0.299, z: 0}
 --- !u!1 &715515969
 GameObject:
@@ -9613,7 +9616,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1202979657
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18939,7 +18942,6 @@ RectTransform:
   - {fileID: 441219269}
   - {fileID: 370481394}
   - {fileID: 715515970}
-  - {fileID: 697956574}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -21250,6 +21252,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 322668797}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &812345670001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669902735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7c3e91b4d2f4a6e8b1c0d5f7e9a2b4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueInputLock
+  playerInput: {fileID: 1800001040}
+  unlockedNodes: []
 --- !u!4 &31111306568655638
 Transform:
   m_ObjectHideFlags: 0
@@ -27440,6 +27456,7 @@ SceneRoots:
   - {fileID: 1271528318}
   - {fileID: 353048530}
   - {fileID: 1745982497}
+  - {fileID: 697956574}
   - {fileID: 607522363}
   - {fileID: 3236582261615685198}
   - {fileID: 664973003}

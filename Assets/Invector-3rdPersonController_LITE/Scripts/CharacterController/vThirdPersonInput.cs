@@ -20,6 +20,7 @@ namespace Invector.vCharacterController
         [HideInInspector] public vThirdPersonController cc;
         [HideInInspector] public vThirdPersonCamera tpCamera;
         [HideInInspector] public Camera cameraMain;
+        [HideInInspector] public bool suppressInput;
 
         #endregion
 
@@ -74,11 +75,38 @@ namespace Invector.vCharacterController
 
         protected virtual void InputHandle()
         {
+            if (suppressInput)
+            {
+                Halt();
+                return;
+            }
+
             MoveInput();
             CameraInput();
             SprintInput();
             StrafeInput();
             JumpInput();
+        }
+
+        public void Halt()
+        {
+            if (cc == null)
+                cc = GetComponent<vThirdPersonController>();
+            if (cc == null)
+                return;
+
+            cc.input = Vector3.zero;
+            cc.inputSmooth = Vector3.zero;
+            cc.moveDirection = Vector3.zero;
+            cc.Sprint(false);
+
+            if (cc._rigidbody == null)
+                return;
+
+            Vector3 velocity = cc._rigidbody.linearVelocity;
+            velocity.x = 0f;
+            velocity.z = 0f;
+            cc._rigidbody.linearVelocity = velocity;
         }
 
         public virtual void MoveInput()
