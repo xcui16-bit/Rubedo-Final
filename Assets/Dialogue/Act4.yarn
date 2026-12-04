@@ -1,0 +1,316 @@
+﻿
+title: A4_Variables
+---
+<<declare $act4Started = false>>
+<<declare $a4TomasIntroDone = false>>
+
+<<declare $a4Route = "none">>
+<<declare $a4RouteFinished = false>>
+<<declare $a4FinalTalkDone = false>>
+<<declare $a4GameEnded = false>>
+
+<<declare $a4CatalystExamined = false>>
+<<declare $a4CatalystTested = false>>
+<<declare $a4InfusionCrafted = false>>
+<<declare $a4ChoiceDone = false>>
+
+===
+
+
+title: A4_Begin
+---
+<<if $act4Started == false>>
+
+    <<set $act4Started = true>>
+
+    <<teleport_to LabSpawn>>
+
+<<endif>>
+===
+
+
+
+
+title: A4_Tomas_Interact
+---
+<<if $a4GameEnded == true>>
+
+    Tomas: Get some rest, Ivo.
+
+<<elseif $a4FinalTalkDone == true>>
+
+    <<jump A4_EndDay_Choice>>
+
+<<elseif $a4InfusionCrafted == true and $a4RouteFinished == false>>
+
+    <<jump A4_ShowInfusion>>
+
+<<elseif $a4RouteFinished == true>>
+
+    <<jump A4_Tomas_Final>>
+
+<<elseif $a4TomasIntroDone == false>>
+
+    Ivo: How are you feeling today?
+
+    Tomas: Not bad. Didn't sleep too well last night, though.
+
+    Ivo: Have you been taking your medicine?
+
+    Tomas: I have. Got enough to last until the physician comes around again.
+
+    Ivo: Good.
+
+    Tomas: So, what's on the schedule today?
+
+    Ivo: ...Nothing, actually.
+
+    Tomas: Nothing?
+
+    Ivo: I've finished all the assignments Master left me.
+
+    Tomas: Well, that's a first.
+
+    Ivo: ...
+
+    Tomas: Why not do something you feel like doing, then?
+
+    Ivo: Like what?
+
+    Tomas: How should I know? It's your afternoon.
+
+    Ivo: ...Right.
+
+    Ivo: I'll think about it.
+
+    <<set $a4TomasIntroDone = true>>
+
+<<else>>
+
+    Tomas: Have you decided what to do this afternoon?
+
+<<endif>>
+===
+
+
+
+title: A4_ShowInfusion
+---
+Ivo: I made you something.
+
+Tomas: Oh? More medicine?
+
+Ivo: No, it's a lavender infusion. I thought it might help you relax a little.
+
+Tomas: Well, that sounds lovely. Can I try it?
+
+Ivo: Let me ask the physician first. Just to be safe.
+
+Tomas: All right, all right.
+
+Tomas: Did Anselm teach you this one?
+
+Ivo: ...Not exactly.
+
+Ivo: He taught me about the ingredients. I tried a different reaction this time.
+
+Tomas: You came up with it yourself?
+
+Ivo: Yeah.
+
+Tomas: Well, would you look at that.
+
+Ivo: What?
+
+Tomas: Nothing. Just smells a lot better than the usual stuff.
+
+Ivo: You haven't even tasted it!
+
+Tomas: And I'm already impressed. Isn't that a good thing?
+
+Ivo: ...I suppose.
+
+Tomas: I'll ask the physician about it when he comes by.
+
+Ivo: Good. Don't drink it before he says it's safe.
+
+Tomas: Yes, Master Ivo.
+
+Ivo: ...Don't call me that.
+
+<<set $a4RouteFinished = true>>
+<<jump A4_Tomas_Final>>
+===
+
+
+title: A4_Tomas_Final
+---
+Tomas: So, what about tomorrow?
+
+Ivo: ...
+
+Ivo: I haven't decided yet.
+
+Tomas: Well, there's no hurry, is there?
+
+Ivo: ...I suppose not.
+
+<<set $a4FinalTalkDone = true>>
+<<jump A4_EndDay_Choice>>
+===
+
+
+title: A4_TodaysWork_Entry
+---
+<<if $a4TomasIntroDone == false>>
+
+    Ivo: I should talk to Tomas first.
+
+<<elseif $a4FinalTalkDone == true>>
+
+    <<jump A4_EndDay>>
+
+<<elseif $a4RouteFinished == true>>
+
+    Ivo: I should talk to Tomas before calling it a day.
+
+<<else>>
+
+    <<jump A4_TodaysWork>>
+
+<<endif>>
+===
+
+
+
+title: A4_TodaysWork
+---
+TODAY'S WORK
+
+No assignment has been given.
+
+Ivo: ...Still nothing.
+
+Ivo: Well. I suppose I could...
+
+What would you like to do this afternoon?
+
+-> A — Continue My Research
+    <<set $a4Route = "research">>
+    <<jump A4_Research_Start>>
+-> B — Take the Afternoon Off
+    <<set $a4Route = "rest">>
+    <<jump A4_Rest_Start>>
+===
+
+
+
+title: A4_Research_Start
+---
+Ivo: Oh, I still haven't written down the Lunar Catalyst recipe.
+
+Ivo: Better do that before I forget how I made it.
+
+<<write_lunar_note>>
+===
+
+
+title: A4_LunarNote_Finished
+---
+Ivo: There. That should do it.
+
+Ivo: My own recipe...
+
+Ivo: Huh. That's a first.
+
+Ivo: I wonder what else I could make.
+
+Ivo: ...Something useful, maybe.
+
+Ivo: Something that isn't just another experiment.
+
+<<jump A4_Research_Completed>>
+===
+
+
+title: A4_Research_Completed
+---
+<<set $a4ChoiceDone = true>>
+<<jump A4_Remedy_Start>>
+===
+
+
+
+title: A4_Remedy_Start
+---
+Ivo: Tomas didn't sleep well last night.
+
+Ivo: He's got enough medicine, but...
+
+Ivo: Maybe I could make something to help him relax.
+
+Ivo: Let's see...
+
+Ivo: I used lavender for the Vital Essence before.
+
+Ivo: But distillation makes it pretty concentrated.
+
+Ivo: Maybe he doesn't need anything that strong.
+
+Ivo: What if I tried something gentler?
+
+Ivo: Just lavender, some water...
+
+Ivo: Perhaps a little warmth would be enough.
+
+Ivo: Well, worth a try.
+===
+
+
+
+title: A4_EveningInfusion_Success
+---
+<<set $a4InfusionCrafted = true>>
+The flask contains a mild, fragrant herbal infusion.
+
+Ivo: ...That smells nice.
+
+Ivo: Hope Tomas likes it.
+
+Ivo: I should show it to him.
+===
+
+
+title: A4_EndDay_Choice
+---
+End the Day?
+
+-> Yes
+    <<jump A4_EndDay>>
+-> Not yet
+    Ivo: Maybe I'll stay a little longer.
+===
+
+
+title: A4_EndDay
+---
+TODAY'S WORK
+
+No assignment has been given.
+
+The page remains blank.
+
+The afternoon light slowly fades.
+
+Anselm still hadn't returned.
+
+Ivo still missed him.
+
+He didn't know what tomorrow would bring.
+
+But he didn't have to figure that out tonight.
+
+THE END
+
+<<set $a4GameEnded = true>>
+===

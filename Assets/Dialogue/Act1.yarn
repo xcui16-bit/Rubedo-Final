@@ -44,9 +44,12 @@ Ivo: I should go talk to Master first.
 
 
 
+
 title: A1_Tomas_Entry
 ---
-<<if $act2Started>>
+<<if $act4Started == true>>
+    <<jump A4_Tomas_Interact>>
+<<elseif $act2Started>>
     <<jump A2_Tomas_Entry>>
 <<elseif $healingTonicDelivered>>
     <<jump A1_Tomas_AfterDelivery>>
@@ -58,6 +61,7 @@ title: A1_Tomas_Entry
     <<jump A1_Tomas_Idle>>
 <<endif>>
 ===
+
 
 
 

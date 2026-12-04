@@ -139,7 +139,7 @@ Ivo: I wish he could see this.
 Ivo: I should write down exactly what I did.
 
 <<set $a3LunarDialogueDone = true>>
-<<write_lunar_note>>
+
 ===
 
 

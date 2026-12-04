@@ -131,31 +131,64 @@ public class LunarNoteSequence : MonoBehaviour
         StartCoroutine(RevealAndClose());
     }
 
-    IEnumerator RevealAndClose()
+   
+IEnumerator RevealAndClose()
+{
+    Vector4 shown = textMask.padding;
+    shown.y = 0f;
+
+    revealTween = DOTween.To(
+        () => textMask.padding,
+        value => textMask.padding = value,
+        shown,
+        revealDuration
+    ).SetEase(Ease.InOutSine);
+
+    yield return new WaitForSeconds(revealDuration);
+    yield return new WaitForSeconds(holdDuration);
+
+    writeClick.gameObject.SetActive(false);
+    RestoreChrome();
+    playing = false;
+
+    if (book != null)
     {
-        Vector4 shown = textMask.padding;
-        shown.y = 0f;
-
-        revealTween = DOTween.To(
-            () => textMask.padding,
-            value => textMask.padding = value,
-            shown,
-            revealDuration
-        ).SetEase(Ease.InOutSine);
-
-        yield return new WaitForSeconds(revealDuration);
-        yield return new WaitForSeconds(holdDuration);
-
-        writeClick.gameObject.SetActive(false);
-        RestoreChrome();
-        playing = false;
-
-        if (book != null)
-        {
-            book.SetTabSuppressed(false);
-            book.Close();
-        }
+        book.SetTabSuppressed(false);
+        book.Close();
     }
+
+    // Wait one frame before starting the next dialogue
+    yield return null;
+
+    ContinueAct4AfterNote();
+}
+
+
+void ContinueAct4AfterNote()
+{
+    if (dialogueRunner == null ||
+        dialogueRunner.VariableStorage == null ||
+        dialogueRunner.IsDialogueRunning)
+        return;
+
+    var storage = dialogueRunner.VariableStorage;
+
+    storage.TryGetValue<bool>(
+        "$act4Started", out bool started);
+
+    storage.TryGetValue<string>(
+        "$a4Route", out string route);
+
+    storage.TryGetValue<bool>(
+        "$a4ChoiceDone", out bool choiceDone);
+
+    if (started &&
+        route == "research" &&
+        !choiceDone)
+    {
+        dialogueRunner.StartDialogue("A4_LunarNote_Finished");
+    }
+}
 
     void HideText()
     {
