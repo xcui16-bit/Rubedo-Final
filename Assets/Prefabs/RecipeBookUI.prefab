@@ -1837,6 +1837,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeBookUI
   dialogueRunner: {fileID: 0}
+  taskUnlockFlags:
+  - 
+  - $a2Assignment37Unlocked
+  - $a3IndependentResearchUnlocked
+  - $a4EveningInfusionUnlocked
+  noteUnlockFlags:
+  - $a1HealingTonicNoteUnlocked
+  - $a3AnselmResearchNoteUnlocked
+  - $a3Trial08NoteUnlocked
   assignment37Section: 0
   assignment37PageIndex: 1
   bookPanel: {fileID: 6191052376651994121}

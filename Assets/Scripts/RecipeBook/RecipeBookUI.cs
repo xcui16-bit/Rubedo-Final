@@ -13,6 +13,23 @@ public class RecipeBookUI : MonoBehaviour
     [Header("Story Page Unlock")]
     public DialogueRunner dialogueRunner;
 
+    [Tooltip("One Yarn bool per page, in page order. An empty entry is available from the start. NoteLunar stays off this list.")]
+    public string[] taskUnlockFlags =
+    {
+        "",
+        "$a2Assignment37Unlocked",
+        "$a3IndependentResearchUnlocked",
+        "$a4EveningInfusionUnlocked"
+    };
+
+    [Tooltip("Note1 through Note3 only. Note4 is opened by LunarNoteSequence, not by flipping.")]
+    public string[] noteUnlockFlags =
+    {
+        "$a1HealingTonicNoteUnlocked",
+        "$a3AnselmResearchNoteUnlocked",
+        "$a3Trial08NoteUnlocked"
+    };
+
     public BookSection assignment37Section = BookSection.Task;
     public int assignment37PageIndex = 1;
 
@@ -30,11 +47,46 @@ public class RecipeBookUI : MonoBehaviour
     BookSection section = BookSection.Task;
     int taskPage;
     int notePage;
+    int storyOpenedNoteIndex = -1;
 
     GameObject[] ActivePages =>
         section == BookSection.Task ? taskPages : notePages;
 
-    int GetMaxUnlockedPageIndex()
+    string[] ActiveFlags =>
+        section == BookSection.Task ? taskUnlockFlags : noteUnlockFlags;
+
+    bool FlagOn(string flag)
+    {
+        if (string.IsNullOrWhiteSpace(flag))
+            return true;
+
+        if (dialogueRunner == null || dialogueRunner.VariableStorage == null)
+            return false;
+
+        dialogueRunner.VariableStorage.TryGetValue<bool>(
+            flag.Trim(),
+            out bool unlocked
+        );
+
+        return unlocked;
+    }
+
+    bool FlagPrefixUnlocked(string[] flags, int count)
+    {
+        if (flags == null)
+            return count <= 0;
+
+        int last = Mathf.Min(count, flags.Length);
+        for (int i = 0; i < last; i++)
+        {
+            if (!FlagOn(flags[i]))
+                return false;
+        }
+
+        return true;
+    }
+
+    int LegacyMaxUnlockedPage()
     {
         GameObject[] pages = ActivePages;
 
@@ -54,9 +106,7 @@ public class RecipeBookUI : MonoBehaviour
             dialogueRunner.VariableStorage.TryGetValue<bool>(
                 "$a2Assignment37Unlocked",
                 out unlocked
-                
             );
-            
         }
 
         int assignmentIndex = Mathf.Clamp(
@@ -69,6 +119,40 @@ public class RecipeBookUI : MonoBehaviour
             return assignmentIndex;
 
         return Mathf.Max(0, assignmentIndex - 1);
+    }
+
+    bool CanVisit(int index)
+    {
+        GameObject[] pages = ActivePages;
+        if (pages == null || index < 0 || index >= pages.Length)
+            return false;
+
+        string[] flags = ActiveFlags;
+        if (flags == null || flags.Length == 0)
+            return index <= LegacyMaxUnlockedPage();
+
+        if (index < flags.Length)
+            return FlagPrefixUnlocked(flags, index + 1);
+
+        return section == BookSection.Note &&
+            index == storyOpenedNoteIndex &&
+            FlagPrefixUnlocked(flags, flags.Length);
+    }
+
+    int HighestVisitable(int index)
+    {
+        GameObject[] pages = ActivePages;
+        if (pages == null || pages.Length == 0)
+            return 0;
+
+        int requested = Mathf.Clamp(index, 0, pages.Length - 1);
+        for (int i = requested; i >= 0; i--)
+        {
+            if (CanVisit(i))
+                return i;
+        }
+
+        return 0;
     }
 
     void Start()
@@ -216,7 +300,10 @@ public class RecipeBookUI : MonoBehaviour
         if (playerInput)
             playerInput.enabled = false;
 
-        ShowPage(index);
+        if (noteUnlockFlags != null && index >= noteUnlockFlags.Length)
+            storyOpenedNoteIndex = index;
+
+        ShowPage(index, true);
         return true;
     }
 
@@ -256,6 +343,9 @@ public class RecipeBookUI : MonoBehaviour
         int page = section == BookSection.Task ? taskPage : notePage;
 
         if (active == null || page >= active.Length - 1)
+            return;
+
+        if (!CanVisit(page + 1))
             return;
 
         ShowPage(page + 1);
@@ -308,18 +398,16 @@ public class RecipeBookUI : MonoBehaviour
         }
     }
 
-    void ShowPage(int index)
+    void ShowPage(int index, bool force = false)
     {
         GameObject[] active = ActivePages;
 
         if (active == null || active.Length == 0)
             return;
 
-        int page = Mathf.Clamp(
-            index,
-            0,
-            GetMaxUnlockedPageIndex()
-        );
+        int page = force
+            ? Mathf.Clamp(index, 0, active.Length - 1)
+            : HighestVisitable(index);
 
         if (section == BookSection.Task)
             taskPage = page;

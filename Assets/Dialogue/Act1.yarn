@@ -8,6 +8,7 @@ title: A1_Anselm_Intro
 <<declare $healingTonicDelivered = false>>
 <<declare $ingredientsReady = false>>
 <<declare $returnHintDone = false>>
+<<declare $a1HealingTonicNoteUnlocked = true>>
 
 
 Ivo: Morning, Master!

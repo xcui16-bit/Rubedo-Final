@@ -13,6 +13,7 @@ title: A4_Variables
 <<declare $a4CatalystTested = false>>
 <<declare $a4InfusionCrafted = false>>
 <<declare $a4ChoiceDone = false>>
+<<declare $a4EveningInfusionUnlocked = false>>
 
 ===
 
@@ -264,6 +265,7 @@ Ivo: Just lavender, some water...
 Ivo: Perhaps a little warmth would be enough.
 
 Ivo: Well, worth a try.
+<<set $a4EveningInfusionUnlocked = true>>
 ===
 
 

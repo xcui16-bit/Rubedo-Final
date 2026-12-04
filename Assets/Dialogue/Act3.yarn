@@ -11,6 +11,9 @@ title: A3_Variables
 <<declare $a3Trial08Read = false>>
 <<declare $a3PrivateNotebookRead = false>>
 <<declare $a3EndDayRequested = false>>
+<<declare $a3IndependentResearchUnlocked = false>>
+<<declare $a3AnselmResearchNoteUnlocked = false>>
+<<declare $a3Trial08NoteUnlocked = false>>
 
 ===
 
@@ -25,6 +28,7 @@ title: A3_BasementIntro
     Ivo: I wonder what he's been working on down here.
 
     <<set $act3Started = true>>
+    <<set $a3IndependentResearchUnlocked = true>>
 
 <<endif>>
 ===
@@ -61,6 +65,7 @@ Note: Result: FAILED
     Ivo: But perhaps the reaction itself was the problem.
 
     <<set $a3ResearchArchiveRead = true>>
+    <<set $a3AnselmResearchNoteUnlocked = true>>
 <<endif>>
 ===
 
@@ -190,6 +195,7 @@ Ivo: I think I have enough to try something.
     Ivo: Maybe I should try.
 
     <<set $a3Trial08Read = true>>
+    <<set $a3Trial08NoteUnlocked = true>>
 
 <<endif>>
 ===
