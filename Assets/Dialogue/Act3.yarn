@@ -242,5 +242,6 @@ Note: I don't know.
     Ivo: ...At least, I thought you did.
 
     <<set $a3PrivateNotebookRead = true>>
+    <<begin_act4>>
 <<endif>>
 ===

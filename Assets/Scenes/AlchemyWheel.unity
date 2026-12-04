@@ -7224,8 +7224,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0bd26af2e476d545b836a662df05bba, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  m_EditorClassIdentifier: Assembly-CSharp::Act4Starter
   dialogueRunner: {fileID: 668774160}
+  clockSlideshow: {fileID: 1800001006}
 --- !u!114 &781013337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26466,6 +26467,10 @@ MonoBehaviour:
     first: {fileID: 1830283723, guid: 0618f5dba675a4de58c56a846b9e5ff6, type: 3}
     second: {fileID: -162336228, guid: ed65308e5c79b4c01aa5711d7ea83025, type: 3}
     yarnNode: A3_PrivateNotebook
+  - id: Act4Open
+    first: {fileID: -162336228, guid: ed65308e5c79b4c01aa5711d7ea83025, type: 3}
+    second: {fileID: 732279601, guid: 3fa626228e79f47d593cb5ebb3b54abf, type: 3}
+    yarnNode: A4_Begin
 --- !u!1 &1800001011
 GameObject:
   m_ObjectHideFlags: 0
