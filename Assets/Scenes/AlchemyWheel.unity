@@ -16241,7 +16241,7 @@ MonoBehaviour:
   player: {fileID: 1378194455}
   dialogueRunner: {fileID: 668774160}
   nodeName: A3_PrivateNotebook
-  interactDistance: 2.5
+  interactDistance: 1.5
   interactPrompt: {fileID: 486336009}
   requiredYarnFlag: $a3LunarDialogueDone
 --- !u!1 &1219956706
@@ -30940,7 +30940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 30333195598554964, guid: feb629fdeff0a44409c78312e5829b38, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 218615286657510452, guid: feb629fdeff0a44409c78312e5829b38, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -35902,6 +35902,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8597199150494803949, guid: b81c75090365537439664d3999ef7d74, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8765700162816455355, guid: b81c75090365537439664d3999ef7d74, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}

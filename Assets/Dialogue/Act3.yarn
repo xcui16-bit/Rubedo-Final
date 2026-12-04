@@ -177,13 +177,6 @@ Ivo: Sage. That's a Fire material, isn't it?
 
 Ivo: And he wanted to bring the materials together without heating them.
 
-Ivo: ...
-
-Ivo: Maybe the solvent I just made could help.
-
-Ivo: I think I have enough to try something.
-
-
 <<if $a3Trial08Read == false>>
 
     Ivo: Something of a fiery nature...

@@ -12,6 +12,7 @@ title: A2_Variables
 <<declare $basementKeyAcquired = false>>
 <<declare $a2Assignment37Unlocked = false>>
 <<declare $basementEnteredOnce = false>>
+<<declare $a2BasementKeyHintStarted = false>>
 ===
 
 
@@ -248,6 +249,21 @@ title: A2_IvoLetter
 
     <<set $a2LetterRead = true>>
     <<set $basementKeyAcquired = true>>
+    
+<<endif>>
+===
+
+
+title: A2_AfterBasementKeyPopup
+---
+<<if $a2BasementKeyHintStarted == false>>
+    <<set $a2BasementKeyHintStarted = true>>
+
+    Ivo: The basement key...
+
+    Ivo: Oh, right. The basement entrance is out in the garden.
+
+    Ivo: I should go take a look.
 <<endif>>
 ===
 

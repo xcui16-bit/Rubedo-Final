@@ -95,6 +95,40 @@ title: A4_Tomas_Interact
 
 
 
+title: A4_Rest_Start
+---
+Ivo: ...Maybe I'll just take the afternoon off.
+
+Ivo: I've been spending too much time in the workshop lately.
+
+Ivo: A little fresh air wouldn't hurt.
+
+<<teleport_to GardenSpawn>>
+
+Ivo: ...
+
+Ivo: It's nice out here.
+
+Ivo: I should come outside more often.
+
+Ivo: ...
+
+Ivo: Tomas didn't sleep well last night, did he?
+
+Ivo: Maybe I could make something for him.
+
+<<jump A4_Rest_Completed>>
+===
+
+
+
+title: A4_Rest_Completed
+---
+<<set $a4ChoiceDone = true>>
+<<jump A4_Remedy_Start>>
+===
+
+
 title: A4_ShowInfusion
 ---
 Ivo: I made you something.
