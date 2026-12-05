@@ -61,6 +61,9 @@ public class TableInteract : MonoBehaviour
 
     tablePanel.SetActive(true);
 
+    if (GameAudio.Instance != null)
+        GameAudio.Instance.PlayTableOpen();
+
     wheelSystem.SetActiveUI(wheelUI);
 
     if (wheelTutorial != null)

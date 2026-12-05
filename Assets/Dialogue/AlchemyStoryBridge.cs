@@ -154,13 +154,13 @@ public class AlchemyStoryBridge : MonoBehaviour
         }
     }
 
-    public void PlayPendingSuccessDialogue()
+    public bool PlayPendingSuccessDialogue()
     {
         if (pendingResult == null ||
             string.IsNullOrEmpty(pendingSuccessNode) ||
             dialogueRunner == null)
         {
-            return;
+            return false;
         }
 
         if (dialogueRunner.IsDialogueRunning)
@@ -168,7 +168,7 @@ public class AlchemyStoryBridge : MonoBehaviour
             Debug.LogWarning(
                 "[CRAFT] Cannot start dialogue while another is running."
             );
-            return;
+            return false;
         }
 
         IngredientSO result = pendingResult;
@@ -187,5 +187,7 @@ public class AlchemyStoryBridge : MonoBehaviour
         {
             successPlayed = true;
         }
+
+        return true;
     }
 }

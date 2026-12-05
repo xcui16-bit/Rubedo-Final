@@ -231,6 +231,10 @@ public class StoryGlow : MonoBehaviour
                 renderer is LineRenderer)
                 continue;
 
+            StoryGlow owner = renderer.GetComponentInParent<StoryGlow>();
+            if (owner != null && owner != this)
+                continue;
+
             Material[] shared = renderer.sharedMaterials;
             Material[] instanced = renderer.materials;
 

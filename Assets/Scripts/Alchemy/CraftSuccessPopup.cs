@@ -14,6 +14,8 @@ public class CraftSuccessPopup : MonoBehaviour
     public IngredientSO vitalEssenceAsset;
 
     private IngredientSO currentResult;
+    DialogueRunner wheelCloseRunner;
+
     void Awake()
     {
         if (popupPanel != null)
@@ -58,24 +60,58 @@ public void Continue()
 
     
 
-public void Hide()
-{
-    if (popupPanel != null)
-        popupPanel.SetActive(false);
-
-    // Temporarily disable this to test dialogue playback.
-    // if (TableInteract.Current != null)
-    //     TableInteract.Current.ClosePanel();
-
-    AlchemyStoryBridge bridge =
-        FindAnyObjectByType<AlchemyStoryBridge>();
-
-    if (bridge != null)
+    public void Hide()
     {
-        Debug.Log("[POPUP] Playing pending dialogue");
-        bridge.PlayPendingSuccessDialogue();
+        if (popupPanel != null)
+            popupPanel.SetActive(false);
+
+        AlchemyStoryBridge bridge =
+            FindAnyObjectByType<AlchemyStoryBridge>();
+
+        bool started = bridge != null && bridge.PlayPendingSuccessDialogue();
+
+        if (started && bridge.dialogueRunner != null)
+        {
+            if (wheelCloseRunner != bridge.dialogueRunner)
+            {
+                UnsubscribeWheelClose();
+                wheelCloseRunner = bridge.dialogueRunner;
+                wheelCloseRunner.onDialogueComplete ??= new UnityEngine.Events.UnityEvent();
+                wheelCloseRunner.onDialogueComplete.AddListener(CloseWheelAfterDialogue);
+            }
+
+            return;
+        }
+
+        if (wheelCloseRunner != null)
+            return;
+
+        CloseWheel();
     }
-}
 
+    void CloseWheelAfterDialogue()
+    {
+        UnsubscribeWheelClose();
+        CloseWheel();
+    }
 
+    void CloseWheel()
+    {
+        if (TableInteract.Current != null)
+            TableInteract.Current.ClosePanel();
+    }
+
+    void UnsubscribeWheelClose()
+    {
+        if (wheelCloseRunner == null)
+            return;
+
+        wheelCloseRunner.onDialogueComplete.RemoveListener(CloseWheelAfterDialogue);
+        wheelCloseRunner = null;
+    }
+
+    void OnDestroy()
+    {
+        UnsubscribeWheelClose();
+    }
 }

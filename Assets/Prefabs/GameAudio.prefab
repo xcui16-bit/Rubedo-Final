@@ -350,6 +350,7 @@ MonoBehaviour:
   pageTurnClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
   sectionClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
   pausePanelClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
+  tableOpenClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
   sfxEnabled: 1
   musicA: {fileID: 900000004}
   musicB: {fileID: 900000005}

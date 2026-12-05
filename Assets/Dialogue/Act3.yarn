@@ -29,6 +29,9 @@ title: A3_BasementIntro
 
     <<set $act3Started = true>>
     <<set $a3IndependentResearchUnlocked = true>>
+    <<highlight Paper>>
+    <<highlight ArchievePaper>>
+    <<highlight MaterialsCabinet>>
 
 <<endif>>
 ===
@@ -66,6 +69,7 @@ Note: Result: FAILED
 
     <<set $a3ResearchArchiveRead = true>>
     <<set $a3AnselmResearchNoteUnlocked = true>>
+    <<unhighlight ArchievePaper>>
 <<endif>>
 ===
 
@@ -94,6 +98,7 @@ Note: A pale solid metal associated with the Moon.
     Ivo: Maybe those were the materials Master used.
 
     <<set $a3MaterialsExamined = true>>
+    <<unhighlight MaterialsCabinet>>
 <<endif>>
 ===
 

@@ -29,6 +29,7 @@ public class GameAudio : MonoBehaviour
     public AudioClip pageTurnClip;
     public AudioClip sectionClip;
     public AudioClip pausePanelClip;
+    public AudioClip tableOpenClip;
 
     public bool sfxEnabled = true;
 
@@ -142,6 +143,8 @@ public class GameAudio : MonoBehaviour
     public void PlaySection() => PlayAssignedClip(sectionClip);
 
     public void PlayPausePanel() => PlayAssignedClip(pausePanelClip);
+
+    public void PlayTableOpen() => PlayAssignedClip(tableOpenClip);
 
     public void ApplySavedMasterVolume()
     {
