@@ -16,3 +16,4 @@ MonoBehaviour:
   Icon: {fileID: 1899616913, guid: 73d967d1c33ea094db103acc65b1d6de, type: 3}
   correctPosition: 2
   description: Clear and flowing, the first source of every living thing.
+  selectClip: {fileID: 8300000, guid: f9e9a63aaca2e417cb12d13e8f9ae4f0, type: 3}

@@ -254,6 +254,7 @@ public class RecipeBookUI : MonoBehaviour
             return;
 
         // 其他情况下正常打开任务书。
+        bool opening = !isOpen;
         isOpen = true;
 
         if (bookPanel)
@@ -268,6 +269,9 @@ public class RecipeBookUI : MonoBehaviour
         ShowPage(
             section == BookSection.Task ? taskPage : notePage
         );
+
+        if (opening && GameAudio.Instance != null)
+            GameAudio.Instance.PlayBookOpen();
     }
 
     public bool OpenNotePage(GameObject page)
@@ -328,6 +332,7 @@ public class RecipeBookUI : MonoBehaviour
 
     public void Close()
     {
+        bool closing = isOpen;
         isOpen = false;
 
         if (bookPanel)
@@ -335,6 +340,9 @@ public class RecipeBookUI : MonoBehaviour
 
         if (playerInput)
             playerInput.enabled = true;
+
+        if (closing && GameAudio.Instance != null)
+            GameAudio.Instance.PlayBookClose();
     }
 
     public void Next()
@@ -349,6 +357,8 @@ public class RecipeBookUI : MonoBehaviour
             return;
 
         ShowPage(page + 1);
+        if (CurrentPage() != page && GameAudio.Instance != null)
+            GameAudio.Instance.PlayPageTurn();
     }
 
     public void Prev()
@@ -360,6 +370,13 @@ public class RecipeBookUI : MonoBehaviour
             return;
 
         ShowPage(page - 1);
+        if (CurrentPage() != page && GameAudio.Instance != null)
+            GameAudio.Instance.PlayPageTurn();
+    }
+
+    int CurrentPage()
+    {
+        return section == BookSection.Task ? taskPage : notePage;
     }
 
     public void ShowTask()
@@ -368,12 +385,18 @@ public class RecipeBookUI : MonoBehaviour
         if (TryStartAct4TaskDialogue(true))
             return;
 
+        bool switched = section != BookSection.Task;
         ShowSection(BookSection.Task);
+        if (switched && GameAudio.Instance != null)
+            GameAudio.Instance.PlaySection();
     }
 
     public void ShowNote()
     {
+        bool switched = section != BookSection.Note;
         ShowSection(BookSection.Note);
+        if (switched && GameAudio.Instance != null)
+            GameAudio.Instance.PlaySection();
     }
 
     public void ShowSection(BookSection next)

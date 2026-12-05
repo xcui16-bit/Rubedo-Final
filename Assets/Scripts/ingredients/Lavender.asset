@@ -17,3 +17,4 @@ MonoBehaviour:
   correctPosition: 1
   description: Small purple blooms whose scent is too light to hold. It goes wherever
     the wind goes.
+  selectClip: {fileID: 8300000, guid: b9db6ad75f9894e3ba302e7243d97922, type: 3}

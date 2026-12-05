@@ -16,3 +16,4 @@ MonoBehaviour:
   Icon: {fileID: -1556496535, guid: ef8ec58f802b84647b66d4104a286b3c, type: 3}
   correctPosition: 3
   description: ' A metal dug from deep veins, heavy and cold, as still as stone.'
+  selectClip: {fileID: 8300000, guid: c4cfd59deae0c4ddd987b1a1dda07336, type: 3}

@@ -16,3 +16,4 @@ MonoBehaviour:
   Icon: {fileID: 21300000, guid: e258b324eb675e843bf17c256664f858, type: 3}
   correctPosition: 0
   description: The Key for the Basement
+  selectClip: {fileID: 0}

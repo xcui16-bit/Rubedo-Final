@@ -16,3 +16,4 @@ MonoBehaviour:
   Icon: {fileID: 1161249990, guid: 435799a247846094aaff53059a830548, type: 3}
   correctPosition: 2
   description: 
+  selectClip: {fileID: 8300000, guid: 10ec4b54357fc49b388bfc0e5f8ad93b, type: 3}

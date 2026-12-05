@@ -10,6 +10,7 @@ public class IngredientSO : ScriptableObject
     public Sprite Icon;
     public AlchemyPosition correctPosition;
     public string description;
+    public AudioClip selectClip;
     internal string itemID;
 }
 

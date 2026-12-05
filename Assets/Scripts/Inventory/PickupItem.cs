@@ -18,6 +18,8 @@ public class PickupItem : MonoBehaviour
                 ShowPrompt(false);
                 if (IngredientGoal.Instance != null)
                     IngredientGoal.Instance.NotifyPickup();
+                if (GameAudio.Instance != null)
+                    GameAudio.Instance.PlayClip(itemData.selectClip);
                 Destroy(gameObject);
             }
         }

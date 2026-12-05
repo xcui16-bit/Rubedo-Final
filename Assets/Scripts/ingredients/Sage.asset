@@ -17,3 +17,4 @@ MonoBehaviour:
   correctPosition: 0
   description: ' Dry grey-green leaves that catch at the first spark; their smoke
     drives sickness from a room.'
+  selectClip: {fileID: 8300000, guid: b9db6ad75f9894e3ba302e7243d97922, type: 3}

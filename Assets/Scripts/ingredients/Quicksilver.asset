@@ -17,3 +17,4 @@ MonoBehaviour:
   correctPosition: 2
   description: A metal that refuses to hold a shape. Spill it and it runs in every
     direction.
+  selectClip: {fileID: 8300000, guid: f9e9a63aaca2e417cb12d13e8f9ae4f0, type: 3}

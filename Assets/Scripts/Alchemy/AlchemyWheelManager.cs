@@ -38,6 +38,7 @@ public class AlchemyWheelPrototype : MonoBehaviour
         Instance = this;
         ui = GetComponent<AlchemyWheelUI>();
         BindResetButtons();
+        BindWheelClickSounds();
         DisableBackgroundRaycasts();
     }
 
@@ -56,6 +57,39 @@ public class AlchemyWheelPrototype : MonoBehaviour
             Canvas canvas = button.GetComponentInParent<Canvas>();
             button.onClick.AddListener(() => ResetCanvas(canvas));
         }
+    }
+
+    void BindWheelClickSounds()
+    {
+        foreach (var button in GetComponentsInChildren<Button>(true))
+        {
+            if (!IsWheelActionButton(button.gameObject.name))
+                continue;
+
+            button.onClick.AddListener(PlayWheelClick);
+        }
+    }
+
+    static bool IsWheelActionButton(string objectName)
+    {
+        switch (objectName)
+        {
+            case "Fire":
+            case "Air":
+            case "Water":
+            case "Earth":
+            case "CombineButton":
+            case "ResetButton":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    static void PlayWheelClick()
+    {
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayClick();
     }
 
     void DisableBackgroundRaycasts()
@@ -174,6 +208,8 @@ public class AlchemyWheelPrototype : MonoBehaviour
     public void SelectIngredient(IngredientSO item)
     {
         Select(item);
+        if (item != null && GameAudio.Instance != null)
+            GameAudio.Instance.PlayClip(item.selectClip);
         OnIngredientSelected.Invoke(item);
     }
 
@@ -246,18 +282,24 @@ public class AlchemyWheelPrototype : MonoBehaviour
     {
         reaction = Reaction.Heat;
         UpdateUI();
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayHeat();
     }
 
     public void SelectDistill()
     {
         reaction = Reaction.Distill;
         UpdateUI();
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayDistill();
     }
 
     public void SelectGrind()
     {
         reaction = Reaction.Grind;
         UpdateUI();
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayGrind();
     }
 
     // COMBINE

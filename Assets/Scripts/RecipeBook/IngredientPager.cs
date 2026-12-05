@@ -67,14 +67,24 @@ public Transform GetPageForItemIndex(int itemIndex)
 
     public void Next()
     {
-        if (pages != null && currentPage < pages.Length - 1)
-            ShowPage(currentPage + 1);
+        if (pages == null || currentPage >= pages.Length - 1)
+            return;
+
+        int previousPage = currentPage;
+        ShowPage(currentPage + 1);
+        if (currentPage != previousPage && GameAudio.Instance != null)
+            GameAudio.Instance.PlayPageTurn();
     }
 
     public void Prev()
     {
-        if (currentPage > 0)
-            ShowPage(currentPage - 1);
+        if (currentPage <= 0)
+            return;
+
+        int previousPage = currentPage;
+        ShowPage(currentPage - 1);
+        if (currentPage != previousPage && GameAudio.Instance != null)
+            GameAudio.Instance.PlayPageTurn();
     }
 
     void ShowPage(int index)

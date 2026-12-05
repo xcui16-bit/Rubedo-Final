@@ -41,6 +41,9 @@ public class CraftSuccessPopup : MonoBehaviour
 
         popupPanel.SetActive(true);
         currentResult = result;
+
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayCraftSuccess();
     }
 
 

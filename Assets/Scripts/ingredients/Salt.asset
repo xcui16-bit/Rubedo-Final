@@ -17,3 +17,4 @@ MonoBehaviour:
   correctPosition: 3
   description: White crystals left on the shore when the sea withdraws.Hard, steady,
     keeping food from rot for years.
+  selectClip: {fileID: 8300000, guid: df917d87ad3f5489385222a4be04668b, type: 3}
