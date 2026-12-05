@@ -341,15 +341,15 @@ MonoBehaviour:
   earlyMusic: {fileID: 8300000, guid: bfc147209e2aa448384d44606d29c181, type: 3}
   lateMusic: {fileID: 8300000, guid: bfc147209e2aa448384d44606d29c181, type: 3}
   clickClip: {fileID: 8300000, guid: b0c40526e111042b79667f4cb39a186e, type: 3}
-  craftSuccessClip: {fileID: 0}
-  heatClip: {fileID: 0}
-  grindClip: {fileID: 0}
-  distillClip: {fileID: 0}
-  uiClickClip: {fileID: 0}
-  bookOpenClip: {fileID: 0}
-  pageTurnClip: {fileID: 0}
-  sectionClip: {fileID: 0}
-  pausePanelClip: {fileID: 0}
+  craftSuccessClip: {fileID: 8300000, guid: 10ec4b54357fc49b388bfc0e5f8ad93b, type: 3}
+  heatClip: {fileID: 8300000, guid: cf33512dea5c54f1893eecafcefac920, type: 3}
+  grindClip: {fileID: 8300000, guid: 32c147667beb34d3697edab8ee1b3331, type: 3}
+  distillClip: {fileID: 8300000, guid: 0cfb301a5bffa4f8492cc1719cddb431, type: 3}
+  uiClickClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
+  bookOpenClip: {fileID: 8300000, guid: 9cb95c27e345d4ceb9f937eb5e9e30f8, type: 3}
+  pageTurnClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
+  sectionClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
+  pausePanelClip: {fileID: 8300000, guid: 03010f520915041fbacc78bce50ed2f3, type: 3}
   sfxEnabled: 1
   musicA: {fileID: 900000004}
   musicB: {fileID: 900000005}

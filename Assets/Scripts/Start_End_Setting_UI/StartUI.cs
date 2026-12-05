@@ -8,6 +8,7 @@ public class StartUI : MonoBehaviour
     [Header("Panels")]
     public GameObject StartUIPanel;
     public GameObject SettingsPanel;
+    public GameObject StuffPanel;
     public GameObject menuRoot;
 
     [Header("Audio")]
@@ -60,6 +61,33 @@ public class StartUI : MonoBehaviour
             GameAudio.Instance.PlayUiClick();
 
         SettingsPanel.SetActive(false);
+        if (menuRoot != null)
+            menuRoot.SetActive(true);
+    }
+
+    public void OpenStuff()
+    {
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayUiClick();
+
+        if (menuRoot != null)
+            menuRoot.SetActive(false);
+
+        if (StuffPanel == null)
+            return;
+
+        StuffPanel.SetActive(true);
+        StuffPanel.transform.SetAsLastSibling();
+    }
+
+    public void CloseStuff()
+    {
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayUiClick();
+
+        if (StuffPanel != null)
+            StuffPanel.SetActive(false);
+
         if (menuRoot != null)
             menuRoot.SetActive(true);
     }
