@@ -36701,7 +36701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6191052376651994121, guid: b81c75090365537439664d3999ef7d74, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6317181955316701063, guid: b81c75090365537439664d3999ef7d74, type: 3}
       propertyPath: m_Name

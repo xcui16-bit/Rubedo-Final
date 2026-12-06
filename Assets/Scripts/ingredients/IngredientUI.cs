@@ -24,6 +24,8 @@ public class IngredientUI : MonoBehaviour
         Ingredient = ingredient;
         Button.onClick.AddListener(OnButtonClick);
         Image.sprite = Ingredient.Icon;
+        Image.type = Image.Type.Simple;
+        Image.preserveAspect = true;
         Text.text = Ingredient.ingredientName;
     }
 

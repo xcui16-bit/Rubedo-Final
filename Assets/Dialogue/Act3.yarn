@@ -29,7 +29,6 @@ title: A3_BasementIntro
 
     <<set $act3Started = true>>
     <<set $a3IndependentResearchUnlocked = true>>
-    <<highlight Paper>>
     <<highlight ArchievePaper>>
     <<highlight MaterialsCabinet>>
 

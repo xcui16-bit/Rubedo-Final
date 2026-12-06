@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Yarn.Unity;
 
 public class Act4Starter : MonoBehaviour
@@ -113,5 +114,12 @@ public class Act4Starter : MonoBehaviour
 
         Debug.Log("[ACT4] Starting Act IV");
         clockSlideshow.PlayBeforeDialogue("Act4Open");
+    }
+
+    [YarnCommand("load_end_scene")]
+    public static void LoadEndScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("End Scene");
     }
 }

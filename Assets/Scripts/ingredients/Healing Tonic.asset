@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Healing Tonic
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   ingredientName: Healing Tonic
-  Icon: {fileID: 21300000, guid: 2faa6a46a93194427b6e9acadc7508b9, type: 3}
+  Icon: {fileID: -146198086, guid: 2faa6a46a93194427b6e9acadc7508b9, type: 3}
   correctPosition: 3
   description: 
   selectClip: {fileID: 8300000, guid: 10ec4b54357fc49b388bfc0e5f8ad93b, type: 3}

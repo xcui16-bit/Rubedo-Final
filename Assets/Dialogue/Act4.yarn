@@ -20,6 +20,7 @@ title: A4_Variables
 
 title: A4_Begin
 ---
+<<unhighlight Paper>>
 <<if $act4Started == false>>
 
     <<set $act4Started = true>>
@@ -34,6 +35,7 @@ title: A4_Begin
 
 title: A4_Tomas_Interact
 ---
+<<unhighlight Paper>>
 <<if $a4GameEnded == true>>
 
     Tomas: Get some rest, Ivo.
@@ -351,4 +353,5 @@ he didn't have to figure that out tonight.
 THE END
 
 <<set $a4GameEnded = true>>
+<<load_end_scene>>
 ===
