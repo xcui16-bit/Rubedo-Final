@@ -2304,13 +2304,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "About Us\n\nSherry: Narrative, level design, 2D assets\nTracy: 3D character,
-    UI, 3D assets\nBoth: Coding, 3D enviroment\n\nWe wanted to make a game about
-    the quiet moment after the person who always told you what to do is gone, and
-    about learning to choose for yourself. Alchemy felt like the perfect fit: a craft
-    built entirely on transformation.\n\nWe wish you will like that. Thanks for playing!\n\nFind
-    us: \nhttps://sherryyuan.itch.io/\nhttps://xcui16-bit.itch.io/\n\nSpecial thanks:
-    Moochi, Viditiya, Caroline, our playtesters, and sketchfab...saved our life"
+  m_text: "About Us\n\nSherry: Narrative, level design, 2D assets,Art direction\nTracy:
+    3D character, UI, 3D assets\nBoth: Coding, 3D enviroment\nMusic: Prophacy_Hymns
+    and Legends.\n\nWe wanted to make a game about the quiet moment after the person
+    who always told you what to do is gone, and about learning to choose for yourself.
+    Alchemy felt like the perfect fit: a craft built entirely on transformation.\n\nWe
+    wish you will like that. Thanks for playing!\n\nFind us: \nhttps://sherryyuan.itch.io/\nhttps://xcui16-bit.itch.io/\n\nSpecial
+    thanks: Moochi, Viditiya, Caroline, our playtesters, and sketchfab...saved our
+    life"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5ce14ec20a9b08a449a5c60d6d6a11e5, type: 2}
   m_sharedMaterial: {fileID: -761849068442151769, guid: 5ce14ec20a9b08a449a5c60d6d6a11e5, type: 2}
@@ -2343,7 +2344,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
