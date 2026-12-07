@@ -3,7 +3,7 @@ using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class StartUI : MonoBehaviour
+public class StartMenu : MonoBehaviour
 {
     [Header("Panels")]
     public GameObject StartUIPanel;

@@ -339,7 +339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
   earlyMusic: {fileID: 8300000, guid: bfc147209e2aa448384d44606d29c181, type: 3}
-  lateMusic: {fileID: 8300000, guid: bfc147209e2aa448384d44606d29c181, type: 3}
+  lateMusic: {fileID: 8300000, guid: ab91c3daa39e03349805f86eae1bf345, type: 3}
   clickClip: {fileID: 8300000, guid: b0c40526e111042b79667f4cb39a186e, type: 3}
   craftSuccessClip: {fileID: 8300000, guid: 10ec4b54357fc49b388bfc0e5f8ad93b, type: 3}
   heatClip: {fileID: 8300000, guid: cf33512dea5c54f1893eecafcefac920, type: 3}
