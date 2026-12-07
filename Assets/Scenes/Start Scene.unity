@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 0682e7890961142b5a7558ccfe5ed7ca, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2306,10 +2306,11 @@ MonoBehaviour:
       m_Calls: []
   m_text: "About Us\n\nSherry: Narrative, level design, 2D assets,Art direction\nTracy:
     3D character, UI, 3D assets\nBoth: Coding, 3D enviroment\nMusic: Prophacy_Hymns
-    and Legends.\n\nWe wanted to make a game about the quiet moment after the person
-    who always told you what to do is gone, and about learning to choose for yourself.
-    Alchemy felt like the perfect fit: a craft built entirely on transformation.\n\nWe
-    wish you will like that. Thanks for playing!\n\nFind us: \nhttps://sherryyuan.itch.io/\nhttps://xcui16-bit.itch.io/\n\nSpecial
+    and Legends.\nFonts: https://pentiment.obsidian.net/\n\n\nWe wanted to make a
+    game about the quiet moment after the person who always told you what to do is
+    gone, and about learning to choose for yourself. Alchemy felt like the perfect
+    fit: a craft built entirely on transformation.\n\nWe wish you will like that.
+    Thanks for playing!\n\nFind us: \nhttps://sherryyuan.itch.io/\nhttps://xcui16-bit.itch.io/\n\nSpecial
     thanks: Moochi, Viditiya, Caroline, our playtesters, and sketchfab...saved our
     life"
   m_isRightToLeft: 0

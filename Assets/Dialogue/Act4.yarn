@@ -44,7 +44,7 @@ title: A4_Tomas_Interact
 
     <<jump A4_EndDay_Choice>>
 
-<<elseif $a4InfusionCrafted == true and $a4RouteFinished == false>>
+<<elseif $a4EveningInfusionUnlocked == true and $a4InfusionCrafted == true and $a4RouteFinished == false>>
 
     <<jump A4_ShowInfusion>>
 
@@ -113,12 +113,23 @@ Ivo: It's nice out here.
 
 Ivo: I should come outside more often.
 
+Ivo: Master used to send me out here whenever I got frustrated with an experiment.
+
+Ivo: "Go get some air, Ivo. The flask isn't going anywhere."
+
+Ivo: I always thought he was just trying to get rid of me.
+
+Ivo: Especially after I set that table on fire.
+
+Ivo: Well...
+
+Ivo: It's still a nice afternoon.
+
+Ivo: I should come out here more often.
+
 Ivo: ...
 
-Ivo: Tomas didn't sleep well last night, did he?
-
-Ivo: Maybe I could make something for him.
-
+Ivo: Oh, there's lavender growing here.
 <<jump A4_Rest_Completed>>
 ===
 
@@ -302,6 +313,7 @@ Ivo: Perhaps a little warmth would be enough.
 
 Ivo: Well, worth a try.
 <<set $a4EveningInfusionUnlocked = true>>
+<<set $a4InfusionCrafted = false>>
 ===
 
 

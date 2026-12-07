@@ -12,6 +12,10 @@ public class AlchemyStoryBridge : MonoBehaviour
         public IngredientSO item;
         public string yarnFlag;
 
+        [Header("Story Lock")]
+        [Tooltip("Yarn bool that must already be true before this craft sets yarnFlag or plays success dialogue.")]
+        public string requiredFlag;
+
         [Header("Success Dialogue")]
         public string successNode;
         public string dialogueDoneFlag;
@@ -52,6 +56,24 @@ public class AlchemyStoryBridge : MonoBehaviour
         {
             if (entry.item != result)
                 continue;
+
+            if (!string.IsNullOrEmpty(entry.requiredFlag))
+            {
+                dialogueRunner.VariableStorage.TryGetValue<bool>(
+                    entry.requiredFlag.Trim(),
+                    out bool allowed
+                );
+
+                if (!allowed)
+                {
+                    Debug.Log(
+                        "[CRAFT] " + result.ingredientName +
+                        " crafted before " + entry.requiredFlag.Trim() +
+                        "; skipping story flag and dialogue."
+                    );
+                    return;
+                }
+            }
 
             bool wasCrafted = false;
 
