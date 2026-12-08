@@ -48,7 +48,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.3
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -145,7 +145,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.3
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f2a9c4e1b8d4f63a0e5c7d9b1a23456, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
-  earlyMusic: {fileID: 8300000, guid: bfc147209e2aa448384d44606d29c181, type: 3}
+  earlyMusic: {fileID: 8300000, guid: 709055c9e127b42e78c3722d5c8d0cf0, type: 3}
   lateMusic: {fileID: 8300000, guid: ab91c3daa39e03349805f86eae1bf345, type: 3}
   clickClip: {fileID: 8300000, guid: b0c40526e111042b79667f4cb39a186e, type: 3}
   craftSuccessClip: {fileID: 8300000, guid: 10ec4b54357fc49b388bfc0e5f8ad93b, type: 3}

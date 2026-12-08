@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -24,6 +25,12 @@ public class NPCDialogueInteract : MonoBehaviour
 
     private bool validFlag = true;
     bool highlighted;
+    bool promptVisible;
+
+    // Several NPCs share one "Press E" object. Count claims so one
+    // NPC walking away does not hide the prompt for another.
+    static readonly Dictionary<GameObject, int> promptClaims =
+        new Dictionary<GameObject, int>();
 
     void Awake()
     {
@@ -43,6 +50,20 @@ public class NPCDialogueInteract : MonoBehaviour
 
             validFlag = false;
         }
+    }
+
+    void Start()
+    {
+        if (interactPrompt != null &&
+            !promptClaims.ContainsKey(interactPrompt))
+        {
+            interactPrompt.SetActive(false);
+        }
+    }
+
+    void OnDisable()
+    {
+        SetPromptVisible(false);
     }
 
     void ResolvePlayer()
@@ -85,6 +106,8 @@ public class NPCDialogueInteract : MonoBehaviour
             !dialogueRunner.IsDialogueRunning &&
             !ClockSlideshow.IsOpen;
 
+        SetPromptVisible(canTalk);
+
         if (!canTalk)
             return;
 
@@ -114,5 +137,25 @@ public class NPCDialogueInteract : MonoBehaviour
         }
     }
 
+    void SetPromptVisible(bool show)
+    {
+        if (interactPrompt == null || show == promptVisible)
+            return;
 
+        promptVisible = show;
+
+        promptClaims.TryGetValue(interactPrompt, out int claims);
+        claims += show ? 1 : -1;
+
+        if (claims <= 0)
+        {
+            promptClaims.Remove(interactPrompt);
+            interactPrompt.SetActive(false);
+        }
+        else
+        {
+            promptClaims[interactPrompt] = claims;
+            interactPrompt.SetActive(true);
+        }
+    }
 }

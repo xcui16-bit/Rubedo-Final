@@ -10,7 +10,7 @@ public class GameAudio : MonoBehaviour
     public const string MasterVolumeKey = "MasterVolume";
     public const string SfxEnabledKey = "SfxEnabled";
     public const float DefaultMasterVolume = 0.8f;
-    public const float MusicSourceVolume = 0.3f;
+    public const float MusicSourceVolume = 1f;
     public const float CrossfadeSeconds = 1.5f;
 
     public AudioClip earlyMusic;
