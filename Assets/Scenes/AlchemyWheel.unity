@@ -8125,7 +8125,7 @@ MonoBehaviour:
   player: {fileID: 1378194455}
   dialogueRunner: {fileID: 668774160}
   nodeName: A2_IvoLetter
-  interactDistance: 2.5
+  interactDistance: 1.5
   interactPrompt: {fileID: 486336009}
   requiredYarnFlag: $a2VitalReflectionDone
 --- !u!65 &430840540
@@ -16952,78 +16952,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10fb8bf6fbf7a5245afc20a961bb013a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftSuccessPopup
---- !u!1001 &764795096
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 283852299}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 46.410553
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 46.410557
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 46.410553
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.2700005
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.010000229
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.3050003
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      propertyPath: m_Name
-      value: "Saks\u0131 \xC7i\xE7ek 1"
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4426753220632683332, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1153539639}
-  m_SourcePrefab: {fileID: 100100000, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
 --- !u!1 &774447851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b0444a12af50eb84aa94252569fe2462, type: 3}
@@ -20963,33 +20891,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1146539462}
   m_Mesh: {fileID: -5194093898736058809, guid: 3813b792000fe477ea7bb7457cb11508, type: 3}
---- !u!1 &1153539635 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4426753220632683332, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-  m_PrefabInstance: {fileID: 764795096}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1153539639
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1153539635}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2897785591754834998, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
 --- !u!1 &1157833506
 GameObject:
   m_ObjectHideFlags: 0
@@ -29566,11 +29467,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1477954322}
   m_CullTransparentMesh: 1
---- !u!4 &1484329104 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1b025dd6899846e429439050a32fce0e, type: 3}
-  m_PrefabInstance: {fileID: 764795096}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1513957230
 GameObject:
   m_ObjectHideFlags: 0
@@ -41329,6 +41225,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Textured_mesh_1 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5940555ca749842ccbee679c7cd3b123, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43553,9 +43453,6 @@ PrefabInstance:
       addedObject: {fileID: 1586059579}
     - targetCorrespondingSourceObject: {fileID: 198580901428481778, guid: 00e6a88d3673aaf42bb99d26dd19c0a7, type: 3}
       insertIndex: 4
-      addedObject: {fileID: 1484329104}
-    - targetCorrespondingSourceObject: {fileID: 198580901428481778, guid: 00e6a88d3673aaf42bb99d26dd19c0a7, type: 3}
-      insertIndex: 5
       addedObject: {fileID: 543450652061255455}
     - targetCorrespondingSourceObject: {fileID: 198580901428481778, guid: 00e6a88d3673aaf42bb99d26dd19c0a7, type: 3}
       insertIndex: -1
